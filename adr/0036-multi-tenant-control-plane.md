@@ -36,3 +36,12 @@ As built in M13.0b:
 - **One exception:** the jobs table also accepts `app.all_orgs = 'jobs'`. Only the scheduler's loop sets it, to claim due jobs fairly across organisations in one statement. No other table honours it.
 - **Restricted role:** when Krama connects as a user that bypasses row-level security (a superuser, `BYPASSRLS`, or the embedded database), it creates a restricted role `krama_app` and runs each organisation's transactions as that role. Operators are advised to connect as an ordinary owner instead (see the Postgres guide).
 - **Sign-in lookups:** sign-in has to look some things up before an organisation is known (a provider connection by email domain, a session by its hash, a person by issuer and subject). These lookups are a deliberate, narrow exception, documented with the identity tables.
+
+## Note (2026-12-16): runs, quotas and platform administrators
+
+As built in M13.0, M13.0c and M13.0f:
+
+- **Runs execute in their own organisation.** The orchestrator, its MCP endpoint, the event collector, recovery at start-up and webhooks resolve the run's organisation and act through its ports. Agents record their organisation.
+- **A sweep over every API route** proves no route reads or changes another organisation's data. A new route fails the sweep until it is classified.
+- **Quotas per organisation:** concurrent runs, runs per day, hosted sandbox minutes per month, storage and connected runners. A run over the concurrent limit is **queued** (run status `queued`) and starts when a slot frees. A request over a hard limit is refused with the problem code `quota_exceeded`. An organisation's own limit wins over the deployment default; a local install's built-in organisation never takes a default, so it stays unlimited unless a limit is set.
+- **Platform administrators** (configured for the deployment) set an organisation's limits; an organisation's admins can read its usage. Platform administration is separate from the per-organisation roles of ADR-0014.
