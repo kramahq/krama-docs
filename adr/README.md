@@ -50,7 +50,7 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0011](./0011-stable-agent-addresses.md) | Keep agent addresses stable; health-check and restart instead of re-addressing | accepted |
 | [0012](./0012-cost-is-provider-reported.md) | Cost is what the provider reported, or null | accepted |
 | [0013](./0013-audit-and-transcript.md) | A lossless transcript and a hash-chained control audit | proposed |
-| [0014](./0014-identity-and-roles.md) | Every command carries a principal; roles are minimal; not multi-tenant | proposed; not-multi-tenant part superseded by ADR-0036 |
+| [0014](./0014-identity-and-roles.md) | Every command carries a principal; roles are minimal; not multi-tenant | proposed; six roles per organisation (2026-12-16); not-multi-tenant part superseded by ADR-0036 |
 | [0015](./0015-git-sources-and-drafts.md) | Git-based sources using the user's own git; local-git drafts; immutable published versions | proposed |
 | [0016](./0016-ui-stack-and-hand-written-sdk.md) | React, Vite and Tailwind for the UI, and a small hand-written SDK | accepted |
 | [0017](./0017-coordinate-wrapper-agents-do-not-reimplement.md) | Krama coordinates A2A wrapper agents; it does not reimplement them | accepted |
@@ -74,6 +74,7 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0035](./0035-agents-run-under-runners-that-dial-out.md) | Agents run under runners that dial out; hosted agents run in per-organisation sandboxes | proposed |
 | [0036](./0036-multi-tenant-control-plane.md) | One codebase serves a multi-tenant hosted service and a local install; organisations are isolated | proposed |
 | [0037](./0037-repository-layout-and-open-core.md) | One monorepo with fenced zones for core, protocol, runner and enterprise code | proposed |
+| [0038](./0038-identity-follows-oidc-and-oauth.md) | Identity follows OpenID Connect and current OAuth standards | proposed |
 
 Runtime notes dated 2026-10-11 in ADR-0008 and ADR-0010 record successful native Codex/Copilot dispatch and polling, plus the remaining governance approval, HTTP usage and worker-session limitations. Their accepted decisions remain in force.
 

@@ -81,3 +81,10 @@ The connection resumes after a drop from the last acknowledged frame. Agents kee
 - The release signing key becomes one of the most sensitive secrets of the project and lives only in the release pipeline.
 - Hosted execution adds operational work: images with pinned wrapper and CLI versions, a sandbox runtime that the provider CLIs must be shown to work under, quotas, and snapshot and restore of waiting runs.
 - Supersedes the single-machine assumptions of ADR-0003, ADR-0010, ADR-0011 and ADR-0021, which carry dated notes pointing here.
+
+## Note (2026-12-16)
+
+The attach and identity flows above are standard OAuth, as [ADR-0038](./0038-identity-follows-oidc-and-oauth.md) records:
+- attaching uses the authorization code flow with PKCE over a loopback redirect (RFC 8252), or the device authorization grant (RFC 8628);
+- the runner registers its key by dynamic client registration (RFC 7591), with a one-time initial access token for pre-authorised machines;
+- it authenticates with `private_key_jwt` (RFC 7523) and uses short-lived access tokens bound to its key with DPoP (RFC 9449).
