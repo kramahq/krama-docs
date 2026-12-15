@@ -36,3 +36,7 @@ This settles what happens to a pack or an agent that a person creates or edits (
 **Audit.** Each save, revision, promotion, rollback and push is a control-audit record naming the person.
 
 Nothing here changes installed sources, the allow-list of remotes, the signed-commit option, or the rule that no host CLI or API is used. Any later host integration (an app registration for private repositories or pull requests) sits behind a credentials interface and would be its own decision.
+
+## Note (2026-12-15)
+
+When hosted ([ADR-0036](./0036-multi-tenant-control-plane.md)), mirrors, checkouts and authored repositories are kept per organisation and never shared between organisations. The service has no user's own git configuration, so credentials for private remotes come from the organisation's secret store, or the git work is done by the user's own runner on their machine ([ADR-0035](./0035-agents-run-under-runners-that-dial-out.md)), where this record's rule of using the user's own git still applies.

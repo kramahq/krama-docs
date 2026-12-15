@@ -1,6 +1,6 @@
 # ADR-0021: Self-hosted by organisations, compliance-oriented, not a hosted service
 
-- Status: accepted
+- Status: accepted; partly superseded by ADR-0035 and ADR-0036 (2026-12-15)
 - Date: 2026-10-07
 - Tasks: M5, M9, M12
 
@@ -17,3 +17,7 @@ Krama is local-first and self-hosted: one process tree per install, `npx kramahq
 - Simple installs and a clear security story.
 - No tenant isolation to design or test; running for several teams means several installs or projects with roles.
 - Distributed deployment is possible later through the ports but is not a current goal.
+
+## Revision (2026-12-15): also a hosted, multi-tenant service
+
+"Not a hosted service" and "not multi-tenant" are superseded. Krama will also be offered as a public, multi-tenant hosted service ([ADR-0036](./0036-multi-tenant-control-plane.md)), and agents may run on a user's own machine or in hosted sandboxes ([ADR-0035](./0035-agents-run-under-runners-that-dial-out.md)). What stays in force: local-first and self-hostable with `npx kramahq`, PGlite by default and Postgres for larger installs, and the compliance commitments (lossless audit and transcript, identity and roles, pinned immutable sources, secrets out of logs and repositories, provider-reported cost). The hosted service and a local install are the same codebase with the same features; a local install is one organisation with an in-process runner. The process manager and address resolution, kept behind ports as this record intended, are what ADR-0035 builds on.

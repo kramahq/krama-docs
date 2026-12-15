@@ -50,14 +50,14 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0011](./0011-stable-agent-addresses.md) | Keep agent addresses stable; health-check and restart instead of re-addressing | accepted |
 | [0012](./0012-cost-is-provider-reported.md) | Cost is what the provider reported, or null | accepted |
 | [0013](./0013-audit-and-transcript.md) | A lossless transcript and a hash-chained control audit | proposed |
-| [0014](./0014-identity-and-roles.md) | Every command carries a principal; roles are minimal; not multi-tenant | proposed |
+| [0014](./0014-identity-and-roles.md) | Every command carries a principal; roles are minimal; not multi-tenant | proposed; not-multi-tenant part superseded by ADR-0036 |
 | [0015](./0015-git-sources-and-drafts.md) | Git-based sources using the user's own git; local-git drafts; immutable published versions | proposed |
 | [0016](./0016-ui-stack-and-hand-written-sdk.md) | React, Vite and Tailwind for the UI, and a small hand-written SDK | accepted |
 | [0017](./0017-coordinate-wrapper-agents-do-not-reimplement.md) | Krama coordinates A2A wrapper agents; it does not reimplement them | accepted |
 | [0018](./0018-use-case-neutral-platform.md) | Krama is use-case neutral: packs carry the use cases and any agent can take any role | accepted |
 | [0019](./0019-agent-catalogue-and-packs-are-two-layers.md) | Agents and packs are two layers: reusable agent definitions, and packs that wire them | accepted |
 | [0020](./0020-external-a2a-agents-as-pack-members.md) | Remote third-party A2A agents can be members of a pack | proposed |
-| [0021](./0021-self-hosted-and-compliance-oriented.md) | Self-hosted by organisations, compliance-oriented, not a hosted service | accepted |
+| [0021](./0021-self-hosted-and-compliance-oriented.md) | Self-hosted by organisations, compliance-oriented, not a hosted service | accepted; partly superseded by ADR-0035 and ADR-0036 |
 | [0022](./0022-studio-authors-agents-and-packs-in-git.md) | The Studio authors agents and packs in the UI and stores them in git | proposed |
 | [0023](./0023-spec-driven-development-with-adrs-and-evidence.md) | Spec-driven development: specs, ADRs, a status file and recorded evidence | accepted |
 | [0024](./0024-project-basics.md) | TypeScript, pnpm with Turborepo, changesets, Apache-2.0 with DCO, and the names | accepted |
@@ -71,9 +71,14 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0032](./0032-agent-requests-are-decisions.md) | Agent requests are Decisions; a calling agent may answer the agent it called | accepted |
 | [0033](./0033-one-krama-guide-for-every-agent.md) | One Krama guide for every agent | accepted |
 | [0034](./0034-attachments-are-artifacts-passed-by-reference.md) | Attachments are artifacts, passed by reference | accepted |
+| [0035](./0035-agents-run-under-runners-that-dial-out.md) | Agents run under runners that dial out; hosted agents run in per-organisation sandboxes | proposed |
+| [0036](./0036-multi-tenant-control-plane.md) | One codebase serves a multi-tenant hosted service and a local install; organisations are isolated | proposed |
+| [0037](./0037-repository-layout-and-open-core.md) | One monorepo with fenced zones for core, protocol, runner and enterprise code | proposed |
 
 Runtime notes dated 2026-10-11 in ADR-0008 and ADR-0010 record successful native Codex/Copilot dispatch and polling, plus the remaining governance approval, HTTP usage and worker-session limitations. Their accepted decisions remain in force.
 
 The implementation note dated 2026-10-16 in [ADR-0019](./0019-agent-catalogue-and-packs-are-two-layers.md) records Git-installed agent registration, version history, consent and runtime configuration.
 
 The note dated 2026-12-15 in [ADR-0030](./0030-durable-a2a-conversation-and-human-in-the-loop.md) points to [ADR-0032](./0032-agent-requests-are-decisions.md), which refines it.
+
+Revisions dated 2026-12-15 in ADR-0003, ADR-0010, ADR-0011, ADR-0014 and ADR-0021, and notes in ADR-0004, ADR-0013, ADR-0015, ADR-0027 and ADR-0029, point to [ADR-0035](./0035-agents-run-under-runners-that-dial-out.md) (runners and hosted execution) and [ADR-0036](./0036-multi-tenant-control-plane.md) (multi-tenancy), which change their single-machine and single-tenant assumptions.

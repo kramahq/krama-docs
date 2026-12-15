@@ -17,3 +17,7 @@ A restarted agent keeps its port when it is free. At each orchestrator turn Kram
 - Simple and sufficient for one machine.
 - A moved address costs caller restarts.
 - Distributed deployments need the proxy or a registry; the port is the extension point.
+
+## Revision (2026-12-15): addresses across machines
+
+The deferred proxy is now part of [ADR-0035](./0035-agents-run-under-runners-that-dial-out.md). Agents of a run placed on the same runner keep stable loopback addresses as decided here. When a caller and the agent it calls are on different runners, the caller's runner gives it a loopback stand-in for that agent and the control plane relays the call, so the address in the caller's configuration stays stable even if the agent is restarted elsewhere or its runner reconnects. "Simple and sufficient for one machine" remains true for a local install.
