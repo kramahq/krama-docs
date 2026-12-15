@@ -44,6 +44,16 @@ The connection resumes after a drop from the last acknowledged frame. Agents kee
 
 **Updates are pushed by the server and verified by the runner.** A small launcher that rarely changes starts the current runner version; versions are kept side by side. The server announces the minimum and recommended version on connect and may announce an update at any time; the runner downloads it from the fixed release host (the server names only a version, never a location), verifies a signature made by a release key the control plane does not hold, drains active runs, and restarts into it. If the new version does not reconnect healthily, the launcher returns to the previous one. Downgrades are refused except that rollback. Organisations choose automatic, approved or pinned updates; a runner below the minimum version may connect only to update. The runner also installs and updates pinned versions of the wrappers in its own directory; provider CLIs remain the user's.
 
+**Compatibility across versions.** Runners on users' machines will sometimes be older than the server, so the server never requires runners to change in lockstep with it. The in-process runner ships with the server, and hosted sandbox images are rolled with it; only runners on users' machines drift.
+
+- The runner offers the protocol versions it supports and the server chooses one, plus named features.
+- An additive change goes behind a feature and needs no new version.
+- A breaking change is a new protocol version, and the server keeps the previous one for a stated window.
+- Releases go server first (speaking old and new), then runners through self-update, then the minimum version is raised; a runner below it may connect only to update.
+- For each protocol version a JSON Schema and a conformance kit of scripted exchanges are published, so a runner in any language can be checked against it.
+- The server's tests run the kit against the current and recent runner releases.
+- The protocol's schemas are written in the shared TypeScript contract today and exported as JSON Schema. If a runner in another language is built, the source of truth moves to a language-neutral form.
+
 **Data.** By default a runner uploads everything the server needs for a lossless record (ADR-0013): the transcript, tool calls and results, usage, and the workspace changes of each agent turn. The user is told at enrolment what is uploaded and what never is (secret values, CLI logins, files outside the allowed folders). Every frame leaves through one function in the runner, so redaction rules, and masking of the values of local secrets that only the runner knows, apply to every backend in one place.
 
 **Placement is per agent.** Each agent of a run, the orchestrator included, is placed hosted or on a runner. Agents placed together share a runner and loopback. When a caller and the agent it calls are on different runners, the caller's runner gives it a loopback stand-in for that agent and the control plane relays the A2A stream; the relayed call is recorded like any other. Placement is a pure engine function and refuses hosted placement of a backend that has only a subscription login, a runner that lacks the backend or its sign-in, a runner that belongs to another person unless shared, and anything over the organisation's quota.
