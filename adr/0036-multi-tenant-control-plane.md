@@ -27,3 +27,12 @@ ADR-0021 said Krama is self-hosted and not a hosted service, and ADR-0014 said t
 - Adding the organisation id now is cheaper than after more tables exist; it becomes a migration for existing local data, which moves into the built-in organisation.
 - Hosting brings work a local install does not have: sign-in, quotas, per-organisation keys, data residency and retention promises.
 - Supersedes the "not multi-tenant" decisions of ADR-0014 and ADR-0021, which carry dated notes pointing here.
+
+## Note (2026-12-16): how row-level security is set up
+
+As built in M13.0b:
+
+- Every tenant table has forced row-level security with one policy: rows whose `org_id` equals the transaction's `app.org_id` setting. A transaction that sets no organisation sees no rows.
+- **One exception:** the jobs table also accepts `app.all_orgs = 'jobs'`. Only the scheduler's loop sets it, to claim due jobs fairly across organisations in one statement. No other table honours it.
+- **Restricted role:** when Krama connects as a user that bypasses row-level security (a superuser, `BYPASSRLS`, or the embedded database), it creates a restricted role `krama_app` and runs each organisation's transactions as that role. Operators are advised to connect as an ordinary owner instead (see the Postgres guide).
+- **Sign-in lookups:** sign-in has to look some things up before an organisation is known (a provider connection by email domain, a session by its hash, a person by issuer and subject). These lookups are a deliberate, narrow exception, documented with the identity tables.

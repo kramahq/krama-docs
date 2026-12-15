@@ -35,6 +35,15 @@ Database: Postgres at db.example.com:5432
 
 The connection string holds a password, so Krama does not log it or return it from the API.
 
+## Which database user to use
+
+Every organisation's data is kept apart by Postgres row-level security: each table holding an organisation's data only shows rows of the organisation a request acts in, and a query that names no organisation sees nothing. How that is enforced depends on the user Krama connects as.
+
+- **Recommended: an ordinary user that owns Krama's tables.** Create the user without `SUPERUSER` or `BYPASSRLS`, make it the owner of the database (or give it `CREATE` on the schema), and connect as it. Krama turns on *forced* row-level security, so the rules apply to the owner too.
+- **A superuser or a `BYPASSRLS` user also works**, but such a user skips row-level security. Krama then creates a restricted role, `krama_app`, and runs every organisation's queries as that role. The connecting user must be allowed to create roles (`SUPERUSER` or `CREATEROLE`). `krama_app` belongs to the whole Postgres cluster and is shared by every Krama database in it; its permissions are granted per database.
+
+With the embedded database Krama always uses the second way; nothing needs configuring.
+
 ## What stays in the home folder
 
 The database holds runs, steps, decisions, schedules, the event log and the audit ledger. Files stay in `<home>` on the machine that runs Krama, whichever database you use: the access token, installed packs, artifacts, audit blobs and the agents' working files.
