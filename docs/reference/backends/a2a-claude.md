@@ -7,7 +7,7 @@ Anthropic Claude via the Claude Agent SDK.
 | | |
 |---|---|
 | Package | `a2a-claude` (executable `a2a-claude`) |
-| Install | `npm i -g a2a-claude` |
+| Install | `npm i -g a2a-claude@1.2.0` |
 | Config section | `claude` |
 | Workspace key | `claude.workingDirectory` |
 | System prompt key | `claude.systemPromptAppend` |
@@ -20,16 +20,14 @@ Anthropic Claude via the Claude Agent SDK.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-claude is installed. Install: `npm i -g a2a-claude`
-- **auth**: ANTHROPIC_API_KEY is available to the agent. Install: `Create a key at console.anthropic.com and bind it as a secret.`
-
-Run `krama doctor` to check them on your machine.
+- **wrapper**: a2a-claude is installed. Install: `npm i -g a2a-claude@1.2.0`
+- **auth**: ANTHROPIC_API_KEY or a local Claude Code login is available to the agent. Install: `Run `claude` once and sign in, or create a key at console.anthropic.com and bind it as a secret.`
 
 ## Environment
 
 | Variable | Required | | Description |
 |---|---|---|---|
-| `ANTHROPIC_API_KEY` | yes | secret | Anthropic API key for the Claude Agent SDK. |
+| `ANTHROPIC_API_KEY` | no | secret | Optional Anthropic API key; a local Claude Code login also authenticates the wrapper. |
 | `CLAUDE_MODEL` | no |  | Model override (same as options.model). |
 | `CLAUDE_EFFORT` | no |  | Reasoning effort override. |
 
@@ -56,7 +54,8 @@ Set these under `backend.options` in an agent definition.
 | `maxBudgetUsd` | number | Max budget in USD per query. |
 | `maxTurns` | number | Max conversation turns per query (runaway protection). |
 | `model` | string | Model (e.g. |
-| `permissionMode` | `acceptEdits`, `dontAsk`, `plan`, `bypassPermissions` | Permission mode. **(high risk)** |
+| `outputFormat` | object | Structured output: a JSON schema the final answer must match. |
+| `permissionMode` | `acceptEdits`, `dontAsk`, `plan`, `bypassPermissions`, `default` | Permission mode. **(high risk)** |
 | `sandbox` | object | Opaque SDK sandbox settings passthrough (OS-level command sandboxing). |
 | `settingSources` | string[] | Filesystem settings sources to load. |
 | `systemPromptAppend` | string | Appended to the claude_code preset system prompt (developerInstructions analog). |

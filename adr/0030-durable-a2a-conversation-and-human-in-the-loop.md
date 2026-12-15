@@ -30,3 +30,7 @@ The conversation half is built; the human-in-the-loop half is still M4.10, so th
 - **After a dropped stream.** If the agent had already answered, the engine follows the task with `SubscribeToTask` (up to three times) and then reads it with `GetTask`. Artifacts the agent repeats are stored once (by name and content hash). A state event for a step that has already finished is ignored and noted on the transcript.
 - **After a restart.** `failOrphaned` asks the agent what it holds: a finished task is taken over, a running one is canceled (so it does not spend unattended) and the step is failed so a person can choose to retry it.
 - **Not built.** A periodic `GetTask` sweep of open tasks while the server runs (reconciliation happens after a drop and after a restart, not on a timer), `ListTasks` sweeps, and push callbacks.
+
+## Note (2026-12-15)
+
+[ADR-0032](./0032-agent-requests-are-decisions.md) refines the human-in-the-loop half: it records how an agent's permission prompts and questions become Decisions.
