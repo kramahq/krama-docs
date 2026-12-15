@@ -17,3 +17,7 @@ Krama starts **one child process per agent instance** from the wrapper's CLI, wi
 - Any backend that has a wrapper works the same way, and a crashing agent cannot take the server down.
 - Krama owns process lifecycle: ports, health, restart, cleanup.
 - A process per agent costs memory and start-up time; embedding remains possible behind the same port if that ever matters.
+
+## Revision (2026-12-15): processes are started by a runner, which may be remote
+
+[ADR-0035](./0035-agents-run-under-runners-that-dial-out.md) keeps one wrapper process per agent instance and A2A to reach it, but moves who starts it. A **runner** starts and supervises the processes: built into the server for a local install, installed on a user's machine, or inside a hosted sandbox. "Krama owns process lifecycle" now means Krama decides and the runner carries it out; ports, health, restart and cleanup happen on the runner's machine. "A crashing agent cannot take the server down" still holds, and for remote and hosted runners the agent no longer shares the server's machine at all.

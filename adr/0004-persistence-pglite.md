@@ -20,3 +20,7 @@ A one-day spike measured: durable restart, paths with spaces, transaction rollba
 - One process owns a PGlite directory; running two servers on one data directory is unsupported.
 - PGlite serialises queries on one connection, which is acceptable for a single-user local tool; hosted scale uses Postgres.
 - If PGlite ever proves unreliable, the `Store` port allows a SQLite adapter without touching the engine.
+
+## Note (2026-12-15)
+
+[ADR-0036](./0036-multi-tenant-control-plane.md) relies on PGlite being Postgres: organisation isolation uses Postgres row-level security, and the same policies run locally and when hosted.

@@ -1,0 +1,29 @@
+# ADR-0036: One codebase serves a multi-tenant hosted service and a local install; organisations are isolated
+
+- Status: proposed
+- Date: 2026-12-15
+- Tasks: M13.0
+
+## Context
+
+ADR-0021 said Krama is self-hosted and not a hosted service, and ADR-0014 said there is no tenant boundary. Krama will now also be offered as a public, multi-tenant hosted service. People sign in, and everything their organisation configures and produces (projects, packs, agents, runs, decisions, transcripts, artifacts, secrets, schedules, runners) must be invisible to every other organisation. The local install on a laptop must keep the same features and maturity as the hosted service, so tenancy cannot be a separate product.
+
+## Decision
+
+**Tenancy is part of the one codebase.**
+
+- **Every tenant-owned record carries an organisation id.** A local install has one built-in organisation, so local and hosted run the same code paths and the same tests.
+- **Isolation is enforced twice.** The storage adapter hands out only repositories scoped to one organisation, and a command without an organisation cannot get one. Postgres row-level security keyed on the organisation of the current transaction is the backstop. The embedded database used locally (ADR-0004) is Postgres, so the same policies run and are tested on a laptop.
+- **Storage outside the database is per organisation too:** artifact and audit blob keys carry the organisation; event streams and live topics are per organisation; the audit hash chains (ADR-0013) are per organisation; git mirrors and checkouts (ADR-0015) are per organisation and never shared, because a shared mirror of a private repository would leak it.
+- **Identity.** People sign in with OpenID Connect when hosted. A principal belongs to one or more organisations with the roles of ADR-0014 given per organisation. The static local token maps to a principal in the built-in organisation.
+- **Secrets.** Each organisation has its own secret store, encrypted with a key-management service or held in an external secret manager the organisation chooses. It holds the credentials for hosted agents (ADR-0035). Secrets on a user's own machine stay there and are resolved by the runner.
+- **Quotas per organisation:** concurrent runs, hosted sandbox time, storage, runners. Usage and cost remain provider-reported (ADR-0012) and are attributed per organisation.
+- **Offboarding** deletes an organisation's records, blobs, mirrors and sandbox namespace; audit retention and legal hold rules decide what must be kept and for how long.
+
+## Consequences
+
+- One product to build and test; a self-hosting organisation runs the same software with one organisation or several.
+- Every query, blob key, stream and cache key must carry the organisation, and a test suite must prove that one organisation cannot read another's data through each port.
+- Adding the organisation id now is cheaper than after more tables exist; it becomes a migration for existing local data, which moves into the built-in organisation.
+- Hosting brings work a local install does not have: sign-in, quotas, per-organisation keys, data residency and retention promises.
+- Supersedes the "not multi-tenant" decisions of ADR-0014 and ADR-0021, which carry dated notes pointing here.

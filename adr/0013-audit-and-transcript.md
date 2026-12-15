@@ -48,3 +48,7 @@ Everything said and done in a run is now written to the run's chain before it is
 **Findings** are written when a run closes: an agent that was meant to report to the sink, was seen working and never did; a start with no end; records that could not be written. An event that cannot be attributed to a run goes to the control chain with what it said. A run then ends with a summary record. If a record cannot be written the run carries on, the failure is counted and reported, and a stricter mode that stops the run is available.
 
 **Not yet covered:** an event the wrapper delivered on two channels would be recorded twice (it sends each event on one channel only today, and its A2A copy has no event id); control records of who did what (identity is a later task); retention and export; a crash can lose writes that were still queued.
+
+## Note (2026-12-15)
+
+With [ADR-0035](./0035-agents-run-under-runners-that-dial-out.md) an agent may run on a user's machine or in a hosted sandbox. Its runner uploads the full transcript by default, so this record stays lossless, and masks the values of secrets that only the runner knows before anything leaves the machine; the server's masking described here remains as a second layer. With [ADR-0036](./0036-multi-tenant-control-plane.md) the hash chains, blob keys and exports are per organisation.

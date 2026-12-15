@@ -25,3 +25,7 @@ The normaliser still shortens long text and raw payloads for the activity feed, 
 ## Runtime limitation (2026-10-11)
 
 Copilot `1.8.3-canary-20261011154949` delivered real worker file-tool events to the authenticated HTTP sink during native delegation, but did not deliver lifecycle or usage. The same worker reported tokens/calls/credits through terminal A2A `x-usage` on a direct call; currency cost was `null`. Its usage publishing bypasses the selected HTTP event emitter ([wrapper #56](https://github.com/shashikanth-gs/a2a-wrapper/issues/56)). The normaliser cannot account for usage it never receives. Until this is fixed, native Copilot activity can be visible while its usage remains unreported; an empty usage ledger is not evidence of zero usage or cost.
+
+## Revision (2026-12-15): the sink is reached through the runner
+
+The consequence "loopback only: remote agents would need an authenticated remote ingest" is resolved by [ADR-0035](./0035-agents-run-under-runners-that-dial-out.md). An agent still posts to a loopback address, but that address is a stand-in inside its runner, which forwards the events over the runner's authenticated connection (and keeps them in a local spool while the connection is down). One normaliser and one `ingest` flow remain; attribution rules are unchanged, and the runner's identity and organisation ([ADR-0036](./0036-multi-tenant-control-plane.md)) are added to what is checked.
