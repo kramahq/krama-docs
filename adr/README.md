@@ -70,6 +70,7 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0031](./0031-triggers-schedules-over-one-job-queue.md) | Triggers: schedules as API objects over one internal job queue; sleeping runs | accepted |
 | [0032](./0032-agent-requests-are-decisions.md) | Agent requests are Decisions; a calling agent may answer the agent it called | accepted |
 | [0033](./0033-one-krama-guide-for-every-agent.md) | One Krama guide for every agent | accepted |
+| [0034](./0034-attachments-are-artifacts-passed-by-reference.md) | Attachments are artifacts, passed by reference | accepted |
 
 Runtime notes dated 2026-10-11 in ADR-0008 and ADR-0010 record successful native Codex/Copilot dispatch and polling, plus the remaining governance approval, HTTP usage and worker-session limitations. Their accepted decisions remain in force.
 

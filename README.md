@@ -9,6 +9,7 @@ Public documentation for [Krama](https://github.com/kramahq/krama): guides, conc
 - [Use Postgres](docs/guides/postgres.md): keep Krama's data in your own database
 - [Schedules and triggers](docs/guides/schedules-and-triggers.md): cron, interval, one-off and webhook schedules, sleep and wake, agent-made schedules
 - [Agents asking a person](docs/guides/agent-requests.md): permission prompts and questions in the inbox
+- [Attaching files to a run](docs/guides/attachments.md): images and documents as input, on a laptop or on shared storage
 - [Crash recovery](docs/guides/crash-recovery.md): what happens to runs when the server restarts
 - [Agent definitions](docs/guides/agent-definitions.md)
 - [Adding a backend](docs/guides/adding-a-backend.md)
