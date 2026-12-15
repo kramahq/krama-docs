@@ -40,6 +40,7 @@ krama serve --pack ./my-pack
 
 ```
 Krama is running at http://127.0.0.1:4747
+Open http://127.0.0.1:4747/#token=…
 Home: ~/.krama
 A new access token was written to ~/.krama/token
 Press Ctrl-C to stop.
@@ -48,6 +49,14 @@ Press Ctrl-C to stop.
 Keep this terminal open. Krama listens on `127.0.0.1` port 4747, keeps its data in `~/.krama`, and writes an access token to `~/.krama/token` the first time it starts. `--pack` can be repeated to load more than one pack. A pack that does not load is reported on the terminal and left out; the server still starts.
 
 Packs you installed earlier from Git are loaded from the home folder each time. See [Manage packs and agents from Git](./git-library.md).
+
+## Open the web app
+
+Open the link the server printed. It signs you in and removes the token from the address bar. The link is printed in full only on a terminal and only when the server listens on this machine; otherwise open the address and paste the token from `~/.krama/token` on the sign-in page.
+
+The web app has an inbox, runs, packs, agents and schedules. A run opens in the **Live** view: each agent of the team is on a stage, the one that is working pulses, a line lights up when one agent talks to another, and a sentence under the stage says what is happening. When the team needs you, the question appears under the stage with its answer buttons. **Replay** plays the run back from the start, and **Details** shows the full activity, artifacts, workspace and cost.
+
+The server serves the web app when it finds the built app (`pnpm build` in a checkout builds it). `--ui-dir <path>` points to another build and `--no-ui` turns it off.
 
 ## Use the command line
 
