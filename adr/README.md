@@ -67,7 +67,12 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0028](./0028-opentelemetry-genai-conventions-for-usage.md) | Usage uses OpenTelemetry generative-AI naming where applicable | proposed |
 | [0029](./0029-a2a-v1-native-through-the-official-sdk.md) | Speak A2A v1.0 natively through the official SDK; 0.3 only for older agents | accepted |
 | [0030](./0030-durable-a2a-conversation-and-human-in-the-loop.md) | Durable A2A conversations and human-in-the-loop handling | proposed |
+| [0031](./0031-triggers-schedules-over-one-job-queue.md) | Triggers: schedules as API objects over one internal job queue; sleeping runs | accepted |
+| [0032](./0032-agent-requests-are-decisions.md) | Agent requests are Decisions; a calling agent may answer the agent it called | accepted |
+| [0033](./0033-one-krama-guide-for-every-agent.md) | One Krama guide for every agent | accepted |
 
 Runtime notes dated 2026-10-11 in ADR-0008 and ADR-0010 record successful native Codex/Copilot dispatch and polling, plus the remaining governance approval, HTTP usage and worker-session limitations. Their accepted decisions remain in force.
 
 The implementation note dated 2026-10-16 in [ADR-0019](./0019-agent-catalogue-and-packs-are-two-layers.md) records Git-installed agent registration, version history, consent and runtime configuration.
+
+The note dated 2026-12-15 in [ADR-0030](./0030-durable-a2a-conversation-and-human-in-the-loop.md) points to [ADR-0032](./0032-agent-requests-are-decisions.md), which refines it.

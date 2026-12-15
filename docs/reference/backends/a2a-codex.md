@@ -7,7 +7,7 @@ OpenAI Codex via the Codex SDK.
 | | |
 |---|---|
 | Package | `a2a-codex` (executable `a2a-codex`) |
-| Install | `npm i -g a2a-codex` |
+| Install | `npm i -g a2a-codex@2.2.0` |
 | Config section | `codex` |
 | Workspace key | `codex.workingDirectory` |
 | System prompt key | `codex.developerInstructions` |
@@ -20,17 +20,15 @@ OpenAI Codex via the Codex SDK.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-codex is installed. Install: `npm i -g a2a-codex`
+- **wrapper**: a2a-codex is installed. Install: `npm i -g a2a-codex@2.2.0`
 - **git**: The workspace is a Git repository (or set options.skipGitRepoCheck). Install: `https://git-scm.com/downloads`
-- **auth**: OPENAI_API_KEY is available to the agent
-
-Run `krama doctor` to check them on your machine.
+- **auth**: OPENAI_API_KEY or a local Codex CLI login is available to the agent
 
 ## Environment
 
 | Variable | Required | | Description |
 |---|---|---|---|
-| `OPENAI_API_KEY` | yes | secret | OpenAI API key for the Codex SDK. |
+| `OPENAI_API_KEY` | no | secret | Optional OpenAI API key; a local `codex login` also authenticates the wrapper. |
 
 Bind secrets with `backend.secrets` (variable name to secret reference). Values are never written to config files.
 
@@ -41,7 +39,7 @@ Set these under `backend.options` in an agent definition.
 | Option | Type | Description |
 |---|---|---|
 | `additionalDirectories` | string[] | Additional directories to make accessible to Codex beyond workingDirectory. |
-| `approvalPolicy` | `never`, `on-request`, `on-failure`, `untrusted` | Tool approval policy for shell commands and MCP tool calls. **(high risk)** Default: `"never"`. |
+| `approvalPolicy` | `never`, `on-failure` | Tool approval policy for shell commands and MCP tool calls. **(high risk)** Default: `"never"`. |
 | `baseUrl` | string | Override the OpenAI API base URL (useful for corporate proxies). |
 | `codexPathOverride` | string | Override the path to the Codex CLI binary. |
 | `configOverrides` | object | Additional Codex configuration overrides passed as CodexOptions.config. |

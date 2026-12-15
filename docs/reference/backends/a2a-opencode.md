@@ -7,7 +7,7 @@ OpenCode through its local server API.
 | | |
 |---|---|
 | Package | `a2a-opencode` (executable `a2a-opencode`) |
-| Install | `npm i -g a2a-opencode` |
+| Install | `npm i -g a2a-opencode@2.2.0` |
 | Config section | `opencode` |
 | Workspace key | `opencode.projectDirectory` |
 | System prompt key | `opencode.systemPrompt` |
@@ -20,16 +20,16 @@ OpenCode through its local server API.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-opencode is installed. Install: `npm i -g a2a-opencode`
-- **server**: An OpenCode server is running (opencode serve). Install: `Install OpenCode (opencode.ai) and run `opencode serve`.`
-
-Run `krama doctor` to check them on your machine.
+- **wrapper**: a2a-opencode is installed. Install: `npm i -g a2a-opencode@2.2.0`
+- **server**: An OpenCode server is running (opencode serve). Install: `Install OpenCode (opencode.ai) and run `opencode serve`. OpenCode 2.x prints a server password at startup; bind it as OPENCODE_SERVER_PASSWORD.`
 
 ## Environment
 
 | Variable | Required | | Description |
 |---|---|---|---|
 | `OPENCODE_URL` | no |  | URL of the running OpenCode server (default http://localhost:4096). |
+| `OPENCODE_SERVER_PASSWORD` | no | secret | Password of an OpenCode 2.x server (HTTP Basic auth). Not needed for 1.x. |
+| `OPENCODE_API_VERSION` | no |  | OpenCode server API generation: auto, 1 or 2 (same as options.apiVersion). |
 | `OPENCODE_MODEL` | no |  | Model as provider/model. |
 | `OPENCODE_AGENT` | no |  | OpenCode agent preset. |
 
@@ -42,10 +42,13 @@ Set these under `backend.options` in an agent definition.
 | Option | Type | Description |
 |---|---|---|
 | `agent` | string | Default agent (e.g. |
+| `apiVersion` | `auto`, `1`, `2` | Which OpenCode server API generation to speak. Default: `"auto"`. |
 | `baseUrl` | string | OpenCode server base URL (default: "http://localhost:4096") |
 | `contextFile` | string | Filename for the pre-built domain context file in the workspace directory. |
 | `contextPrompt` | string | Default prompt sent to OpenCode to build the domain context file. |
 | `model` | string | Default model (e.g. |
+| `password` | string | Server password for OpenCode 2.x (`opencode serve` prints one at startup and requires HTTP Basic auth). **(secret)** |
 | `projectDirectory` | string | Target project directory for all OpenCode API calls |
 | `systemPrompt` | string | System prompt prepended to the first message of every session. |
 | `systemPromptMode` | `append`, `replace` | How the system prompt is applied when injected into the first user message. |
+| `username` | string | Basic-auth username sent with the password (default: "opencode"). |
