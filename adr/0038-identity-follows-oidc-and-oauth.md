@@ -38,3 +38,11 @@ Krama is used by organisations that already run an identity provider (Microsoft 
 - No long-lived bearer tokens: people's sessions live on the server, runner and service tokens are short-lived and bound to a key.
 - Krama must run a small, standards-correct authorization server (metadata, JWKS, token endpoint, registration, device endpoint, revocation). It must be built on maintained, certified libraries rather than hand-written cryptography, and tested against the OpenID conformance suite where it applies.
 - OAuth 2.1 is still a draft; the rules above are already required by RFC 9700, so later changes to the draft should not affect Krama's behaviour.
+
+## Note (2026-12-16): as built for runners (M13.3b)
+
+- **Library:** the authorization server runs on `oidc-provider` (OpenID-certified), with its OpenID Connect surface turned off; `jose` verifies proofs, assertions and tokens. Registration is Krama's own endpoint, because it must be gated: it opens only with a short-lived attach token bound to the runner's key, or a one-time enrolment token, and the request must be signed with the key being registered.
+- **Access tokens** for runners are JWTs (RFC 9068) of 15 minutes whose audience is the runner connect endpoint, bound to the runner's key (`cnf.jkt`). Runners renew with `client_credentials` and `private_key_jwt` plus DPoP; refresh tokens are not used. DPoP proofs are checked against the public URL and refused on replay across replicas; DPoP nonces are not used.
+- **Who may attach:** `operator` or higher by default; an organisation admin may require `author`, `operator` or `admin`, never lower.
+- **Enrolment tokens** are off by default per organisation, single use, valid for an hour, and stored only as a digest.
+- **Revocation** closes the runner's live connection at once and refuses its key and tokens afterwards.
