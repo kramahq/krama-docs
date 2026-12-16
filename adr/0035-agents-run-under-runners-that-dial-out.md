@@ -94,3 +94,10 @@ The attach and identity flows above are standard OAuth, as [ADR-0038](./0038-ide
 - A step whose runner has dropped is **waiting on its runner** (a step state), not failed, and nothing is sent again; when the runner returns, its calls are recovered by following or reading the task (ADR-0030).
 - **Grace period:** 15 minutes by default, 2 hours for runners that accept unattended runs, set per organisation. Past it, the run is paused with a plain reason and the owner is notified; it resumes once the runner is back (optionally by itself). Moving a run to another runner is a later decision point.
 - **Leases** last as long as the runner's grace period, are held by the runner the run was placed on, and are released only when the run ends or is placed elsewhere. Link sessions are kept at least as long, so a runner that is back in time resumes where it stopped.
+
+## Note (2026-12-16): on the user's machine and in hosted sandboxes, as built
+
+- **Local policy and consent** (M13.3c): a `runner.yaml` the control plane cannot read or change, safe defaults, and consent by bundle digest given on the machine (`krama runner approve <code>`). Unattended runs only if the policy accepts them, and then only pre-approved bundles.
+- **Install and attach** (M13.3e): `install.sh` / `install.ps1` served by the server, one executable per OS with a pinned Node, keys in the operating system's protected store, start at login as the user.
+- **Hosted sandboxes** (M13.4a, M13.4b): a provisioner port with Docker and Kubernetes adapters; one sandbox per run; on Kubernetes a namespace per organisation with restricted pod security, default-deny network policies, gVisor by default, and **warm pools per organisation, never shared between organisations**. The agent-sandbox project is supported as a mode, with plain pods as the default. A sandbox joins with a one-time token scoped to its run until hosted runners carry the full runner identity.
+- **Placement per agent** (M13.5a): each agent is placed hosted, on its owner's machine, or automatically; agents that call each other directly stay on one runner until runner-to-runner relay exists.
