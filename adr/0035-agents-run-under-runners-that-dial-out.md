@@ -88,3 +88,9 @@ The attach and identity flows above are standard OAuth, as [ADR-0038](./0038-ide
 - attaching uses the authorization code flow with PKCE over a loopback redirect (RFC 8252), or the device authorization grant (RFC 8628);
 - the runner registers its key by dynamic client registration (RFC 7591), with a one-time initial access token for pre-authorised machines;
 - it authenticates with `private_key_jwt` (RFC 7523) and uses short-lived access tokens bound to its key with DPoP (RFC 9449).
+
+## Note (2026-12-16): an absent runner (M13.3d)
+
+- A step whose runner has dropped is **waiting on its runner** (a step state), not failed, and nothing is sent again; when the runner returns, its calls are recovered by following or reading the task (ADR-0030).
+- **Grace period:** 15 minutes by default, 2 hours for runners that accept unattended runs, set per organisation. Past it, the run is paused with a plain reason and the owner is notified; it resumes once the runner is back (optionally by itself). Moving a run to another runner is a later decision point.
+- **Leases** last as long as the runner's grace period, are held by the runner the run was placed on, and are released only when the run ends or is placed elsewhere. Link sessions are kept at least as long, so a runner that is back in time resumes where it stopped.
