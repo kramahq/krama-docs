@@ -45,3 +45,7 @@ As built in M13.0, M13.0c and M13.0f:
 - **A sweep over every API route** proves no route reads or changes another organisation's data. A new route fails the sweep until it is classified.
 - **Quotas per organisation:** concurrent runs, runs per day, hosted sandbox minutes per month, storage and connected runners. A run over the concurrent limit is **queued** (run status `queued`) and starts when a slot frees. A request over a hard limit is refused with the problem code `quota_exceeded`. An organisation's own limit wins over the deployment default; a local install's built-in organisation never takes a default, so it stays unlimited unless a limit is set.
 - **Platform administrators** (configured for the deployment) set an organisation's limits; an organisation's admins can read its usage. Platform administration is separate from the per-organisation roles of ADR-0014.
+
+## Note (2026-12-16): secrets per organisation
+
+Each organisation's secrets are kept encrypted (AES-256-GCM) under a key derived from the deployment key, bound to the organisation and the secret's name, behind row-level security; HashiCorp Vault can hold them instead, per organisation. Values are never returned by the API; each use is recorded by name. A local install's built-in organisation keeps reading the environment first.
