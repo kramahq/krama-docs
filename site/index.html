@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Krama: a team of the coding agents you already use</title>
+    <meta
+      name="description"
+      content="Krama is an open-source control plane that runs Claude Code, Codex, GitHub Copilot, OpenCode and Antigravity as one team, asks a person when it matters, and keeps a record you can verify. Early alpha, Apache-2.0."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Krama: a team of the coding agents you already use" />
+    <meta
+      property="og:description"
+      content="Run Claude Code, Codex, Copilot, OpenCode and Antigravity as one team. It asks you when it matters and keeps a record you can verify. Open source, self-hosted, early alpha."
+    />
+    <meta property="og:image" content="assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Krama run on its Live view: a Claude lead with Codex and Copilot agents, waiting for a person to answer a question." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="nav">
+      <nav class="container" aria-label="Main">
+        <a class="wordmark" href="index.html" aria-label="Krama home">
+          <span class="mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M10 6v20M10 16l11-10M10 16l11 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Krama
+        </a>
+        <ul>
+          <li><a href="why/index.html">Why Krama</a></li>
+          <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+          <li class="hide-narrow"><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="hero-text">
+            <h1 id="hero-title">Your coding agents, working as one team</h1>
+            <p class="lead">Claude Code, Codex, Copilot, OpenCode and Antigravity, asking you when it matters.</p>
+            <div class="actions">
+              <a class="button button-primary" href="https://github.com/kramahq/krama">Get it on GitHub</a>
+              <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+              <a class="button" href="https://github.com/kramahq/krama-docs">Read the docs</a>
+            </div>
+            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
+            <div class="install" data-copy>
+              <code>npx kramahq serve</code>
+              <button class="copy" type="button" hidden>Copy</button>
+            </div>
+            <p class="note">
+              Early alpha, Apache-2.0. Publishing to npm with the first release. Today:
+              <a href="https://github.com/kramahq/krama">clone and build</a>.
+            </p>
+          </div>
+          <figure class="screen">
+            <picture>
+              <source srcset="assets/screens/live-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="assets/screens/live-light.webp"
+                width="2384"
+                height="1800"
+                fetchpriority="high"
+                alt="A run called Partner onboarding API on Krama's Live view. A lead agent on Claude sits in the middle, with an analyst and an architect on Copilot, a developer on Codex and a reviewer on Copilot. A line runs from the lead to You, with the question: which partner auth flow? The run has spent 11.90 dollars of a 40 dollar cap."
+              />
+            </picture>
+            <figcaption>One <code>sdlc</code> run: Claude leads, Codex builds, Copilot reviews, and the lead waits for you.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="inbox-title">
+        <div class="container">
+          <div class="head">
+            <h2 id="inbox-title">It asks before it matters</h2>
+            <p>Every question and permission prompt from every agent lands in one inbox, and your answer goes back to the request that asked.</p>
+          </div>
+          <div class="pair">
+            <figure class="screen">
+              <picture>
+                <source srcset="assets/screens/inbox-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="assets/screens/inbox-light.webp"
+                  width="2880"
+                  height="1800"
+                  loading="lazy"
+                  alt="The Inbox with eight items waiting: two reviews, an approval for a production deploy, a budget question, an access request, a pack install and the open question, which partner auth flow, with three answers to choose from."
+                />
+              </picture>
+            </figure>
+            <figure class="screen phone">
+              <picture>
+                <source srcset="assets/screens/phone-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="assets/screens/phone-light.webp"
+                  width="780"
+                  height="1688"
+                  loading="lazy"
+                  alt="The same question on a phone, with OAuth client credentials chosen and a Confirm button at the bottom of the screen."
+                />
+              </picture>
+              <figcaption>The same question on a phone.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="trust-title">
+        <div class="container">
+          <div class="head">
+            <h2 id="trust-title">Treated like any software you ship</h2>
+          </div>
+          <div class="bento">
+            <article class="tile tile-a">
+              <h3>Teams you can version and review</h3>
+              <p>A pack is one file in git, pinned to a commit. You see what it asks for before it installs, and an update shows a diff.</p>
+              <figure class="screen">
+                <picture>
+                  <source srcset="assets/screens/consent-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="assets/screens/consent-light.webp"
+                    width="1452"
+                    height="1160"
+                    loading="lazy"
+                    alt="Installing the tech-debt pack: a review of the access it asks for, with two of six permissions allowed. Each MCP server shows its address, its risk, why it is needed and which agent asked."
+                  />
+                </picture>
+              </figure>
+            </article>
+            <article class="tile tile-b">
+              <h3>Your laptop never opens a port</h3>
+              <p>A runner dials out on 443. Agents work where your code and logins already are.</p>
+              <figure class="screen">
+                <picture>
+                  <source srcset="assets/screens/machines-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="assets/screens/machines-light.webp"
+                    width="1668"
+                    height="1040"
+                    loading="lazy"
+                    alt="Machines: a macOS laptop and an Ubuntu build server online, a Windows laptop offline with an update waiting."
+                  />
+                </picture>
+              </figure>
+            </article>
+            <article class="tile tile-c">
+              <h3>A record you can prove</h3>
+              <p>Every message, tool call and approval, hash-chained and sealed. <code>krama audit verify</code> checks an export offline.</p>
+              <figure class="screen">
+                <picture>
+                  <source srcset="assets/screens/activity-dark.webp" media="(prefers-color-scheme: dark)" />
+                  <img
+                    src="assets/screens/activity-light.webp"
+                    width="2320"
+                    height="1120"
+                    loading="lazy"
+                    alt="A run's activity: each line has a time, the agent, and what it did, from reading the Jira story to applying a patch, running the tests and the review."
+                  />
+                </picture>
+              </figure>
+            </article>
+            <article class="tile tile-d">
+              <h3>Laptop to cluster, open source</h3>
+              <p>One command with an embedded database. The same server runs on Kubernetes with Postgres, organisations and OIDC sign-in.</p>
+              <dl class="facts">
+                <div>
+                  <dt>Licence of the core</dt>
+                  <dd>Apache-2.0</dd>
+                </div>
+                <div>
+                  <dt>Runs on</dt>
+                  <dd>Windows, macOS, Linux</dd>
+                </div>
+                <div>
+                  <dt>Between agents</dt>
+                  <dd>A2A 1.0 and MCP</dd>
+                </div>
+                <div>
+                  <dt>Agents today</dt>
+                  <dd>Claude Code, Codex, Copilot, OpenCode, Antigravity</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cost-title">
+        <div class="container split">
+          <div class="split-text">
+            <h2 id="cost-title">Real cost, or no number</h2>
+            <p>Cost is what the provider reported, never an estimate. One budget counts the whole team, and reaching it stops the run until you decide.</p>
+          </div>
+          <figure class="screen">
+            <picture>
+              <source srcset="assets/screens/cost-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="assets/screens/cost-light.webp"
+                width="2880"
+                height="1800"
+                loading="lazy"
+                alt="A run's cost: 11.90 dollars, 30 percent of a 40 dollar cap, split by agent with tokens (analyst 1.90, architect 2.60, developer 6.10, reviewer 1.30) and by phase."
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="rest-title">
+        <div class="container">
+          <div class="head">
+            <h2 id="rest-title">Made for work that takes hours</h2>
+          </div>
+          <ul class="rows">
+            <li>
+              <h3>Close the laptop</h3>
+              <p>Runs survive restarts and overnight waits, and never send work twice.</p>
+            </li>
+            <li>
+              <h3>Hosted agents are untrusted</h3>
+              <p>One sandbox per run, allow-listed egress, no mounted credentials.</p>
+            </li>
+            <li>
+              <h3>Open protocols</h3>
+              <p>A2A 1.0 and MCP. An outside agent joins by its address.</p>
+            </li>
+            <li>
+              <h3>Not only code</h3>
+              <p>A different pack makes a fix desk or a deck studio.</p>
+            </li>
+            <li>
+              <h3>Clear about logins</h3>
+              <p>Copilot and Codex subscriptions run on your machine. Claude and Antigravity take an API key or a cloud credential.</p>
+            </li>
+          </ul>
+          <p class="more"><a href="why/index.html">All thirteen differences</a></p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="start-title">
+        <div class="container">
+          <div class="band-text">
+            <h2 id="start-title">Early alpha, open from day one</h2>
+            <p>Expect rough edges, and tell us about them.</p>
+          </div>
+          <div class="band-do">
+            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
+            <div class="install" data-copy>
+              <code>npx kramahq serve</code>
+              <button class="copy" type="button" hidden>Copy</button>
+            </div>
+            <p class="note">
+              Publishing to npm with the first release. Today:
+              <a href="https://github.com/kramahq/krama">clone and build</a>.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="https://github.com/kramahq/krama">Get it on GitHub</a>
+              <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+              <a class="button" href="https://github.com/kramahq/krama-docs">Read the docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer after-band">
+      <div class="container">
+        <a class="wordmark" href="index.html" aria-label="Krama home">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M10 6v20M10 16l11-10M10 16l11 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Krama
+        </a>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kramahq/krama">Source code</a></li>
+          <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+          <li><a href="https://github.com/kramahq/krama-docs">Documentation</a></li>
+          <li><a href="https://github.com/kramahq/krama-packs">Packs</a></li>
+          <li><a href="why/index.html">Why Krama</a></li>
+          <li><a href="https://github.com/kramahq/krama/issues">Issues</a></li>
+          <li><a href="https://github.com/kramahq/krama/blob/main/LICENSE">Licence</a></li>
+        </ul>
+        <small>
+          Open source under Apache-2.0. The screens show the demo workspace that ships with the web app; its people, runs and costs are sample data. Agent names belong to their owners. Set in Atkinson Hyperlegible (SIL Open Font License).
+        </small>
+      </div>
+    </footer>
+  </body>
+</html>

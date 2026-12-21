@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>How Krama is different</title>
+    <meta
+      name="description"
+      content="Thirteen ways Krama differs from other agent tools: a mixed-vendor team in one run, one inbox for people, versioned packs, runners that dial out, a record you can verify offline, and an open, self-hosted core."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How Krama is different" />
+    <meta
+      property="og:description"
+      content="What most agent tools do, what Krama does instead, and what Krama does not claim yet, in thirteen points."
+    />
+    <meta property="og:image" content="../assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Krama run on its Live view: a Claude lead with Codex and Copilot agents, waiting for a person to answer a question." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="nav">
+      <nav class="container" aria-label="Main">
+        <a class="wordmark" href="../index.html" aria-label="Krama home">
+          <span class="mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M10 6v20M10 16l11-10M10 16l11 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Krama
+        </a>
+        <ul>
+          <li><a href="index.html" aria-current="page">Why Krama</a></li>
+          <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+          <li class="hide-narrow"><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="doc-head" aria-labelledby="why-title">
+        <div class="container">
+          <h1 id="why-title">How Krama is different</h1>
+          <p>Other approaches, Krama’s approach, and what Krama does not claim yet.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <ol class="topics">
+          <li class="topic">
+            <h2>One run, agents from several vendors</h2>
+            <div class="topic-body">
+              <p class="others">Most tools run one agent per task, or several sessions side by side that a person keeps in step by hand.</p>
+              <p><strong>In Krama one run is one team.</strong> A lead on any backend delegates to specialists on any other, and they can call each other directly. Which backend plays which role is the pack author’s choice.</p>
+              <p class="limit">Not claimed yet: measured quality gains from mixing vendors.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Run the agents you already trust</h2>
+            <div class="topic-body">
+              <p class="others">Agent frameworks hand you a loop, tools and prompts to assemble. The approval screens, the audit and the hosting are yours to build.</p>
+              <p><strong>A Krama agent is a coding agent that already works,</strong> started through an open wrapper that makes it an A2A server. Krama does the wiring: processes, delegation, decisions, the record and the screens. When a vendor improves its agent, your team has it that day.</p>
+              <p class="limit">Not claimed yet: any agent out of the box. Five backends have wrappers; anything else must speak A2A.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>One inbox for every question</h2>
+            <div class="topic-body">
+              <p class="others">Most tools leave a question in a terminal for whoever is watching, or give you an interrupt and leave the screen to you.</p>
+              <p><strong>A permission prompt or a question from any agent becomes a decision in the Inbox,</strong> and the answer goes back to the exact request that asked. Decisions can be snoozed or reassigned. A run that waits long enough goes to sleep and wakes with its state.</p>
+              <p class="limit">Not claimed yet: every backend’s prompts. They round-trip where the backend supports it; Codex and Copilot have known gaps.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Teams you can version, diff and roll back</h2>
+            <div class="topic-body">
+              <p class="others">A crew is usually code in someone’s repository or settings in a vendor’s console. Packaging formats describe one agent, not a team.</p>
+              <p><strong>A pack is a folder with one <code>krama-pack.yaml</code>:</strong> a lead, the agents it may call, and how they work together. It installs from a git URL pinned to a commit, shows what it asks for first, and installs only what you allow. An update shows a diff; a rollback restores every pin.</p>
+              <p class="limit">Not claimed yet: a marketplace. There are four first-party packs, not all run end to end against live agents.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Your laptop never opens a port</h2>
+            <div class="topic-body">
+              <p class="others">Managed platforms run agents in the vendor’s cloud. Self-hosted setups often need inbound rules to reach a developer’s machine.</p>
+              <p><strong>A runner opens one outbound connection on 443.</strong> Placement is per agent: the lead can be hosted while the developer works on a laptop with that person’s files and logins. A pack runs on a machine only after it was approved on that machine, under a local policy the server cannot change.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>A record you can prove</h2>
+            <div class="topic-body">
+              <p class="others">Observability tools keep traces for debugging. Audit trails inside closed products ask you to trust the vendor.</p>
+              <p><strong>Krama keeps a lossless transcript and a hash-chained audit.</strong> When a run ends, its transcript is sealed onto the chain. An export checks offline with <code>krama audit verify</code>, and a transcript cut short fails. Secret values are masked before anything is stored.</p>
+              <p class="limit">Not claimed yet: compliance with any regulation. Retention rules and legal hold are not built.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Laptop to cluster, Apache-2.0</h2>
+            <div class="topic-body">
+              <p class="others">Self-hosting is often a paid enterprise tier. Managed platforms cannot be self-hosted, and session managers stay on one machine.</p>
+              <p><strong>One codebase, one feature set.</strong> Locally it is one command with an embedded database. On Kubernetes it adds Postgres, replicas, organisations and OIDC sign-in. The open core includes roles, runners, hosted placement and the full audit.</p>
+              <p class="limit">Not yet: the npm package, which comes with the first release.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Real cost, and a budget that stops the team</h2>
+            <div class="topic-body">
+              <p class="others">Most tools multiply tokens by a price table, and most budgets send an alert after the money is spent.</p>
+              <p><strong>Cost is what the provider reported, or it is empty.</strong> Subscription usage shows in its own unit. A budget cap counts the whole team; reaching it ends the turn and opens a decision, and nothing restarts the run until a person acts.</p>
+              <p class="limit">Not claimed: savings. We have measured none.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Close the laptop, the run is still there</h2>
+            <div class="topic-body">
+              <p class="others">Durable execution is usually a separate service, or a framework feature you wire into your own agent.</p>
+              <p><strong>Every run is an ordered, replayable event log.</strong> After a crash Krama stops leftover processes and resumes with a brief of what happened. A delegation whose delivery is unknown is followed up, never sent again.</p>
+              <p class="limit">Not for every backend yet: sleeping needs one that keeps its sessions.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Built on the assumption an agent will be tricked</h2>
+            <div class="topic-body">
+              <p class="others">Many orchestrators run agents as plain processes or plain containers on a shared host.</p>
+              <p><strong>Hosted agents get one sandbox per run</strong> on a gVisor or Kata runtime, with a read-only root. Egress is an allow-list, the cloud metadata address is always blocked, and credentials are fetched per start, never mounted.</p>
+              <p class="limit">Not claimed yet: a security audit or certification. None has been done.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Open protocols between the agents</h2>
+            <div class="topic-body">
+              <p class="others">Inside a framework or a vendor platform, agents talk through that product’s own objects or API.</p>
+              <p><strong>A2A 1.0 is the native language between Krama and every agent,</strong> and tools reach agents as MCP over HTTP. An agent Krama did not start joins the team by its card URL, with the credentials the operator sets.</p>
+              <p class="limit">Not claimed yet: a tested catalogue of outside agents. The path is built; field experience is thin.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Not only a software factory</h2>
+            <div class="topic-body">
+              <p class="others">Coding orchestrators are built for code and pull requests. General frameworks start empty.</p>
+              <p><strong>The engine holds no domain words; the pack is the use case.</strong> <code>sdlc</code> takes a Jira story to tested code, <code>tech-debt</code> fixes a finding with the smallest safe change, <code>ai-dlc</code> runs the AI-driven life cycle, and <code>deck</code> turns files into a presentation.</p>
+            </div>
+          </li>
+          <li class="topic">
+            <h2>Know in five seconds what needs you</h2>
+            <div class="topic-body">
+              <p class="others">Developer tools are terminals and boards; control planes are admin consoles. The person approving a design is often neither audience.</p>
+              <p><strong>Every screen serves the person doing the work and the person running the installation.</strong> A run’s Live view shows who is working and who is talking, Replay plays it back, and Details has activity, files and cost. It works on a phone.</p>
+            </div>
+          </li>
+        </ol>
+
+        <section class="topic plain" aria-labelledby="logins-title">
+          <h2 id="logins-title">Which login is allowed where</h2>
+          <div class="topic-body">
+            <p>Krama uses your own logins and keys, and says which kind may be used where. A subscription login is only used on your own machine, never in a hosted sandbox.</p>
+            <table class="logins">
+              <thead>
+                <tr>
+                  <th scope="col">Agent</th>
+                  <th scope="col">Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GitHub Copilot, Codex</th>
+                  <td>Your subscription login</td>
+                </tr>
+                <tr>
+                  <th scope="row">Claude Code, Antigravity</th>
+                  <td>An API key or a cloud or enterprise credential</td>
+                </tr>
+                <tr>
+                  <th scope="row">OpenCode</th>
+                  <td>What its model provider allows</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="limit">Providers change their terms. Check them before you rely on a login; the <a href="https://github.com/kramahq/krama-docs">docs</a> link to each one.</p>
+            <!-- DOCS-URL-PLACEHOLDER: point the docs link above at the providers page of the docs site -->
+          </div>
+        </section>
+
+        <p class="more"><a href="../index.html">Back to the overview</a></p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <a class="wordmark" href="../index.html" aria-label="Krama home">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M10 6v20M10 16l11-10M10 16l11 10" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          Krama
+        </a>
+        <ul class="footer-links">
+          <li><a href="https://github.com/kramahq/krama">Source code</a></li>
+          <!-- DOCS-URL-PLACEHOLDER: replace with the docs site URL when it exists -->
+          <li><a href="https://github.com/kramahq/krama-docs">Documentation</a></li>
+          <li><a href="https://github.com/kramahq/krama-packs">Packs</a></li>
+          <li><a href="../index.html">Overview</a></li>
+          <li><a href="https://github.com/kramahq/krama/issues">Issues</a></li>
+          <li><a href="https://github.com/kramahq/krama/blob/main/LICENSE">Licence</a></li>
+        </ul>
+        <small>
+          Open source under Apache-2.0. Agent names belong to their owners. Set in Atkinson Hyperlegible (SIL Open Font License).
+        </small>
+      </div>
+    </footer>
+  </body>
+</html>
