@@ -1,6 +1,6 @@
 # Claude (`a2a-claude`)
 
-> Generated from the backend descriptor. Do not edit by hand; change `packages/agents/src/backends/a2a-claude.json`.
+> Generated from the backend descriptor. Do not edit by hand; change `runner/agent-runtime/src/backends/a2a-claude.json`.
 
 Anthropic Claude via the Claude Agent SDK.
 
@@ -22,6 +22,16 @@ Anthropic Claude via the Claude Agent SDK.
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
 - **wrapper**: a2a-claude is installed. Install: `npm i -g a2a-claude@1.2.0`
 - **auth**: ANTHROPIC_API_KEY or a local Claude Code login is available to the agent. Install: `Run `claude` once and sign in, or create a key at console.anthropic.com and bind it as a secret.`
+
+## Authentication
+
+A hosted agent only uses an `apiKey` or `cloudCredential` the organisation gave; `subscriptionLogin` is the person's own login on their own machine and is never used hosted. An agent states its mode with `backend.authMode`.
+
+| Mode | Environment | Confirmed | Description |
+|---|---|---|---|
+| `subscriptionLogin` (default) |  | yes | The Claude Code login (Pro or Max plan) of the person on the machine where the agent runs. Never used hosted. |
+| `apiKey` | `ANTHROPIC_API_KEY` | yes | An Anthropic API key. |
+| `cloudCredential` | `CLAUDE_CODE_USE_BEDROCK`, `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | no | Claude on Amazon Bedrock or Google Vertex AI, with the cloud account's own credentials. Taken from Claude Code's documentation; not yet confirmed through the wrapper. |
 
 ## Environment
 

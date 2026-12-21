@@ -1,6 +1,6 @@
 # GitHub Copilot (`a2a-copilot`)
 
-> Generated from the backend descriptor. Do not edit by hand; change `packages/agents/src/backends/a2a-copilot.json`.
+> Generated from the backend descriptor. Do not edit by hand; change `runner/agent-runtime/src/backends/a2a-copilot.json`.
 
 GitHub Copilot via the Copilot SDK.
 
@@ -22,6 +22,15 @@ GitHub Copilot via the Copilot SDK.
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
 - **wrapper**: a2a-copilot is installed. Install: `npm i -g a2a-copilot@3.1.0`
 - **gh** (optional): GitHub CLI authenticated (or GITHUB_TOKEN set). macOS: `brew install gh && gh auth login`. Windows: `winget install GitHub.cli, then gh auth login`. Linux: `https://cli.github.com then gh auth login`
+
+## Authentication
+
+A hosted agent only uses an `apiKey` or `cloudCredential` the organisation gave; `subscriptionLogin` is the person's own login on their own machine and is never used hosted. An agent states its mode with `backend.authMode`.
+
+| Mode | Environment | Confirmed | Description |
+|---|---|---|---|
+| `subscriptionLogin` (default) | `GITHUB_TOKEN` | yes | The GitHub CLI login, or a token (`GITHUB_TOKEN`) that carries a person's Copilot seat. A seat belongs to a person, so it is never used hosted. |
+| `apiKey` |  | no | Bring your own key: a model provider and key set in the `provider` option instead of a Copilot seat. |
 
 ## Environment
 

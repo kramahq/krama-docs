@@ -1,6 +1,6 @@
 # OpenCode (`a2a-opencode`)
 
-> Generated from the backend descriptor. Do not edit by hand; change `packages/agents/src/backends/a2a-opencode.json`.
+> Generated from the backend descriptor. Do not edit by hand; change `runner/agent-runtime/src/backends/a2a-opencode.json`.
 
 OpenCode through its local server API.
 
@@ -22,6 +22,15 @@ OpenCode through its local server API.
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
 - **wrapper**: a2a-opencode is installed. Install: `npm i -g a2a-opencode@2.2.0`
 - **server**: An OpenCode server is running (opencode serve). Install: `Install OpenCode (opencode.ai) and run `opencode serve`. OpenCode 2.x prints a server password at startup; bind it as OPENCODE_SERVER_PASSWORD.`
+
+## Authentication
+
+A hosted agent only uses an `apiKey` or `cloudCredential` the organisation gave; `subscriptionLogin` is the person's own login on their own machine and is never used hosted. An agent states its mode with `backend.authMode`.
+
+| Mode | Environment | Confirmed | Description |
+|---|---|---|---|
+| `subscriptionLogin` (default) |  | no | Whatever the OpenCode server was signed in with. It may be a plan login, and Krama cannot tell, so this is the default and is never used hosted. |
+| `apiKey` |  | no | Provider API keys held by the OpenCode server (its own `opencode auth` store or environment). The wrapper itself only sends the server password. |
 
 ## Environment
 
