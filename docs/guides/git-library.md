@@ -1,5 +1,7 @@
 # Manage packs and agents from Git
 
+This page has the flows in detail. For a shorter, task-first version for packs, see [Install and update packs](./packs.md).
+
 Open **Packs** or **Agents** in the library to browse, search and inspect the definitions available on your server. The **Installed** pack filter and **From Git** agent filter help find entries you manage. A server-provided entry may be read-only; its detail page explains when Git management is unavailable.
 
 ## Preview and install
@@ -10,7 +12,7 @@ Open **Packs** or **Agents** in the library to browse, search and inspect the de
 4. Allow each requested permission individually. Install stays unavailable until every request is allowed and the preview is valid, compatible and unexpired.
 5. Choose **Install**. The detail page shows the installed source and version history. Registering an agent does not start a process or verify that its backend is installed and signed in.
 
-Authors and operators can preview sources. Owners and administrators can install and manage them. Viewers can browse. The API enforces these roles as well as the UI controls.
+Authors, operators and administrators can preview sources. Administrators can install and manage them. Other roles can browse. The API enforces these roles as well as the UI controls.
 
 A changed source or expired review requires a new preview. The UI clears consent when you edit or refresh a review, so it applies to the version you actually reviewed.
 
@@ -26,4 +28,4 @@ Packs can be disabled to prevent new runs and enabled again later. **Remove** re
 
 Install consent is checked and recorded. Per-tool enforcement and revocation during a run remain separate work. Only access reported by the preview is shown; a backend that the server has not resolved is labelled accordingly. Missing secret references must be configured on the server before running the agent.
 
-The sample-data UI simulates lifecycle actions without fetching remote repositories or starting wrappers. Use a real server to install actual sources. See [agent definitions](./agent-definitions.md) for the HTTP lifecycle and source format.
+See [agent definitions](./agent-definitions.md) for the HTTP lifecycle and source format.
