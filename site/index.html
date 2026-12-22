@@ -70,18 +70,22 @@
         </div>
 
         <div class="container">
+          <div class="runs" role="group" aria-label="Sample run" data-runs hidden>
+            <button class="runs__btn" type="button" data-run="api" aria-pressed="true">Ship an API</button>
+            <button class="runs__btn" type="button" data-run="deck" aria-pressed="false">Make a board deck</button>
+          </div>
           <figure class="stage" tabindex="-1" data-stage data-state="waiting" data-layout="wide" aria-labelledby="stage-caption">
             <div class="stage__head">
               <div class="stage__name">
-                <span class="stage__run">Partner onboarding API</span>
+                <span class="stage__run" data-run-title>Partner onboarding API</span>
                 <span class="stage__status" data-status>Waiting for you</span>
               </div>
               <dl class="stage__facts">
-                <div><dt>Pack</dt><dd class="mono">delivery 0.3.0</dd></div>
+                <div><dt>Pack</dt><dd class="mono" data-pack>delivery 0.3.0</dd></div>
                 <div><dt>Elapsed</dt><dd class="mono" data-clock>00:41:12</dd></div>
                 <div class="stage__spend">
                   <dt>Reported spend</dt>
-                  <dd><span class="mono" data-spend>$2.84</span> <span class="mono stage__cap">of $40.00 cap</span></dd>
+                  <dd><span class="mono" data-spend>$2.84</span> <span class="mono stage__cap" data-cap>of $40.00 cap</span></dd>
                   <dd class="meter" aria-hidden="true"><span class="meter__fill" data-meter style="--p: 0.071"></span></dd>
                 </div>
               </dl>
@@ -446,6 +450,35 @@ Checked against itself only; POST /audit/verify also checks it against the serve
             </picture>
             <figcaption>The Cost tab of the sample run.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <!-- Beyond code: the deck pack -->
+      <section class="beyond" id="not-code" aria-labelledby="beyond-title">
+        <div class="container">
+          <div class="step__text step__text--row">
+            <h2 class="section-title" id="beyond-title">The same team, for work that is not code</h2>
+            <p>A pack decides what the team does. The <code>deck</code> pack turns a spreadsheet and a brief into a board presentation: a researcher writes the briefing, a writer drafts the outline, you approve it, and a designer builds the deck. The lead checks every number on a slide against the briefing.</p>
+          </div>
+          <figure class="shot shot--deck">
+            <picture>
+              <source media="(max-width: 40rem)" srcset="assets/screens/deck-narrow.webp" width="716" height="886" />
+              <img src="assets/screens/deck.webp" width="2320" height="2040" loading="lazy" alt="The Live view of the Q3 board update run from the deck pack, version 0.1.0: the lead, researcher, writer and designer, all on Claude, with $0.67 reported against a $10 cap. The lead asks you to approve the outline: 8 slides, opening with revenue and closing with next quarter’s plan. The answers are Approve and Ask for changes." />
+            </picture>
+            <figcaption>The Live view of a sample <code>deck</code> run, waiting on the outline.</figcaption>
+          </figure>
+          <div class="packs">
+            <div>
+              <h3 class="packs__title" id="packs-title">The first-party packs</h3>
+              <p class="packs__more"><a href="https://github.com/kramahq/krama-packs">On GitHub</a></p>
+            </div>
+            <dl class="packs__list" aria-labelledby="packs-title">
+              <div><dt><code>sdlc</code></dt><dd>Takes a Jira story from analysis to testing.</dd></div>
+              <div><dt><code>tech-debt</code></dt><dd>Fixes a security or dependency finding with the smallest safe change.</dd></div>
+              <div><dt><code>ai-dlc</code></dt><dd>The AI-Driven Development Life Cycle, a person at each gate.</dd></div>
+              <div><dt><code>deck</code></dt><dd>Turns your files and a brief into a presentation.</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
 

@@ -30,7 +30,11 @@ The page has one designed theme: dark, with one band in the light palette where 
 
 ## The hero stage
 
-The hero shows a sample run, "Partner onboarding API", built in HTML, CSS and SVG after the web app's Live view. With scripting on, it plays when it comes into view and stops at a question; the visitor answers it and the run finishes. With scripting off, or with reduced motion, the stage shows the waiting state at once, and an answer jumps to the end without animation. Spend on the stage follows the product's rule: only the Claude Code lead reports dollars; the Copilot agents report credits and the Codex agent no dollar figure.
+The hero shows two sample runs, built in HTML, CSS and SVG after the web app's Live view. A switch above the stage chooses between them: "Ship an API" (the run "Partner onboarding API", the default) and "Make a board deck" (the run "Q3 board update", from the first-party `deck` pack). With scripting on, a run plays when the stage comes into view or is chosen, and stops at a question; the visitor answers it and the run goes on. With scripting off, the switch is hidden and the stage shows the first run's waiting state. With reduced motion, a run goes straight to its question, and an answer jumps to the end without animation.
+
+Both runs are data in `assets/js/site.js`, one object each (its team, the lines between them, its question and its beats), played by one stage. Spend follows the product's rule: a node shows dollars only when its backend reported dollars, and the header's reported spend is the sum of those figures. In the API run only the Claude Code lead reports dollars; the Copilot agents report credits and the Codex agent no dollar figure. In the deck run all four agents run on Claude Code, so each shows the dollars it reported.
+
+In the deck run the person is asked once, after the outline, as the pack does: "Approve" lets the writer write the slides, the designer build the deck and the lead check every number; "Ask for changes" sends the outline back to the writer and asks again.
 
 ## Placeholders to replace at release
 
@@ -46,11 +50,12 @@ The Open Graph image uses a relative path (`assets/og.png`). Some link-preview s
 The screens come from the web app (`apps/ui` in the krama repository) running against its mock API (`apps/mock`), loaded with a demo state for this page:
 
 - a run, "Partner onboarding API", of an organisation's own pack `delivery` 0.3.0: a Claude Code lead, an analyst and a reviewer on Copilot, and a developer on Codex, waiting on one question;
-- the four first-party packs (`sdlc`, `tech-debt`, `ai-dlc`, `deck`) with their real descriptions;
+- the four first-party packs (`sdlc`, `tech-debt`, `ai-dlc`, `deck`) with their real descriptions, and `deck` with its real team (lead, researcher, writer, designer, all on Claude Code) and phases (research, outline, build, check);
+- a `deck` run, "Q3 board update", waiting on "Approve the outline?" after the researcher and the writer have reported their spend;
 - costs as the backends report them: dollars for the lead, credits for Copilot, nothing in dollars for Codex;
 - every tool call paired with its result and every agent marked finished when it is, so nothing reads as still working.
 
-Run the web app against the mock in that state and capture at device scale 2 as WebP: the Live view (replaying the lead's hand-off to the developer), the Activity tab and the Cost tab in the dark theme, the pack install review for `tech-debt` in the dark theme, and the Inbox with the question open, desktop and phone (390 wide), in the light theme. Crop each to the panel it shows, with a narrower crop for phones. Names in the screens are fictional sample names, and the footer says the data is sample data.
+Run the web app against the mock in that state and capture at device scale 2 as WebP: the Live view (replaying the lead's hand-off to the developer), the Activity tab and the Cost tab in the dark theme, the Live view of the `deck` run waiting on its outline in the dark theme (`deck.webp`, with the decision card from the 390-wide layout as `deck-narrow.webp`), the pack install review for `tech-debt` in the dark theme, and the Inbox with the question open, desktop and phone (390 wide), in the light theme. Crop each to the panel it shows, with a narrower crop for phones. Names in the screens are fictional sample names, and the footer says the data is sample data.
 
 ## Fonts
 
