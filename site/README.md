@@ -40,7 +40,7 @@ In the deck run the person is asked once, after the outline, as the pack does: "
 
 Search for these HTML comments:
 
-- `NPM-PLACEHOLDER`: above each place that shows `npx kramahq serve`. The package is not on npm yet, and each place carries a visible note ("On npm with the first release. Until then, clone and build."). At the first release, remove the comment and the note.
+- npm: the pages show `npx kramahq serve` with no caveat. Do not put the site live before `kramahq` is published on npm.
 - `DOCS-URL-PLACEHOLDER`: beside each link to the docs. They point at the `krama-docs` repository on GitHub (and its `docs/providers.md` for the providers' terms) until the docs site has an address.
 
 The Open Graph image uses a relative path (`assets/og.png`). Some link-preview services need an absolute URL: once the site has its address, change `og:image` in both pages to the full URL.

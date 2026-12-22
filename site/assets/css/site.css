@@ -8,7 +8,7 @@
 /* Hallmark · answered F15 · the 24px gap belongs to the stage header, a product component, and 40px to the stage graph margin; every page section uses the one 64px column gap */
 /* Hallmark · answered 58-warn · the hero sentence is 17 words, the copy the owner approved for the hero; the page total runs past 450 words because the brief fixes eleven sections and a thirteen-point why page */
 /* Hallmark · open 58 · landing: the runner section's login table and the record section's real `krama audit verify` output share one 900px window (about 160 words); why page: thirteen three-part rows run about 240 words a window. Both are brief-mandated content, reported to the supervisor, not waived */
-/* Hallmark · answered 59 · ten sections: the owner asked for a non-code example as its own section ("The same team, for work that is not code"), placed between cost and early alpha; its own windows stay under 95 words */
+/* Hallmark · answered 59 · nine sections: the owner asked for a non-code example as its own section ("The same team, for work that is not code"), placed between cost and the close; its own windows stay under 95 words */
 /* Hallmark · sloplint: landing 1 FAIL (58), why 1 FAIL (58), 0 REFLEX · hero-review: not run as a separate pass, folded into the finish review */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -301,14 +301,6 @@ h1, h2, h3 { color: var(--color-ink); }
 .packs__more { margin-top: var(--space-xs); font-size: var(--text-md); color: var(--color-muted); }
 .packs__more a { color: var(--color-ink-2); }
 
-/* Early alpha */
-.alpha { margin-top: var(--section-gap); padding-top: var(--section-gap-s); padding-bottom: var(--section-gap-s); background: var(--color-sunk); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
-.alpha__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
-.alpha__intro { margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); max-width: 36ch; }
-.alpha__list { margin: 0; padding: 0; list-style: none; counter-reset: gap; }
-.alpha__list li { counter-increment: gap; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule-2); font-size: var(--text-title); line-height: 1.35; color: var(--color-ink); }
-.alpha__list li:last-child { border-bottom: 1px solid var(--color-rule-2); }
-.alpha__list li::before { content: counter(gap); font-family: var(--font-outlier); font-size: var(--text-md); line-height: 2.1; color: var(--color-muted); }
 
 /* Close */
 .close { padding-top: var(--section-gap); padding-bottom: var(--section-gap); }
@@ -336,7 +328,7 @@ h1, h2, h3 { color: var(--color-ink); }
   .stage__facts { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 60rem) {
-  .hero__top, .step__grid, .step__text--row, .ports__head, .logins, .proof__grid, .cost__grid, .alpha__grid, .close__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__top, .step__grid, .step__text--row, .ports__head, .logins, .proof__grid, .cost__grid, .close__grid { grid-template-columns: minmax(0, 1fr); }
   .step--split .step__text { position: static; padding-top: 0; }
   .step__text--row p { grid-column: 1; grid-row: auto; margin-top: var(--space-md); }
   .logins__note { grid-column: 1; }
@@ -372,7 +364,6 @@ h1, h2, h3 { color: var(--color-ink); }
   .strip__row { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   .diagram__svg--wide { display: none; }
   .diagram__svg--narrow { display: block; max-width: 26rem; }
-  .alpha__list li { grid-template-columns: 1.75rem minmax(0, 1fr); font-size: var(--text-lg); }
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
   .footer__links { justify-content: flex-start; }
   .logins__table tbody th { width: auto; }
