@@ -36,7 +36,7 @@
             <path class="wordmark__k" d="M11 8v16M11 16l9-8M11 16l9 8" />
           </svg>
           <span class="wordmark__name">Krama</span>
-          <span class="wordmark__stage">Early alpha</span>
+          <span class="wordmark__stage">Alpha</span>
         </a>
         <ul class="nav__links">
           <li class="nav__wide"><a href="#run">How a run goes</a></li>
@@ -60,28 +60,31 @@
               <!-- DOCS-URL-PLACEHOLDER -->
               <a class="btn btn--quiet" href="https://github.com/kramahq/krama-docs">Read the docs</a>
             </div>
-            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
             <div class="cmd" data-cmd>
               <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$</span> npx kramahq serve</code>
               <button class="cmd__copy" type="button" data-copy="npx kramahq serve" hidden>Copy</button>
             </div>
-            <p class="cmd__note">Early alpha, Apache-2.0. On npm with the first release. Until then, <a href="https://github.com/kramahq/krama">clone and build</a>.</p>
+            <p class="cmd__note">Alpha, Apache-2.0.</p>
           </div>
         </div>
 
         <div class="container">
+          <div class="runs" role="group" aria-label="Sample run" data-runs hidden>
+            <button class="runs__btn" type="button" data-run="api" aria-pressed="true">Ship an API</button>
+            <button class="runs__btn" type="button" data-run="deck" aria-pressed="false">Make a board deck</button>
+          </div>
           <figure class="stage" tabindex="-1" data-stage data-state="waiting" data-layout="wide" aria-labelledby="stage-caption">
             <div class="stage__head">
               <div class="stage__name">
-                <span class="stage__run">Partner onboarding API</span>
+                <span class="stage__run" data-run-title>Partner onboarding API</span>
                 <span class="stage__status" data-status>Waiting for you</span>
               </div>
               <dl class="stage__facts">
-                <div><dt>Pack</dt><dd class="mono">delivery 0.3.0</dd></div>
+                <div><dt>Pack</dt><dd class="mono" data-pack>delivery 0.3.0</dd></div>
                 <div><dt>Elapsed</dt><dd class="mono" data-clock>00:41:12</dd></div>
                 <div class="stage__spend">
                   <dt>Reported spend</dt>
-                  <dd><span class="mono" data-spend>$2.84</span> <span class="mono stage__cap">of $40.00 cap</span></dd>
+                  <dd><span class="mono" data-spend>$2.84</span> <span class="mono stage__cap" data-cap>of $40.00 cap</span></dd>
                   <dd class="meter" aria-hidden="true"><span class="meter__fill" data-meter style="--p: 0.071"></span></dd>
                 </div>
               </dl>
@@ -449,20 +452,32 @@ Checked against itself only; POST /audit/verify also checks it against the serve
         </div>
       </section>
 
-      <!-- Early alpha -->
-      <section class="alpha" aria-labelledby="alpha-title">
-        <div class="container alpha__grid">
-          <div class="alpha__head">
-            <h2 class="section-title" id="alpha-title">Early alpha, and what that means</h2>
-            <p class="alpha__intro">Krama works end to end on our own machines. These parts are not there yet.</p>
+      <!-- Beyond code: the deck pack -->
+      <section class="beyond" id="not-code" aria-labelledby="beyond-title">
+        <div class="container">
+          <div class="step__text step__text--row">
+            <h2 class="section-title" id="beyond-title">The same team, for work that is not code</h2>
+            <p>A pack decides what the team does. The <code>deck</code> pack turns a spreadsheet and a brief into a board presentation: a researcher writes the briefing, a writer drafts the outline, you approve it, and a designer builds the deck. The lead checks every number on a slide against the briefing.</p>
           </div>
-          <ul class="alpha__list">
-            <li>It is not on npm yet. Install from a checkout or a container.</li>
-            <li>Five backends have wrappers. Any other agent has to speak A2A.</li>
-            <li>Codex never asks before it acts, so its permission prompts do not reach the Inbox.</li>
-            <li>The four first-party packs have not all been run end to end against live agents.</li>
-            <li>No security audit has been done.</li>
-          </ul>
+          <figure class="shot shot--deck">
+            <picture>
+              <source media="(max-width: 40rem)" srcset="assets/screens/deck-narrow.webp" width="716" height="886" />
+              <img src="assets/screens/deck.webp" width="2320" height="2040" loading="lazy" alt="The Live view of the Q3 board update run from the deck pack, version 0.1.0: the lead, researcher, writer and designer, all on Claude, with $0.67 reported against a $10 cap. The lead asks you to approve the outline: 8 slides, opening with revenue and closing with next quarter’s plan. The answers are Approve and Ask for changes." />
+            </picture>
+            <figcaption>The Live view of a sample <code>deck</code> run, waiting on the outline.</figcaption>
+          </figure>
+          <div class="packs">
+            <div>
+              <h3 class="packs__title" id="packs-title">The first-party packs</h3>
+              <p class="packs__more"><a href="https://github.com/kramahq/krama-packs">On GitHub</a></p>
+            </div>
+            <dl class="packs__list" aria-labelledby="packs-title">
+              <div><dt><code>sdlc</code></dt><dd>Takes a Jira story from analysis to testing.</dd></div>
+              <div><dt><code>tech-debt</code></dt><dd>Fixes a security or dependency finding with the smallest safe change.</dd></div>
+              <div><dt><code>ai-dlc</code></dt><dd>The AI-Driven Development Life Cycle, a person at each gate.</dd></div>
+              <div><dt><code>deck</code></dt><dd>Turns your files and a brief into a presentation.</dd></div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -472,12 +487,11 @@ Checked against itself only; POST /audit/verify also checks it against the serve
           <h2 class="close__title" id="close-title">One command on a laptop. The same server on your cluster.</h2>
           <div class="close__side">
             <p>A local install has an embedded database and nothing else to set up. The same server runs on Kubernetes with Postgres, organisations and OIDC sign-in. The core is Apache-2.0, audit included.</p>
-            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
             <div class="cmd" data-cmd>
               <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$</span> npx kramahq serve</code>
               <button class="cmd__copy" type="button" data-copy="npx kramahq serve" hidden>Copy</button>
             </div>
-            <p class="cmd__note">Early alpha, Apache-2.0. On npm with the first release. Until then, <a href="https://github.com/kramahq/krama">clone and build</a>.</p>
+            <p class="cmd__note">Alpha, Apache-2.0.</p>
             <div class="actions">
               <a class="btn btn--primary" href="https://github.com/kramahq/krama">Get Krama on GitHub</a>
               <!-- DOCS-URL-PLACEHOLDER -->
