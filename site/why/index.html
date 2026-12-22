@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>How Krama is different</title>
+    <meta
+      name="description"
+      content="Thirteen ways Krama differs from other agent tools, in four groups: the team, the person, where it runs and what you keep. Each says what most tools do, what Krama does, and what Krama does not claim yet."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="How Krama is different" />
+    <meta property="og:description" content="What most agent tools do, what Krama does instead, and what Krama does not claim yet, in thirteen points." />
+    <meta property="og:image" content="../assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A sample Krama run: a Claude Code lead with Copilot and Codex agents, waiting for a person to choose the partner auth flow." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="nav">
+      <nav class="container nav__row" aria-label="Main">
+        <a class="wordmark" href="../" aria-label="Krama home">
+          <svg class="wordmark__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="wordmark__tile" width="32" height="32" rx="7" />
+            <path class="wordmark__k" d="M11 8v16M11 16l9-8M11 16l9 8" />
+          </svg>
+          <span class="wordmark__name">Krama</span>
+          <span class="wordmark__stage">Early alpha</span>
+        </a>
+        <ul class="nav__links">
+          <li class="nav__wide"><a href="../#run">How a run goes</a></li>
+          <li><a href="./" aria-current="page">Why Krama</a></li>
+          <!-- DOCS-URL-PLACEHOLDER -->
+          <li class="nav__wide"><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="why-head" aria-labelledby="why-title">
+        <div class="container why-head__grid">
+          <h1 class="why-head__title" id="why-title">How Krama is different</h1>
+          <p class="why-head__lede">Thirteen points. Each says what most tools do, what Krama does, and what Krama does not claim yet.</p>
+        </div>
+      </section>
+
+      <div class="container why">
+        <nav class="why__index" aria-label="Groups on this page">
+          <ol>
+            <li><a href="#team">The team</a></li>
+            <li><a href="#person">The person</a></li>
+            <li><a href="#where">Where it runs</a></li>
+            <li><a href="#keep">What you keep</a></li>
+          </ol>
+        </nav>
+
+        <div class="why__main">
+          <section class="group" id="team" aria-labelledby="team-title">
+            <h2 class="group__title" id="team-title">The team</h2>
+            <div class="group__heads"><span>Most tools</span><span>Krama</span><span>Not claimed yet</span></div>
+
+            <article class="point">
+              <h3 class="point__title">One run, agents from several vendors</h3>
+              <p class="point__most" data-label="Most tools">One agent per task, or several sessions side by side that a person keeps in step by hand.</p>
+              <p class="point__krama" data-label="Krama">One run is one team. A lead on any backend hands work to specialists on any other, and they can call each other directly.</p>
+              <p class="point__not" data-label="Not claimed yet">Measured quality gains from mixing vendors.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Run the agents you already trust</h3>
+              <p class="point__most" data-label="Most tools">A framework hands you a loop, tools and prompts. The approvals, the audit and the hosting are yours to build.</p>
+              <p class="point__krama" data-label="Krama">Each agent is a coding agent that already works, started through an open wrapper that makes it an A2A server. When a vendor improves its agent, your team has it that day.</p>
+              <p class="point__not" data-label="Not claimed yet">Any agent out of the box. Five backends have wrappers; anything else must speak A2A.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Open protocols between the agents</h3>
+              <p class="point__most" data-label="Most tools">Agents talk through the product’s own objects or API.</p>
+              <p class="point__krama" data-label="Krama">A2A 1.0 between Krama and every agent, and tools as MCP over HTTP. An agent Krama did not start joins by its card URL.</p>
+              <p class="point__not" data-label="Not claimed yet">A tested catalogue of outside agents. The path is built; field experience is thin.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Teams you can version, diff and roll back</h3>
+              <p class="point__most" data-label="Most tools">A crew is code in someone’s repository or settings in a vendor’s console.</p>
+              <p class="point__krama" data-label="Krama">A pack is a folder with one <code>krama-pack.yaml</code>, pinned to a commit. It shows what it asks for before it installs. An update shows a diff; a rollback restores every pin.</p>
+              <p class="point__not" data-label="Not claimed yet">A marketplace. Four first-party packs, not all run end to end against live agents.</p>
+            </article>
+          </section>
+
+          <figure class="shot why__fig">
+            <img class="why__img--consent" src="../assets/screens/consent.webp" width="1400" height="1700" loading="lazy" alt="The install review for the tech-debt pack: six permissions, each an MCP server or a host with its risk, its address and the agent that asked for it." />
+            <figcaption>A pack shows what it asks for before it installs: the first-party tech-debt pack.</figcaption>
+          </figure>
+
+          <section class="group" id="person" aria-labelledby="person-title">
+            <h2 class="group__title" id="person-title">The person</h2>
+            <div class="group__heads"><span>Most tools</span><span>Krama</span><span>Not claimed yet</span></div>
+
+            <article class="point">
+              <h3 class="point__title">One inbox for every question</h3>
+              <p class="point__most" data-label="Most tools">A question waits in a terminal for whoever is watching.</p>
+              <p class="point__krama" data-label="Krama">A permission prompt or a question from any agent becomes a decision in the Inbox, and the answer goes back to the request that asked. A run that waits goes to sleep and wakes with its state.</p>
+              <p class="point__not" data-label="Not claimed yet">Every backend’s prompts. Codex never asks before it acts.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Know in five seconds what needs you</h3>
+              <p class="point__most" data-label="Most tools">Terminals and boards for developers, admin consoles for operators.</p>
+              <p class="point__krama" data-label="Krama">Every screen serves the person doing the work and the person running the installation. Live, Replay and Details for each run, and it works on a phone.</p>
+            </article>
+          </section>
+
+          <figure class="shot why__fig">
+            <img class="why__img--phone" src="../assets/screens/phone.webp" width="780" height="1650" loading="lazy" alt="A question from the lead on a phone: Which partner auth flow, with an answer chosen and an amber Confirm button." />
+            <figcaption>A question from the lead, answered on a phone.</figcaption>
+          </figure>
+
+          <section class="group" id="where" aria-labelledby="where-title">
+            <h2 class="group__title" id="where-title">Where it runs</h2>
+            <div class="group__heads"><span>Most tools</span><span>Krama</span><span>Not claimed yet</span></div>
+
+            <article class="point">
+              <h3 class="point__title">Your laptop never opens a port</h3>
+              <p class="point__most" data-label="Most tools">Agents run in the vendor’s cloud, or need inbound rules to reach a developer’s machine.</p>
+              <p class="point__krama" data-label="Krama">A runner opens one outbound connection on 443. Placement is per agent, and a pack runs on a machine only after it was approved there.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Built on the assumption an agent will be tricked</h3>
+              <p class="point__most" data-label="Most tools">Agents run as plain processes or plain containers on a shared host.</p>
+              <p class="point__krama" data-label="Krama">One sandbox per run on gVisor or Kata, with a read-only root. Egress is an allow-list, the cloud metadata address is blocked, and credentials are fetched per start.</p>
+              <p class="point__not" data-label="Not claimed yet">A security audit or certification. None has been done.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Laptop to cluster, Apache-2.0</h3>
+              <p class="point__most" data-label="Most tools">Self-hosting is a paid tier, or a session manager stays on one machine.</p>
+              <p class="point__krama" data-label="Krama">One codebase, one feature set. One command locally; on Kubernetes, Postgres, replicas, organisations and OIDC sign-in. Roles, runners and the full audit are in the open core.</p>
+              <p class="point__not" data-label="Not claimed yet">The npm package. It comes with the first release.</p>
+            </article>
+          </section>
+
+          <section class="group" id="keep" aria-labelledby="keep-title">
+            <h2 class="group__title" id="keep-title">What you keep</h2>
+            <div class="group__heads"><span>Most tools</span><span>Krama</span><span>Not claimed yet</span></div>
+
+            <article class="point">
+              <h3 class="point__title">A record you can prove</h3>
+              <p class="point__most" data-label="Most tools">Traces for debugging, or an audit trail you trust the vendor for.</p>
+              <p class="point__krama" data-label="Krama">A lossless transcript and a hash-chained audit, sealed when a run ends. <code>krama audit verify</code> checks an export offline, and a cut transcript fails.</p>
+              <p class="point__not" data-label="Not claimed yet">Compliance with any regulation. Retention and legal hold are not built.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Real cost, and a budget that stops the team</h3>
+              <p class="point__most" data-label="Most tools">Tokens times a price table, and an alert after the money is spent.</p>
+              <p class="point__krama" data-label="Krama">Cost is what the provider reported, or it is empty. One cap counts the whole team; reaching it opens a decision, and nothing restarts the run until a person acts.</p>
+              <p class="point__not" data-label="Not claimed yet">Savings. We have measured none.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Close the laptop, the run is still there</h3>
+              <p class="point__most" data-label="Most tools">Durable execution is a separate service you wire in.</p>
+              <p class="point__krama" data-label="Krama">Every run is an ordered, replayable event log. After a crash it resumes with a brief, and a delegation of unknown delivery is followed up, never sent twice.</p>
+              <p class="point__not" data-label="Not claimed yet">Every backend. Sleeping needs one that keeps its sessions.</p>
+            </article>
+
+            <article class="point">
+              <h3 class="point__title">Not only a software factory</h3>
+              <p class="point__most" data-label="Most tools">Built for code and pull requests, or empty until you fill them.</p>
+              <p class="point__krama" data-label="Krama">The engine holds no domain words; the pack is the use case. <code>sdlc</code> ships a story, <code>tech-debt</code> fixes a finding, <code>ai-dlc</code> runs the AI-driven life cycle, <code>deck</code> makes a presentation.</p>
+            </article>
+          </section>
+
+          <figure class="shot why__fig">
+            <img class="why__img--cost" src="../assets/screens/cost.webp" width="1584" height="880" loading="lazy" alt="The Cost tab of a sample run: $2.84 reported by the lead, and not reported for the analyst on Copilot, 3 credits, and the developer on Codex." />
+            <figcaption>Cost as reported: dollars from one backend, credits from another, and an honest empty cell.</figcaption>
+          </figure>
+
+          <section class="logins logins--why" aria-labelledby="logins-title">
+            <h2 class="logins__title" id="logins-title">Which login works where</h2>
+            <table class="logins__table" aria-labelledby="logins-title">
+              <thead>
+                <tr><th scope="col">Agent</th><th scope="col">What to use</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">GitHub Copilot, OpenAI Codex</th><td>Your subscription sign-in, on your own machine</td></tr>
+                <tr><th scope="row">Claude Code, Google Antigravity</th><td>An API key, or a cloud or enterprise credential</td></tr>
+                <tr><th scope="row">OpenCode</th><td>Whatever the model provider behind it allows</td></tr>
+              </tbody>
+            </table>
+            <p class="logins__note">A subscription sign-in is only ever used on its owner’s machine, never in a hosted sandbox. Your provider’s terms are the authority. <!-- DOCS-URL-PLACEHOLDER --><a href="https://github.com/kramahq/krama-docs/blob/main/docs/providers.md">What each provider’s terms say</a></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="close" aria-labelledby="close-title">
+        <div class="container close__grid">
+          <h2 class="close__title" id="close-title">One command on a laptop. The same server on your cluster.</h2>
+          <div class="close__side">
+            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
+            <div class="cmd" data-cmd>
+              <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$</span> npx kramahq serve</code>
+              <button class="cmd__copy" type="button" data-copy="npx kramahq serve" hidden>Copy</button>
+            </div>
+            <p class="cmd__note">Early alpha, Apache-2.0. On npm with the first release. Until then, <a href="https://github.com/kramahq/krama">clone and build</a>.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://github.com/kramahq/krama">Get Krama on GitHub</a>
+              <!-- DOCS-URL-PLACEHOLDER -->
+              <a class="btn btn--quiet" href="https://github.com/kramahq/krama-docs">Read the docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <a class="wordmark" href="../" aria-label="Krama home">
+          <svg class="wordmark__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="wordmark__tile" width="32" height="32" rx="7" />
+            <path class="wordmark__k" d="M11 8v16M11 16l9-8M11 16l9 8" />
+          </svg>
+          <span class="wordmark__name">Krama</span>
+        </a>
+        <ul class="footer__links">
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+          <!-- DOCS-URL-PLACEHOLDER -->
+          <li><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama-packs">Packs</a></li>
+          <li><a href="./" aria-current="page">Why Krama</a></li>
+          <li><a href="https://github.com/kramahq/.github/blob/main/SECURITY.md">Security policy</a></li>
+        </ul>
+        <div class="footer__fine">
+          <p>Apache-2.0. Screens on this page show sample data.</p>
+          <p>Claude, Codex, Copilot, OpenCode and Antigravity are products of their respective owners. Krama is an independent project.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/site.js" defer></script>
+  </body>
+</html>
