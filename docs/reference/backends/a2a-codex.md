@@ -1,6 +1,6 @@
 # OpenAI Codex (`a2a-codex`)
 
-> Generated from the backend descriptor. Do not edit by hand; change `packages/agents/src/backends/a2a-codex.json`.
+> Generated from the backend descriptor. Do not edit by hand; change `runner/agent-runtime/src/backends/a2a-codex.json`.
 
 OpenAI Codex via the Codex SDK.
 
@@ -21,8 +21,17 @@ OpenAI Codex via the Codex SDK.
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
 - **wrapper**: a2a-codex is installed. Install: `npm i -g a2a-codex@2.2.0`
-- **git**: The workspace is a Git repository (or set options.skipGitRepoCheck). Install: `https://git-scm.com/downloads`
+- **git**: Git is installed (run workspaces need not be repositories). Install: `https://git-scm.com/downloads`
 - **auth**: OPENAI_API_KEY or a local Codex CLI login is available to the agent
+
+## Authentication
+
+A hosted agent only uses an `apiKey` or `cloudCredential` the organisation gave; `subscriptionLogin` is the person's own login on their own machine and is never used hosted. An agent states its mode with `backend.authMode`.
+
+| Mode | Environment | Confirmed | Description |
+|---|---|---|---|
+| `subscriptionLogin` (default) |  | yes | The Codex CLI login (`codex login`, ChatGPT plan) of the person on the machine where the agent runs. Never used hosted. |
+| `apiKey` | `OPENAI_API_KEY` | yes | An OpenAI API key. |
 
 ## Environment
 

@@ -31,10 +31,10 @@ a2a-foo --version
 Every wrapper ships `schemas/agent-config.schema.json`. Krama reads the provider section of it, so the option list is exact:
 
 ```bash
-node packages/agents/scripts/scaffold-backend.ts \
+node runner/agent-runtime/scripts/scaffold-backend.ts \
   --schema "$(npm root -g)/a2a-foo/schemas/agent-config.schema.json" \
   --id a2a-foo --package a2a-foo --provider foo \
-  --out ~/.krama/backends/a2a-foo.json
+  --out ./a2a-foo.json
 ```
 
 The command guesses the workspace and system prompt keys, produces a descriptor that already validates, and lists what is left to fill in.
@@ -51,10 +51,7 @@ Open the file and complete:
 
 ### 4. Check it
 
-```bash
-krama backend validate ~/.krama/backends/a2a-foo.json   # schema and consistency
-krama doctor                                            # prerequisites on this machine
-```
+The scaffold command writes a descriptor that already validates against the schema. Build the runtime first (`pnpm -F @kramahq/agent-runtime build`) so the script can import it. Commands to validate a descriptor (`krama backend validate`) and to check a machine's prerequisites (`krama doctor`) are planned and are not in the command line yet. The runtime's registry validates a descriptor when it loads one.
 
 Your editor can validate and autocomplete the file if it points at the schema:
 
@@ -67,12 +64,12 @@ Your editor can validate and autocomplete the file if it points at the schema:
 | Source | Location | Notes |
 |---|---|---|
 | Built-in | Shipped with Krama | The five above |
-| User | `<KRAMA_HOME>/backends/*.json` | Add or replace a built-in; a replaced id is reported |
-| Pack | `backends/` inside a pack | Installing it asks for consent, because a descriptor decides what runs |
+| User | `<KRAMA_HOME>/backends/*.json` | Planned. The server does not load this folder yet |
+| Pack | `backends/` inside a pack | Planned. Installing it would ask for consent, because a descriptor decides what runs |
 
 An invalid file is reported with the file name and reason; the other files still load.
 
-> **Status.** The registry, validation, launch builder, doctor and scaffold command are implemented in `@kramahq/agents`. Loading `<KRAMA_HOME>/backends` at server start and the `krama backend validate` / `krama doctor` commands arrive with the server (M5.1) and CLI (M7.1) milestones. Until then use the scaffold command and `BackendRegistry.loadDir`.
+> **Status.** The registry, validation, launch builder and scaffold command are implemented in `@kramahq/agent-runtime`. Today only the built-in descriptors are used by the server. Loading `<KRAMA_HOME>/backends` at server start is planned.
 
 ## Using a backend in an agent definition
 
@@ -104,7 +101,7 @@ Krama then writes the wrapper's config (workspace, model and system prompt in th
 | `mapping` | Where Krama's common settings land inside the provider section: `workspace`, `model`, `systemPrompt`, `allowedTools` |
 | `options` | Provider options: `key`, `type`, `values` (enums), `description`, `default`, `required`, `env`, `risk`, `secret` |
 | `env` | Environment variables: `name`, `description`, `required`, `secret`, `group` |
-| `prerequisites` | Checks for `krama doctor`: `kind`, `check`, `optional`, `install` per OS |
+| `prerequisites` | Prerequisite checks (the planned `krama doctor`): `kind`, `check`, `optional`, `install` per OS |
 | `capabilities` | `canOrchestrate`, `cost`, `sideband`, `resumableSessions` |
 | `models` | Suggested model names |
 

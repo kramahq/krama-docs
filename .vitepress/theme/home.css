@@ -1,0 +1,45 @@
+.k-home { max-width: 1200px; margin: 0 auto; padding: 40px 24px 0; color: var(--k-text); }
+.k-home h1, .k-home h2 { font-weight: 600; letter-spacing: 0; margin: 0; border: 0; padding: 0; }
+.k-home a { text-decoration: none; }
+.k-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.k-open { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 960px) { .k-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; padding-top: 24px; } }
+.k-open h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.1; }
+.k-lede { margin: 16px 0 0; font-size: 1.2rem; line-height: 1.55; color: var(--k-text-2); max-width: 34rem; }
+.k-status { margin: 12px 0 0; color: var(--k-text-3); }
+.k-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+
+.k-quick { border: 1px solid var(--k-line); border-radius: var(--k-radius-card); background: var(--k-raised); padding: 20px; min-width: 0; }
+.k-quick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.k-quick-head h2 { font-size: 1.05rem; }
+.k-copy { min-height: 36px; padding: 0 14px; border: 1px solid var(--k-line-strong); border-radius: var(--k-radius-control); background: transparent; color: var(--k-text); font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.k-copy:hover { background: var(--k-panel); border-color: var(--k-text-3); }
+.k-copy.done { color: var(--k-green); border-color: var(--k-green); }
+.k-code { margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--k-line); border-radius: var(--k-radius-control); background: var(--k-panel); overflow-x: auto; font-family: var(--vp-font-family-mono); font-size: 0.9rem; line-height: 1.8; color: var(--k-text); }
+.k-code code { font-family: inherit; }
+.k-quick-note { margin: 14px 0 0; color: var(--k-text-2); line-height: 1.6; font-size: 0.95rem; }
+.k-quick-note code { font-family: var(--vp-font-family-mono); font-size: 0.875em; background: var(--k-panel); border: 1px solid var(--k-line); border-radius: 6px; padding: 0.05em 0.35em; }
+.k-quick-more { margin: 8px 0 0; font-weight: 500; }
+.k-home a:not(.k-btn):not(.k-card) { color: var(--k-amber-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+.k-home a:not(.k-btn):not(.k-card):hover { color: var(--k-amber-text-hover); text-decoration-color: currentColor; }
+
+.k-paths { display: grid; gap: 16px; margin-top: 48px; }
+@media (min-width: 720px) { .k-paths { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.k-panel { border: 1px solid var(--k-line); border-radius: var(--k-radius-card); padding: 24px; background: var(--k-raised); }
+.k-panel h2 { font-size: 1.35rem; }
+.k-panel p { margin: 8px 0 16px; color: var(--k-text-2); line-height: 1.55; }
+.k-panel ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--k-line); }
+.k-panel li { border-bottom: 1px solid var(--k-line); }
+.k-home .k-panel li a:not(.k-btn) { display: block; padding: 10px 0; font-weight: 500; color: var(--k-text); text-decoration: none; }
+.k-home .k-panel li a:not(.k-btn):hover { color: var(--k-amber-text); text-decoration: underline; }
+
+.k-browse { margin-top: 56px; }
+.k-browse h2 { font-size: 1.35rem; }
+.k-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.k-card { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px; border: 1px solid var(--k-line); border-radius: var(--k-radius-card); background: var(--k-raised); color: var(--k-text); transition: border-color 0.2s, background-color 0.2s; }
+.k-card:hover { border-color: var(--k-amber-text); background: var(--k-page); }
+.k-card-title { font-weight: 600; }
+.k-card-note { color: var(--k-text-2); font-size: 0.925rem; line-height: 1.45; }
+
+.k-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--k-line); color: var(--k-text-3); font-size: 0.925rem; }

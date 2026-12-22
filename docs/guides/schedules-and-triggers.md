@@ -268,7 +268,7 @@ An orchestrator can set up work that repeats, using three tools.
 
 A schedule an agent creates is always `proposed`. It does nothing until a person confirms it:
 
-1. Krama creates the schedule as `proposed` and puts a decision in the inbox titled "Confirm schedule: <name>". It shows the timing, the next three fire times, the budget per run, the pack and the task.
+1. Krama creates the schedule as `proposed` and puts a decision in the inbox titled "Confirm schedule: `<name>`". It shows the timing, the next three fire times, the budget per run, the pack and the task.
 2. The run waits for the answer.
 3. `confirm` makes the schedule `active`. `decline` deletes it.
 

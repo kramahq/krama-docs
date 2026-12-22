@@ -13,3 +13,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .krama/
+
+# VitePress
+.vitepress/cache/
+.vitepress/dist/

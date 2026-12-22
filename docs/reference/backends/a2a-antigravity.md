@@ -1,6 +1,6 @@
 # Google Antigravity (`a2a-antigravity`)
 
-> Generated from the backend descriptor. Do not edit by hand; change `packages/agents/src/backends/a2a-antigravity.json`.
+> Generated from the backend descriptor. Do not edit by hand; change `runner/agent-runtime/src/backends/a2a-antigravity.json`.
 
 Google Antigravity (Gemini) through a managed Python bridge.
 
@@ -22,6 +22,15 @@ Google Antigravity (Gemini) through a managed Python bridge.
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
 - **wrapper**: a2a-antigravity is installed. Install: `npm i -g a2a-antigravity@1.2.0`
 - **python**: Python 3.10 or newer (the wrapper manages its own virtualenv). macOS: `brew install python`. Windows: `winget install Python.Python.3.12`. Linux: `apt install python3 python3-venv`
+
+## Authentication
+
+A hosted agent only uses an `apiKey` or `cloudCredential` the organisation gave; `subscriptionLogin` is the person's own login on their own machine and is never used hosted. An agent states its mode with `backend.authMode`.
+
+| Mode | Environment | Confirmed | Description |
+|---|---|---|---|
+| `apiKey` (default) | `GEMINI_API_KEY` | yes | A Gemini API key. |
+| `cloudCredential` | `GOOGLE_APPLICATION_CREDENTIALS` | yes | Google Application Default Credentials (a service account or workload identity). |
 
 ## Environment
 

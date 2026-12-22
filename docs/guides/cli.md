@@ -18,13 +18,16 @@ Put the command first, then its flags. `krama status --json` works; `krama --jso
 | [`stop`, `pause`, `resume`](#krama-stop-krama-pause-krama-resume) | Control a run |
 | [`inbox`](#krama-inbox) | Decisions waiting for a person |
 | [`decide`](#krama-decide) | Answer a decision |
+| [`sandbox`](#krama-sandbox) | Show or choose whether a pack's agents are sandboxed |
+| [`runner`](#krama-runner) | Run agents on this computer for a server |
 | [`pack validate`](#krama-pack-validate) | Check a pack before you install it |
+| [`audit verify`](#krama-audit-verify) | Check an exported audit bundle, without a server |
 
 `krama` with no command, `krama help` and `krama --help` print the list. `krama <command> --help` prints that command's flags.
 
 ## Connection flags
 
-Every command except `serve` and `pack validate` talks to a running server. They share these flags.
+Every command except `serve`, `runner`, `pack validate` and `audit verify` talks to a running server. They share these flags.
 
 | Flag | Variable | Default | Meaning |
 |---|---|---|---|
@@ -63,6 +66,18 @@ Starts the server in this process and keeps it running until you press Ctrl-C or
 | `--external-hosts <a,b>` | `KRAMA_EXTERNAL_HOSTS` | none | Hosts external agents and webhooks may point at |
 | `--delegation-mode <mode>` | `KRAMA_DELEGATION_MODE` | `native` | `native` or `krama` |
 | `--delegation-proxy <on\|off>` | `KRAMA_DELEGATION_PROXY` | `off` | Route worker calls through Krama's A2A proxy |
+| `--public-url <url>` | `KRAMA_PUBLIC_URL` | none | The address people and agents reach the server at. Sign-in with a provider and the runner installers need it |
+| `--runner-release-url <url>` | `KRAMA_RUNNER_RELEASE_URL` | the project's releases | Where `install.sh` and `install.ps1` download the runner from. `https` only |
+| `--identity <file>` | `KRAMA_IDENTITY_FILE` | `<home>/identity.json` if present | The identity providers people sign in with. See [Sign-in with OIDC](../admin/sign-in.md) |
+| `--official-source <url\|off>` | `KRAMA_OFFICIAL_SOURCE` | the `kramahq/krama-packs` repository | Where reviewed agents and official packs come from. `off` lists none |
+| `--official-source-sha <sha>` | `KRAMA_OFFICIAL_SOURCE_SHA` | the release's commit | The full commit the official source is pinned to |
+| `--max-upload-mb <n>`, `--max-attachments-mb <n>` | `KRAMA_MAX_UPLOAD_MB`, `KRAMA_MAX_ATTACHMENTS_MB` | 100, 500 | Attachment limits. See [Attach files](./attachments.md) |
+| `--attachments <mode>`, `--attachments-link` | `KRAMA_ATTACHMENTS`, `KRAMA_ATTACHMENTS_LINK=1` | `workspace` | How agents get a run's files |
+| `--replicas` | `KRAMA_REPLICAS=1` | off | Several servers share one Postgres database. See [Several replicas](../admin/replicas.md) |
+| `--metrics` | `KRAMA_METRICS=1` | off | Prometheus metrics at `/metrics` |
+| `--provisioner`, `--runner-image`, `--runner-control-url`, `--docker-host`, `--hosted-packs`, `--hosted-auto`, `--kubeconfig`, `--k8s-mode` | `KRAMA_PROVISIONER` and others | in-process | Hosted sandboxes. See [Hosted sandboxes and placement](../admin/sandboxes.md) |
+
+The full list of variables is in [Environment variables](../reference/environment.md).
 
 On start the server prints where it is listening, its home folder and, for Postgres, the database host. It never prints the connection string.
 
@@ -116,8 +131,8 @@ Lists installed packs with their ID, name and version. Prints `No packs installe
 ## krama run
 
 ```
-krama run <pack> [--input <text>] [--param k=v ...] [--project <id>] [--budget <usd>]
-          [--mode autopilot|review] [--watch]
+krama run <pack> [--input <text>] [--param k=v ...] [--attach <file> ...] [--project <id>]
+          [--budget <usd>] [--mode autopilot|review] [--watch]
 ```
 
 Starts a run of the pack with the given ID, such as `pack_deck`.
@@ -126,6 +141,7 @@ Starts a run of the pack with the given ID, such as `pack_deck`.
 |---|---|
 | `--input <text>` | The request, as free text |
 | `--param k=v` | One input value for the pack. Repeat the flag for more. The value is everything after the first `=` |
+| `--attach <file>` | Give the run a file. Repeat the flag for more. Each file is checked, then uploaded, before the run starts. See [Attach files](./attachments.md) |
 | `--project <id>` | Run inside this project |
 | `--budget <usd>` | Cap for this run in US dollars, a number of at least 0 |
 | `--mode <mode>` | `review` (default) or `autopilot`. In `review`, a person validates at gates and gives a final approval. In `autopilot`, review gates are approved automatically and approval gates still need a person |
@@ -183,6 +199,30 @@ krama decide <decisionId> <optionId> [--note <text>]
 ```
 
 Answers a pending decision with one of its options. `--note` is sent as the option's input: the text of an answer, the note for the agent on a permission, or the new cap when you raise a budget. Prints `Decision <id> <status>`.
+
+## krama sandbox
+
+```
+krama sandbox <pack> [auto|on|off]
+```
+
+With only a pack, shows its sandbox setting and what it means for each place an agent can run. With `auto`, `on` or `off`, changes it. The change applies to runs started from now on. Changing it needs the administrator role. See [Install and update packs](./packs.md#a-packs-sandbox-setting).
+
+## krama runner
+
+```
+krama runner <command> [options]
+```
+
+Runs agents on this computer for a Krama server. It does not need a server token. The commands are `connect`, `status`, `start`, `pending`, `approve`, `deny`, `logout` and `uninstall`, and `--verbose` on any of them. `krama runner <command> --help` prints that command's options. See [Connect your own machine](./connect-your-machine.md).
+
+## krama audit verify
+
+```
+krama audit verify <bundle> [--json]
+```
+
+Checks a bundle exported from the server, on this computer, with no server. Exit code 0 when it is whole, 1 when it is not, 2 when the command could not run. See [Audit export and verify](../admin/audit.md#verify-offline).
 
 ## krama pack validate
 

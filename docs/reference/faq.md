@@ -1,0 +1,57 @@
+# FAQ
+
+## What is Krama?
+
+An open-source control plane that runs a team of coding agents you already have, as a versioned pack installed from git. It adds an Inbox where agents ask people, runners that dial out from your machine or a sandbox, a lossless record, provider-reported cost with an enforced cap, schedules, and organisations with roles. It is early alpha.
+
+## Which agents does it run?
+
+Claude Code, Codex, GitHub Copilot, OpenCode and Antigravity, each through its [a2a-wrapper backend](./backends/index.md). You can [add another backend](../guides/adding-a-backend.md).
+
+## Does Krama include models or sell access to them?
+
+No. Agents use the credentials you give them. See [Providers and subscriptions](../providers.md).
+
+## Can I use my Claude subscription?
+
+We recommend an Anthropic API key or a cloud credential. Anthropic's published terms do not permit routing consumer-plan credentials through a third party's application. See [Providers and subscriptions](../providers.md).
+
+## Can I use my Copilot or Codex subscription?
+
+Yes, on your own machine, through a runner. Not in a hosted sandbox. See [Providers and subscriptions](../providers.md) and [Connect your own machine](../guides/connect-your-machine.md).
+
+## Do I need a database?
+
+No. Krama keeps its data in an embedded database under its home folder. You can use [your own Postgres](../guides/postgres.md). You need Postgres for several replicas.
+
+## Does it phone home?
+
+Krama has no usage reporting built in. It fetches packs and agents only from git sources you name, and the official source (`kramahq/krama-packs`) unless you turn it off. Agents call their own model providers.
+
+## Where is my data?
+
+In the home folder (`~/.krama` by default, `/data` in a container) and in your Postgres if you use one. Runs, steps, decisions, the event log and the audit record are in the database. The access token, installed packs, artifacts, audit blobs and agents' working files are files.
+
+## What happens if the server stops mid-run?
+
+The next start settles unfinished steps without sending anything twice, then restarts or leaves interrupted runs. See [Crash recovery](../guides/crash-recovery.md).
+
+## Can an agent spend without limit?
+
+A run has a cap on reported cost, 40 US dollars unless the operator sets another default. At the cap the run stops and asks a person. See [Budgets and the cap](../guides/budgets.md).
+
+## Is the cost exact?
+
+It is what the provider reported. Krama never estimates. A backend that reports no dollar cost leaves it "not reported".
+
+## Who can do what?
+
+Six roles, in a ladder: viewer, requester, approver, author, operator, administrator. See [Organisations and people](../admin/people.md).
+
+## Does it run on Windows?
+
+The command line, the server and a runner run on Windows, macOS and Linux. The container images are Linux.
+
+## How do I report a problem or contribute?
+
+Open an issue in the [krama repository](https://github.com/kramahq/krama). The [contributing guide](https://github.com/kramahq/.github/blob/main/CONTRIBUTING.md) explains the commit and sign-off rules.
