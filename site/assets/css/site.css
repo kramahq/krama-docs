@@ -326,6 +326,8 @@ h1, h2, h3 { color: var(--color-ink); }
   .stage[data-state="waiting"] .feed li:nth-last-child(n + 3) { display: none; }
   .stage__head { grid-template-columns: minmax(0, 1fr) auto; }
   .stage__facts { grid-column: 1 / -1; grid-row: 2; }
+  .shot--deck { grid-template-columns: minmax(0, 1fr); }
+  .shot--deck figcaption { max-width: none; }
 }
 @media (max-width: 60rem) {
   .hero__top, .step__grid, .step__text--row, .ports__head, .logins, .proof__grid, .cost__grid, .close__grid { grid-template-columns: minmax(0, 1fr); }
