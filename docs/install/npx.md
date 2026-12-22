@@ -1,9 +1,6 @@
 # Install with npx
 
-After the first release you will start Krama with one command and no install step. This page describes that route.
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout. See [From a checkout](./checkout.md).
+You start Krama with one command and no install step. This is the recommended way to try it on your own machine. To change Krama itself, use [From a checkout](./checkout.md).
 
 ## What you need
 
@@ -12,9 +9,6 @@ Not on npm yet. Until the first release, install from a checkout. See [From a ch
 - git, if you install packs from a git repository.
 
 ## Start the server
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
 
 ```
 npx kramahq serve --pack ./my-pack
@@ -33,19 +27,7 @@ The server listens on `127.0.0.1` port 4747, keeps its data in `~/.krama` and wr
 
 ## The web app
 
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
-The command line finds the web app only inside a checkout, where `pnpm build` makes it. A package installed from npm does not carry it. To use the web app with `npx kramahq`, point the server at a build with `--ui-dir <folder>` (or `KRAMA_UI_DIR`). If the release notes say that the package now includes the web app, follow them.
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
-```
-npx kramahq serve --ui-dir ./krama-ui
-```
-
-Without a web app, everything on the command line works. See the [command line reference](../guides/cli.md).
+The package includes the web app, and `npx kramahq serve` serves it. Open the link the server prints. To serve a different build, use `--ui-dir <folder>` (or `KRAMA_UI_DIR`). `--no-ui` turns the web app off. Everything on the command line works with or without it. See the [command line reference](../guides/cli.md).
 
 ## Connect another machine's commands
 
@@ -53,9 +35,6 @@ Without a web app, everything on the command line works. See the [command line r
 export KRAMA_URL=http://krama.example.com:4747
 export KRAMA_TOKEN=<token>
 ```
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
 
 ```
 npx kramahq status

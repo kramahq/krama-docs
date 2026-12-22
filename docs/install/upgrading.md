@@ -12,9 +12,6 @@ Krama applies changes to its database on its own. You do not run migrations.
 
 - **`npx`:** start the new version. Pin one with `npx kramahq@<version> serve`.
 
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
 - **Checkout:** `git pull`, then `pnpm install && pnpm build`, then start the server again.
 - **Container:** pull or build the new image and start a container on the same `/data` volume.
 - **Kubernetes:** `helm upgrade` with the new `image.tag` and `provisioner.runnerImage`. With more than one replica the rolling update keeps one replica up. See [Several replicas](../admin/replicas.md).

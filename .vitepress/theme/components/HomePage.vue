@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 
-const quickStart = `git clone https://github.com/kramahq/krama.git
-cd krama
-pnpm install && pnpm build
-pnpm demo`;
+const quickStart = `npx kramahq serve --pack ./my-pack`;
 
 const copied = ref(false);
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -36,7 +33,7 @@ const run = [
   { text: 'Audit export and verify', link: '/docs/admin/audit' },
 ];
 const browse = [
-  { text: 'Install', note: 'From a checkout, a container or Kubernetes.', link: '/docs/install/' },
+  { text: 'Install', note: 'With npx, from a checkout, a container or Kubernetes.', link: '/docs/install/' },
   { text: 'Guides', note: 'Start a run, answer, set a budget.', link: '/docs/guides/getting-started' },
   { text: 'Administration', note: 'People, sign-in, machines, quotas, audit.', link: '/docs/admin/' },
   { text: 'Concepts', note: 'Packs, runs, delegation, the record, cost.', link: '/docs/concepts/packs-and-agents' },
@@ -51,7 +48,6 @@ const browse = [
 
 <template>
   <div class="k-home">
-    <!-- NPM-PLACEHOLDER: not published yet; switch this block to npx kramahq at first release -->
     <section class="k-open" aria-labelledby="k-home-title">
       <div class="k-open-text">
         <h1 id="k-home-title">Krama documentation</h1>
@@ -70,7 +66,7 @@ const browse = [
           <span class="k-sr" role="status">{{ copied ? 'Copied to the clipboard' : '' }}</span>
         </div>
         <pre class="k-code" tabindex="0"><code>{{ quickStart }}</code></pre>
-        <p class="k-quick-note"><code>pnpm demo</code> runs built-in demo agents through a run in the terminal. It starts no real agent and spends nothing.</p>
+        <p class="k-quick-note">Needs Node.js 24 or newer and a pack. <a href="/docs/guides/getting-started">Getting started</a> shows how to check a pack and open the web app.</p>
         <p class="k-quick-more"><a href="/docs/install/">Other ways to install</a></p>
       </div>
     </section>

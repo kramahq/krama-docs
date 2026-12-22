@@ -16,9 +16,6 @@ The build is written to `.vitepress/dist`. There is no deploy workflow in this r
 
 ## Installation
 
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
 - [Choose a route](docs/install/index.md)
 - [`npx kramahq`](docs/install/npx.md)
 - [From a checkout](docs/install/checkout.md)

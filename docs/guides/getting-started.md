@@ -12,7 +12,15 @@ You do not need a database. Krama keeps its data in an embedded database under i
 
 ## Install
 
-There are four ways to install Krama. See [Install Krama](../install/index.md). The shortest one for a first try is a checkout, which works today:
+There are four ways to install Krama. See [Install Krama](../install/index.md). The shortest one for a first try is `npx`, which needs no install step:
+
+```
+npx kramahq serve --pack ./my-pack
+```
+
+The package provides the commands `kramahq` and `krama`. The rest of the docs write the command as `krama`. With `npx`, write `npx kramahq` in its place.
+
+To work on Krama itself, install from a checkout instead:
 
 ```
 git clone https://github.com/kramahq/krama.git
@@ -20,16 +28,7 @@ cd krama
 pnpm install && pnpm build
 ```
 
-The command line is `node apps/cli/dist/main.js`. The rest of the docs call it `krama`; define it once for your shell, for example `alias krama="node $PWD/apps/cli/dist/main.js"`. The package also provides the name `kramahq`.
-
-After the first release you will be able to skip the checkout and run `npx kramahq` in its place:
-
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
-```
-npx kramahq serve --pack ./my-pack
-```
+The command line from a checkout is `node apps/cli/dist/main.js`. Define `krama` once for your shell, for example `alias krama="node $PWD/apps/cli/dist/main.js"`.
 
 ## Check a pack
 
@@ -65,7 +64,7 @@ Open the link the server printed. It signs you in and removes the token from the
 
 The web app is toured in [The web app](./web-app.md). In short: a run opens in the **Live** view: each agent of the team is on a stage, the one that is working pulses, a line lights up when one agent talks to another, and a sentence under the stage says what is happening. When the team needs you, the question appears under the stage with its answer buttons. **Replay** plays the run back from the start, and **Details** shows the full activity, artifacts, workspace and cost.
 
-The server serves the web app when it finds the built app (`pnpm build` in a checkout builds it). `--ui-dir <path>` points to another build and `--no-ui` turns it off.
+The server serves the web app that comes with the package. `--ui-dir <path>` points to another build and `--no-ui` turns it off.
 
 ## Use the command line
 
