@@ -33,6 +33,8 @@ Krama ships knowing one source of official packs: the [`krama-packs`](https://gi
 
 If you change the source or the review expires, preview again. Consent applies to the version you reviewed, not to a later one.
 
+<Shot name="consent" w="1452" h="1160" alt="The Review access panel for a pack. It says 2 of 6 permissions are allowed, with an Allow all button, and lists tools such as mcp-atlassian and sonarqube with a checkbox, a risk level and the agent that asked for each." caption="Review access for a pack. Each permission has its own checkbox, a risk level and the agent that asked for it. Sample data." />
+
 Installing a pack does not start any agent. It does not check that the agent's wrapper is installed and signed in. See [Providers and subscriptions](../providers.md).
 
 ## Check a pack before you install it

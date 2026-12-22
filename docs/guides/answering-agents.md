@@ -23,6 +23,10 @@ The Inbox shows the kind as an icon, the run it belongs to, and whether it **Blo
 3. Choose one of the answers. Some take text: write it in **Your answer**. Some options accept a note that the agent receives with your answer.
 4. Confirm. The run carries on at once.
 
+<Shot name="inbox" w="2880" h="1800" alt="The Inbox with eight waiting questions in a list on the left. The open question, Which partner auth flow, offers three answers to choose from and a Choose an answer button." caption="The Inbox. The list of questions is on the left and the open question, with its answers, is on the right. Sample data." />
+
+<Shot name="phone" w="780" h="1688" alt="The same question on a phone. The chosen answer is highlighted, an amber Confirm button sits above the bottom bar, and the bar has Home, Inbox, New run, Runs and Menu." caption="Answering on a phone. Choose an answer, then confirm it with the button above the bottom bar. Sample data." />
+
 Use **Filter by kind** to narrow the list. Someone else may answer first. If so the page says "Someone already resolved this".
 
 ### Snooze or hand it on
