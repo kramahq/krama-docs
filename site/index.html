@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Krama: run your coding agents as one team</title>
+    <meta
+      name="description"
+      content="An open-source control plane that runs Claude Code, Codex, Copilot, OpenCode and Antigravity as one team, asks you when a decision is yours, and keeps a record you can verify."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Krama: run your coding agents as one team" />
+    <meta
+      property="og:description"
+      content="An open-source control plane that runs Claude Code, Codex, Copilot, OpenCode and Antigravity as one team, asks you when a decision is yours, and keeps a record you can verify."
+    />
+    <meta property="og:image" content="assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A sample Krama run: a Claude Code lead with Copilot and Codex agents, waiting for a person to choose the partner auth flow." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <script>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="nav">
+      <nav class="container nav__row" aria-label="Main">
+        <a class="wordmark" href="./" aria-label="Krama home">
+          <svg class="wordmark__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="wordmark__tile" width="32" height="32" rx="7" />
+            <path class="wordmark__k" d="M11 8v16M11 16l9-8M11 16l9 8" />
+          </svg>
+          <span class="wordmark__name">Krama</span>
+          <span class="wordmark__stage">Early alpha</span>
+        </a>
+        <ul class="nav__links">
+          <li class="nav__wide"><a href="#run">How a run goes</a></li>
+          <li><a href="why/">Why Krama</a></li>
+          <!-- DOCS-URL-PLACEHOLDER -->
+          <li class="nav__wide"><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero: the headline, one sentence, the actions, and the product doing its job -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero__top">
+          <h1 id="hero-title" class="hero__title">Claude plans.<br />Codex builds.<br />You decide.</h1>
+          <div class="hero__side">
+            <p class="hero__lede">Krama is an open-source control plane that runs the coding agents you already use as one team.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://github.com/kramahq/krama">Get Krama on GitHub</a>
+              <!-- DOCS-URL-PLACEHOLDER -->
+              <a class="btn btn--quiet" href="https://github.com/kramahq/krama-docs">Read the docs</a>
+            </div>
+            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
+            <div class="cmd" data-cmd>
+              <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$</span> npx kramahq serve</code>
+              <button class="cmd__copy" type="button" data-copy="npx kramahq serve" hidden>Copy</button>
+            </div>
+            <p class="cmd__note">Early alpha, Apache-2.0. On npm with the first release. Until then, <a href="https://github.com/kramahq/krama">clone and build</a>.</p>
+          </div>
+        </div>
+
+        <div class="container">
+          <figure class="stage" tabindex="-1" data-stage data-state="waiting" data-layout="wide" aria-labelledby="stage-caption">
+            <div class="stage__head">
+              <div class="stage__name">
+                <span class="stage__run">Partner onboarding API</span>
+                <span class="stage__status" data-status>Waiting for you</span>
+              </div>
+              <dl class="stage__facts">
+                <div><dt>Pack</dt><dd class="mono">delivery 0.3.0</dd></div>
+                <div><dt>Elapsed</dt><dd class="mono" data-clock>00:41:12</dd></div>
+                <div class="stage__spend">
+                  <dt>Reported spend</dt>
+                  <dd><span class="mono" data-spend>$2.84</span> <span class="mono stage__cap">of $40.00 cap</span></dd>
+                  <dd class="meter" aria-hidden="true"><span class="meter__fill" data-meter style="--p: 0.071"></span></dd>
+                </div>
+              </dl>
+              <button class="stage__ctl" type="button" data-toggle hidden>Pause</button>
+            </div>
+
+            <div class="stage__body">
+              <div class="graph" data-graph>
+                <svg class="graph__lines graph__lines--wide" viewBox="0 0 760 410" aria-hidden="true" focusable="false">
+                  <path class="link is-on is-person" data-link="you-lead" pathLength="100" d="M70 205 H300" />
+                  <path class="link" data-link="lead-analyst" pathLength="100" d="M300 205 L520 70" />
+                  <path class="link" data-link="lead-developer" pathLength="100" d="M300 205 L520 205" />
+                  <path class="link" data-link="lead-reviewer" pathLength="100" d="M300 205 L520 340" />
+                  <path class="link" data-link="developer-reviewer" pathLength="100" d="M520 205 C 470 245, 470 300, 520 340" />
+                  <path class="packet" data-packet="you-lead" pathLength="100" d="M70 205 H300" />
+                  <path class="packet" data-packet="lead-analyst" pathLength="100" d="M300 205 L520 70" />
+                  <path class="packet" data-packet="lead-developer" pathLength="100" d="M300 205 L520 205" />
+                  <path class="packet" data-packet="lead-reviewer" pathLength="100" d="M300 205 L520 340" />
+                  <path class="packet" data-packet="developer-reviewer" pathLength="100" d="M520 205 C 470 245, 470 300, 520 340" />
+                </svg>
+                <svg class="graph__lines graph__lines--narrow" viewBox="0 0 360 600" aria-hidden="true" focusable="false">
+                  <path class="link is-on is-person" data-link="you-lead" pathLength="100" d="M44 60 V200" />
+                  <path class="link" data-link="lead-analyst" pathLength="100" d="M44 200 L120 320" />
+                  <path class="link" data-link="lead-developer" pathLength="100" d="M44 200 L120 430" />
+                  <path class="link" data-link="lead-reviewer" pathLength="100" d="M44 200 L120 540" />
+                  <path class="link" data-link="developer-reviewer" pathLength="100" d="M120 430 C 160 460, 160 510, 120 540" />
+                  <path class="packet" data-packet="you-lead" pathLength="100" d="M44 60 V200" />
+                  <path class="packet" data-packet="lead-analyst" pathLength="100" d="M44 200 L120 320" />
+                  <path class="packet" data-packet="lead-developer" pathLength="100" d="M44 200 L120 430" />
+                  <path class="packet" data-packet="lead-reviewer" pathLength="100" d="M44 200 L120 540" />
+                  <path class="packet" data-packet="developer-reviewer" pathLength="100" d="M120 430 C 160 460, 160 510, 120 540" />
+                </svg>
+
+                <div class="node node--you node--below" data-node="you" data-state="waiting" style="--x: 70; --y: 205; --nx: 44; --ny: 60">
+                  <span class="node__dot" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+                  </span>
+                  <span class="node__text">
+                    <span class="node__role">You</span>
+                    <span class="node__doing" data-doing>a decision is waiting</span>
+                  </span>
+                </div>
+                <div class="node node--lead node--below" data-node="lead" data-state="waiting" style="--x: 300; --y: 205; --nx: 44; --ny: 200">
+                  <span class="node__dot" aria-hidden="true">L</span>
+                  <span class="node__text">
+                    <span class="node__role">Lead</span>
+                    <span class="node__backend">claude code</span>
+                    <span class="node__doing" data-doing>asking you</span>
+                    <span class="node__usage" data-usage>$2.84</span>
+                  </span>
+                </div>
+                <div class="node" data-node="analyst" data-state="done" style="--x: 520; --y: 70; --nx: 120; --ny: 320">
+                  <span class="node__dot" aria-hidden="true">A</span>
+                  <span class="node__text">
+                    <span class="node__role">Analyst</span>
+                    <span class="node__backend">copilot</span>
+                    <span class="node__doing" data-doing>requirements done</span>
+                    <span class="node__usage" data-usage>3 credits</span>
+                  </span>
+                </div>
+                <div class="node" data-node="developer" data-state="idle" style="--x: 520; --y: 205; --nx: 120; --ny: 430">
+                  <span class="node__dot" aria-hidden="true">D</span>
+                  <span class="node__text">
+                    <span class="node__role">Developer</span>
+                    <span class="node__backend">codex</span>
+                    <span class="node__doing" data-doing>waiting on the answer</span>
+                    <span class="node__usage" data-usage>no cost reported</span>
+                  </span>
+                </div>
+                <div class="node" data-node="reviewer" data-state="idle" style="--x: 520; --y: 340; --nx: 120; --ny: 540">
+                  <span class="node__dot" aria-hidden="true">R</span>
+                  <span class="node__text">
+                    <span class="node__role">Reviewer</span>
+                    <span class="node__backend">copilot</span>
+                    <span class="node__doing" data-doing>not started</span>
+                    <span class="node__usage" data-usage></span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="stage__side">
+                <ol class="feed" data-feed aria-label="What happened in the run">
+                  <li><span class="mono feed__t">00:07</span> Analyst hands back requirements.md</li>
+                  <li><span class="mono feed__t">00:28</span> Developer runs the auth tests: 31 pass</li>
+                  <li><span class="mono feed__t">00:37</span> Developer needs a decision on the auth flow</li>
+                  <li class="feed__you"><span class="mono feed__t">00:41</span> Lead needs you: Which partner auth flow?</li>
+                </ol>
+                <p class="visually-hidden" aria-live="polite" data-live></p>
+
+                <form class="ask" data-ask aria-label="The lead’s question">
+                  <fieldset class="ask__options">
+                    <legend class="ask__title">Which partner auth flow?</legend>
+                    <p class="ask__from">Asked by the lead for the developer.</p>
+                    <label class="opt"><input type="radio" name="flow" value="OAuth client credentials" /><span class="opt__text"><span class="opt__label">OAuth client credentials</span><span class="opt__effect">Matches the token service so far</span></span></label>
+                    <label class="opt"><input type="radio" name="flow" value="API keys" /><span class="opt__text"><span class="opt__label">API keys</span><span class="opt__effect">The developer rewrites token issuance</span></span></label>
+                    <label class="opt"><input type="radio" name="flow" value="Support both" /><span class="opt__text"><span class="opt__label">Support both</span><span class="opt__effect">Adds one task to development</span></span></label>
+                  </fieldset>
+                  <div class="ask__row">
+                    <button class="btn btn--primary" type="submit">Confirm</button>
+                    <p class="ask__help" data-help aria-live="polite"></p>
+                  </div>
+                </form>
+
+                <div class="done" data-done>
+                  <p class="done__line mono">Run complete. Transcript sealed.</p>
+                  <button class="btn btn--quiet" type="button" data-again>Play again</button>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <p class="stage-caption" id="stage-caption">A sample run. Answer the lead to let the team continue.</p>
+        </div>
+      </section>
+
+      <!-- Works with: text, in place of a logo wall -->
+      <section class="strip" aria-label="What Krama works with">
+        <dl class="container strip__row">
+          <div class="strip__group strip__group--wide">
+            <dt>Runs</dt>
+            <dd>Claude Code</dd><dd>OpenAI Codex</dd><dd>GitHub Copilot</dd><dd>OpenCode</dd><dd>Google Antigravity</dd>
+          </div>
+          <div class="strip__group">
+            <dt>Speaks</dt>
+            <dd>A2A 1.0</dd><dd>MCP</dd>
+          </div>
+          <div class="strip__group">
+            <dt>Licence</dt>
+            <dd>Apache-2.0</dd>
+          </div>
+          <div class="strip__group">
+            <dt>Runs on</dt>
+            <dd>Windows, macOS, Linux</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- One run, start to finish -->
+      <section class="run" id="run" aria-labelledby="run-title">
+        <div class="container">
+          <h2 class="section-title" id="run-title">One run, start to finish</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step step--split">
+            <div class="container step__grid">
+              <div class="step__text">
+                <h3 class="step__title">Install a team and see what it asks for</h3>
+                <p>A pack is a folder in git that names a lead and the agents it can call. Krama pins it to a commit and shows you the hosts, tools and secrets it wants before anything installs. An update shows a diff.</p>
+              </div>
+              <figure class="shot shot--consent">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="assets/screens/consent-narrow.webp" width="1400" height="880" />
+                  <img src="assets/screens/consent.webp" width="1400" height="1700" loading="lazy" alt="The install review for the tech-debt pack: six permissions, each an MCP server or a host with its risk, its address and the agent that asked for it. Two of six are allowed." />
+                </picture>
+                <figcaption>Installing the first-party <code>tech-debt</code> pack. You allow each permission on its own.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="step step--wide">
+            <div class="container">
+              <div class="step__text step__text--row">
+                <h3 class="step__title">Agents from different vendors work as one team</h3>
+                <p>The lead hands work to specialists on any backend, and they can call each other directly. Watch it live, or replay it later.</p>
+              </div>
+              <figure class="shot shot--live">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="assets/screens/live-narrow.webp" width="1400" height="760" />
+                  <img src="assets/screens/live.webp" width="2320" height="1488" loading="lazy" alt="The Live view of the Partner onboarding API run from the delivery pack, version 0.3.0: the lead on Claude Code asks the developer on Codex to write the token service; the analyst on Copilot has finished." />
+                </picture>
+                <figcaption>The Live view, replaying the moment the lead hands the developer its task.</figcaption>
+              </figure>
+            </div>
+          </li>
+
+          <li class="step step--paper">
+            <div class="paper">
+              <div class="container">
+                <div class="step__text step__text--row step__text--paper">
+                  <h3 class="step__title step__title--big">It stops and asks you</h3>
+                  <p>A permission prompt or a question from any agent lands in one Inbox, and your answer goes back to the request that asked. Answer from your phone. A run that waits overnight goes to sleep and wakes with its state.</p>
+                </div>
+                <div class="pair">
+                  <figure class="shot shot--inbox">
+                    <img src="assets/screens/inbox.webp" width="2320" height="1660" loading="lazy" alt="The Inbox in the light theme: eight decisions waiting, and the question Which partner auth flow open beside them with three answers and a Confirm button." />
+                    <figcaption>The Inbox, with the lead’s question open and an answer chosen.</figcaption>
+                  </figure>
+                  <figure class="shot shot--phone">
+                    <img src="assets/screens/phone.webp" width="780" height="1650" loading="lazy" alt="The same question on a phone: Which partner auth flow, with OAuth client credentials chosen and an amber Confirm button." />
+                    <figcaption>The same question on a phone.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step step--record">
+            <div class="container">
+              <div class="step__text step__text--row">
+                <h3 class="step__title">Every step is on the record</h3>
+                <p>Each message, tool call, file change and approval is kept.</p>
+              </div>
+              <figure class="shot shot--activity">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="assets/screens/activity-narrow.webp" width="1120" height="840" />
+                  <img src="assets/screens/activity.webp" width="2320" height="1106" loading="lazy" alt="The run’s Activity tab: the plan, each hand-off between the lead and its agents, the analyst’s Jira call, the saved requirements, the approval by Arun, and the developer’s patch and test run, each with its time." />
+                </picture>
+                <figcaption>The Activity tab of the same run. Every call has its result.</figcaption>
+              </figure>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Runners -->
+      <section class="ports" aria-labelledby="ports-title">
+        <div class="container">
+          <div class="ports__head">
+            <h2 class="section-title" id="ports-title">Your laptop never opens a port</h2>
+            <div class="ports__copy">
+              <p>Agents run on a runner: your machine, a container, or a sandbox on your cluster. Each runner opens one outbound connection on port 443.</p>
+            </div>
+          </div>
+
+          <figure class="diagram" aria-labelledby="diagram-caption">
+            <svg class="diagram__svg diagram__svg--wide" viewBox="0 0 1200 500" role="img" aria-labelledby="diagram-title diagram-desc">
+              <title id="diagram-title">Runner placement diagram</title>
+              <desc id="diagram-desc">A laptop runner, holding you and the developer agent, and a cluster sandbox runner, holding the lead agent, each open one outbound connection on port 443 to the Krama server. The sandbox is one per run, with an egress allow-list and credentials fetched at each start. No connection points into either runner.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path class="diagram__head" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+              <!-- laptop runner -->
+              <rect class="diagram__box" x="20" y="60" width="330" height="380" rx="16" />
+              <text class="diagram__label" x="48" y="104">Your laptop</text>
+              <text class="diagram__sub" x="48" y="130">your files and your logins</text>
+              <rect class="diagram__person" x="60" y="170" width="64" height="64" rx="14" />
+              <circle class="diagram__person-mark" cx="92" cy="194" r="8" />
+              <path class="diagram__person-mark" d="M76 222 c0 -10 7 -14 16 -14 s16 4 16 14" />
+              <text class="diagram__name" x="140" y="198">You</text>
+              <text class="diagram__mono" x="140" y="222">in the browser</text>
+              <circle class="diagram__agent" cx="92" cy="330" r="32" />
+              <text class="diagram__initial" x="92" y="338">D</text>
+              <text class="diagram__name" x="140" y="324">Developer</text>
+              <text class="diagram__mono" x="140" y="348">codex</text>
+
+              <!-- server -->
+              <rect class="diagram__server" x="480" y="170" width="240" height="160" rx="16" />
+              <text class="diagram__label diagram__mid" x="600" y="236">Krama server</text>
+              <text class="diagram__sub diagram__mid" x="600" y="264">Inbox, record, budget</text>
+
+              <!-- cluster runner -->
+              <rect class="diagram__box" x="850" y="60" width="330" height="380" rx="16" />
+              <text class="diagram__label" x="878" y="104">Cluster sandbox</text>
+              <text class="diagram__sub" x="878" y="130">one sandbox per run</text>
+              <path class="diagram__rule" d="M878 290 H1152" />
+              <text class="diagram__sub" x="878" y="328">egress allow-list</text>
+              <path class="diagram__rule" d="M878 350 H1152" />
+              <text class="diagram__sub" x="878" y="388">credentials fetched at each start</text>
+              <circle class="diagram__agent" cx="922" cy="210" r="32" />
+              <text class="diagram__initial" x="922" y="218">L</text>
+              <text class="diagram__name" x="970" y="204">Lead</text>
+              <text class="diagram__mono" x="970" y="228">claude code</text>
+
+              <!-- outbound connections, both pointing at the server -->
+              <path class="diagram__wire" d="M350 250 H476" marker-end="url(#arrow)" />
+              <path class="diagram__wire" d="M850 250 H724" marker-end="url(#arrow)" />
+              <text class="diagram__mono diagram__mid" x="413" y="236">out, 443</text>
+              <text class="diagram__mono diagram__mid" x="787" y="236">out, 443</text>
+            </svg>
+            <svg class="diagram__svg diagram__svg--narrow" viewBox="0 0 360 700" role="img" aria-labelledby="diagram-title-n">
+              <title id="diagram-title-n">A laptop runner and a cluster sandbox runner each dial out on port 443 to the Krama server. Nothing points in.</title>
+              <defs>
+                <marker id="arrow-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path class="diagram__head" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+              <rect class="diagram__box" x="20" y="20" width="320" height="230" rx="14" />
+              <text class="diagram__label" x="40" y="56">Your laptop</text>
+              <text class="diagram__sub" x="40" y="80">your files and logins</text>
+              <rect class="diagram__person" x="40" y="100" width="48" height="48" rx="11" />
+              <circle class="diagram__person-mark" cx="64" cy="118" r="6" />
+              <path class="diagram__person-mark" d="M52 140 c0 -8 5 -11 12 -11 s12 3 12 11" />
+              <text class="diagram__name" x="104" y="122">You</text>
+              <text class="diagram__mono" x="104" y="142">in the browser</text>
+              <circle class="diagram__agent" cx="64" cy="200" r="24" />
+              <text class="diagram__initial diagram__initial--s" x="64" y="206">D</text>
+              <text class="diagram__name" x="104" y="196">Developer</text>
+              <text class="diagram__mono" x="104" y="216">codex</text>
+              <path class="diagram__wire" d="M180 250 V316" marker-end="url(#arrow-n)" />
+              <text class="diagram__mono" x="196" y="290">out, 443</text>
+              <rect class="diagram__server" x="60" y="320" width="240" height="96" rx="14" />
+              <text class="diagram__label diagram__mid" x="180" y="362">Krama server</text>
+              <text class="diagram__sub diagram__mid" x="180" y="390">Inbox, record, budget</text>
+              <path class="diagram__wire" d="M180 490 V420" marker-end="url(#arrow-n)" />
+              <text class="diagram__mono" x="196" y="460">out, 443</text>
+              <rect class="diagram__box" x="20" y="490" width="320" height="190" rx="14" />
+              <text class="diagram__label" x="40" y="526">Cluster sandbox</text>
+              <text class="diagram__sub" x="40" y="550">one sandbox per run, egress allow-list</text>
+              <circle class="diagram__agent" cx="64" cy="620" r="24" />
+              <text class="diagram__initial diagram__initial--s" x="64" y="626">L</text>
+              <text class="diagram__name" x="104" y="616">Lead</text>
+              <text class="diagram__mono" x="104" y="636">claude code</text>
+            </svg>
+            <figcaption id="diagram-caption">Placement is per agent. Here the lead runs hosted as untrusted code and the developer works on your laptop. Nothing reaches in.</figcaption>
+          </figure>
+
+          <div class="logins">
+            <h3 class="logins__title" id="logins-title">Which login works where</h3>
+            <table class="logins__table" aria-labelledby="logins-title">
+              <thead>
+                <tr><th scope="col">Agent</th><th scope="col">What to use</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">GitHub Copilot, OpenAI Codex</th><td>Your subscription sign-in, on your own machine</td></tr>
+                <tr><th scope="row">Claude Code, Google Antigravity</th><td>An API key, or a cloud or enterprise credential</td></tr>
+                <tr><th scope="row">OpenCode</th><td>Whatever the model provider behind it allows</td></tr>
+              </tbody>
+            </table>
+            <p class="logins__note">A subscription sign-in is only ever used on its owner’s machine, never in a hosted sandbox. Your provider’s terms are the authority. <!-- DOCS-URL-PLACEHOLDER --><a href="https://github.com/kramahq/krama-docs/blob/main/docs/providers.md">What each provider’s terms say</a></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- The record -->
+      <section class="proof" aria-labelledby="proof-title">
+        <div class="container proof__grid">
+          <div class="proof__copy">
+            <h2 class="section-title" id="proof-title">A record you can prove</h2>
+            <p>Krama keeps a lossless transcript of what every agent said, called and changed, and a hash-chained log of who approved what. Export a run and check it offline. A transcript that was cut short fails the check.</p>
+          </div>
+          <figure class="term" aria-label="Two checks of an exported run on the command line">
+            <pre class="term__body"><code><span class="term__cmd"><span class="term__prompt" aria-hidden="true">$ </span>krama audit verify partner-onboarding.tar.gz</span>
+<span class="term__ok">OK:</span> the transcript of run_01J9PART is whole (1284 records, 2026-12-21T09:14:02.118Z to 2026-12-21T09:55:47.903Z).
+It holds the record its seal names (1284).
+Checked against itself only; POST /audit/verify also checks it against the server.
+
+<span class="term__cmd"><span class="term__prompt" aria-hidden="true">$ </span>krama audit verify partner-onboarding-cut.tar.gz</span>
+<span class="term__bad">BROKEN:</span> the transcript of run_01J9PART fails at record 1205 (seal mismatch): the transcript was sealed at 1284 but ends at 1204.</code></pre>
+            <figcaption>The second bundle lost its last 80 records. Sample run.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Cost -->
+      <section class="cost" aria-labelledby="cost-title">
+        <div class="container cost__grid">
+          <div class="cost__copy">
+            <h2 class="section-title" id="cost-title">Real cost, or no number</h2>
+            <p>Cost is the figure the provider reported. Where a provider reports none, Krama shows none. One budget covers the whole team: when the run reaches it, the team stops and asks you, and nothing restarts it until you raise the cap or end the run.</p>
+            <dl class="cost__key">
+              <div><dt>Lead on Claude Code</dt><dd>Reported dollars, counted against the cap</dd></div>
+              <div><dt>Analyst on Copilot</dt><dd>Premium requests, shown as credits</dd></div>
+              <div><dt>Developer on Codex</dt><dd>Nothing reported in dollars, so none is shown</dd></div>
+            </dl>
+          </div>
+          <figure class="shot shot--cost">
+            <picture>
+              <source media="(max-width: 40rem)" srcset="assets/screens/cost-narrow.webp" width="1584" height="420" />
+              <img src="assets/screens/cost.webp" width="1584" height="880" loading="lazy" alt="The run’s Cost tab: $2.84 in total, 7% of the $40 cap. By agent: lead $2.84 for 61,200 tokens; analyst not reported, 3 credits; developer not reported, 148,300 tokens." />
+            </picture>
+            <figcaption>The Cost tab of the sample run.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Early alpha -->
+      <section class="alpha" aria-labelledby="alpha-title">
+        <div class="container alpha__grid">
+          <div class="alpha__head">
+            <h2 class="section-title" id="alpha-title">Early alpha, and what that means</h2>
+            <p class="alpha__intro">Krama works end to end on our own machines. These parts are not there yet.</p>
+          </div>
+          <ul class="alpha__list">
+            <li>It is not on npm yet. Install from a checkout or a container.</li>
+            <li>Five backends have wrappers. Any other agent has to speak A2A.</li>
+            <li>Codex never asks before it acts, so its permission prompts do not reach the Inbox.</li>
+            <li>The four first-party packs have not all been run end to end against live agents.</li>
+            <li>No security audit has been done.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Close -->
+      <section class="close" aria-labelledby="close-title">
+        <div class="container close__grid">
+          <h2 class="close__title" id="close-title">One command on a laptop. The same server on your cluster.</h2>
+          <div class="close__side">
+            <p>A local install has an embedded database and nothing else to set up. The same server runs on Kubernetes with Postgres, organisations and OIDC sign-in. The core is Apache-2.0, audit included.</p>
+            <!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
+            <div class="cmd" data-cmd>
+              <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$</span> npx kramahq serve</code>
+              <button class="cmd__copy" type="button" data-copy="npx kramahq serve" hidden>Copy</button>
+            </div>
+            <p class="cmd__note">Early alpha, Apache-2.0. On npm with the first release. Until then, <a href="https://github.com/kramahq/krama">clone and build</a>.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="https://github.com/kramahq/krama">Get Krama on GitHub</a>
+              <!-- DOCS-URL-PLACEHOLDER -->
+              <a class="btn btn--quiet" href="https://github.com/kramahq/krama-docs">Read the docs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__grid">
+        <a class="wordmark" href="./" aria-label="Krama home">
+          <svg class="wordmark__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="wordmark__tile" width="32" height="32" rx="7" />
+            <path class="wordmark__k" d="M11 8v16M11 16l9-8M11 16l9 8" />
+          </svg>
+          <span class="wordmark__name">Krama</span>
+        </a>
+        <ul class="footer__links">
+          <li><a href="https://github.com/kramahq/krama">GitHub</a></li>
+          <!-- DOCS-URL-PLACEHOLDER -->
+          <li><a href="https://github.com/kramahq/krama-docs">Docs</a></li>
+          <li><a href="https://github.com/kramahq/krama-packs">Packs</a></li>
+          <li><a href="why/">Why Krama</a></li>
+          <li><a href="https://github.com/kramahq/.github/blob/main/SECURITY.md">Security policy</a></li>
+        </ul>
+        <div class="footer__fine">
+          <p>Apache-2.0. Screens and the run above show sample data.</p>
+          <p>Claude, Codex, Copilot, OpenCode and Antigravity are products of their respective owners. Krama is an independent project.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+  </body>
+</html>
