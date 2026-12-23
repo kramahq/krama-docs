@@ -2,13 +2,10 @@
 
 Krama is early alpha. There are four ways to run it. Pick the one that fits what you are doing, then follow its page.
 
-<!-- NPM-PLACEHOLDER: not published yet; remove this note at first release -->
-Not on npm yet. Until the first release, install from a checkout.
-
 | Route | Use it when | Needs |
 |---|---|---|
-| [`npx kramahq`](./npx.md) | You want to try Krama on your own machine | Node.js 24 or newer; the agent tools your pack uses |
-| [From a checkout](./checkout.md) | You want the web app today, or you want to change Krama | Node.js 24 or newer, pnpm, git |
+| [`npx kramahq`](./npx.md) | You want to try Krama on your own machine. The recommended first route | Node.js 24 or newer; the agent tools your pack uses |
+| [From a checkout](./checkout.md) | You want to change Krama | Node.js 24 or newer, pnpm, git |
 | [One container](./container.md) | A test instance or a small team; everything in one image | Docker or Podman |
 | [Kubernetes](./kubernetes.md) | A shared installation where every run gets its own sandbox | A Kubernetes 1.30+ cluster, Helm, a sandbox runtime such as gVisor |
 

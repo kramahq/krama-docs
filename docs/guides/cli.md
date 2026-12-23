@@ -57,7 +57,7 @@ Starts the server in this process and keeps it running until you press Ctrl-C or
 | `--policy <file>` | `KRAMA_POLICY` | `<home>/policy.json` | Policy file |
 | `--database-url <url>` | `KRAMA_DATABASE_URL` | embedded database | Use Postgres. See [Use Postgres](./postgres.md) |
 | `--pack <dir>` | `KRAMA_PACKS` | none | Load the pack in this folder. Repeat the flag for more packs. The variable is a list of folders separated by `;` on Windows and `:` elsewhere |
-| `--ui-dir <path>` | `KRAMA_UI_DIR` | the built app in a checkout | Folder of the built web app to serve |
+| `--ui-dir <path>` | `KRAMA_UI_DIR` | the web app that comes with the package, or the built app in a checkout | Folder of the built web app to serve |
 | `--no-ui` | `KRAMA_UI=0` | off | Do not serve the web app |
 | `--print-link` | none | off | Print the sign-in link even when the output is not a terminal. Never printed when the server listens on another address than this machine |
 | `--recovery <mode>` | `KRAMA_RECOVERY` | `auto` | After a crash, `auto` restarts interrupted runs and `manual` leaves them for a person. See [Crash recovery](./crash-recovery.md) |

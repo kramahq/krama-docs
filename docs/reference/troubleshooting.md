@@ -22,7 +22,7 @@ A bad flag, variable, policy file or identity file, or a different identity key 
 Add `--allow-remote` if you mean to listen on another address. Put TLS in front of it.
 
 **The web app does not load, or the server says it is not serving the web app.**
-The web app is found only in a checkout where `pnpm build` ran, or at `--ui-dir`. A package installed from npm does not carry it. See [Install with npx](../install/npx.md).
+The package includes the web app. In a checkout, the server finds it only after `pnpm build` ran, or at `--ui-dir`. Check that the server was not started with `--no-ui` or `KRAMA_UI=0`. See [Install with npx](../install/npx.md).
 
 **The server refuses to start and names two key fingerprints.**
 This server's `KRAMA_IDENTITY_KEY` is not the one the database was sealed with. Start it with the right key, or rotate. See [Several replicas](../admin/replicas.md#the-identity-key).

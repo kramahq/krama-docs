@@ -1,6 +1,6 @@
 # Install from a checkout
 
-This route works today. It builds the server, the command line and the web app from source.
+This route builds the server, the command line and the web app from source. Use it to change Krama. To only run it, [`npx kramahq`](./npx.md) is shorter.
 
 ## What you need
 
