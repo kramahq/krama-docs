@@ -15,6 +15,7 @@ Object storage comes with the next release of `kramahq`. Version 0.1.0 does not 
 | Artifacts and attachments | Runs, people, settings and the audit record: the database |
 | Long transcript and audit entries | Agent workspaces: the machine or sandbox that runs the agent |
 | Saved state of waiting runs | The access token, identity key and settings files: the data folder |
+| Studio packs and the clones of the git home | Which packs and agents are installed: the database |
 
 Each organisation's files are under a prefix of its own, `orgs/<organisation>/`.
 
@@ -86,6 +87,8 @@ Files: s3://acme-krama/
 ## Good to know
 
 - Choose before you start using an installation. Files already in the data folder are not copied.
+- The data folder holds no lasting files if the database is Postgres and the identity key and access token come from the environment. Git sources are fetched again when they are missing.
+- Each change to a Studio pack or a git home repository stores the whole repository again, so very large ones are slow to change.
 - An upload passes through a temporary file in the data folder, so leave room there for the largest upload.
 - `--attachments-link` cannot be used with object storage.
 - Back up the database and the bucket together. A record in the database without its file cannot be opened.

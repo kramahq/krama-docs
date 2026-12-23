@@ -61,7 +61,9 @@ The chart's `values.yaml` documents every option. These are the ones most instal
 | `persistence.size`, `persistence.storageClass`, `persistence.existingClaim` | The volume for `/data` |
 | `databaseUrl.existingSecret` | A Secret with the Postgres connection string. Without it, the embedded database is used |
 | `identityKey.existingSecret` | A Secret with the identity key. See [Several replicas](../admin/replicas.md) |
-| `replicaCount` | More than one replica needs Postgres, one identity key and a volume every pod can write |
+| `replicaCount` | More than one replica needs Postgres, one identity key, one access token, and object storage or a volume every pod can write. See [Several replicas](../admin/replicas.md) |
+| `objectStore.type` | `s3` or `azure`: keep files in object storage. Needs a server version that supports it. See [Use object storage](../guides/object-storage.md) |
+| `accessToken.existingSecret` | A Secret with the access token, the same for every replica |
 | `metrics.enabled` | Prometheus metrics at `/metrics`. Needs a token Secret |
 | `rbac.scope` | `perNamespace` (default, least privilege) or `cluster` (simpler, for a throwaway cluster only) |
 

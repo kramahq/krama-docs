@@ -1,6 +1,6 @@
 # ADR-0040: Files live behind one storage interface and may be in object storage
 
-- Status: accepted for files; proposed for shared state and Git repositories
+- Status: accepted
 - Date: 2026-12-23
 - Tasks: none recorded
 
@@ -31,8 +31,8 @@ What is on disk is of three kinds, and they need different things:
 
 ## Consequences
 
-- With all three in place, servers need no shared disk, and a server can start on an empty one.
-- Until the last two are built, several replicas still need a volume that every one can write.
+- Servers with object storage need no shared disk, and a server can start on an empty one. Without it, several replicas still need a volume that every one can write.
+- A repository is stored whole, as one Git bundle, at each change. This is simple and safe, and slow for very large ones.
 - Each upload is written to a temporary file first, because an object is named by its hash and the hash is known only at the end.
 - Backups have two parts, the database and the bucket, and must be taken together.
 - Two client libraries are added to the package. Each is loaded only when its store is used.
