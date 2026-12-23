@@ -126,8 +126,7 @@ export default defineConfig({
   ignoreDeadLinks: [/^https?:\/\/localhost/],
   cleanUrls: true,
   lastUpdated: true,
-  // DOCS-URL-PLACEHOLDER: set sitemap.hostname when the site has an address
-  // sitemap: { hostname: 'https://docs.example.com' },
+  sitemap: { hostname: 'https://docs.krama.allsrc.dev' },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#1f1d1a' }],
