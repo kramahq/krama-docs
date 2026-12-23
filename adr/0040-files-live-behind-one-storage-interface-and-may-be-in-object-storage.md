@@ -18,7 +18,7 @@ What is on disk is of three kinds, and they need different things:
 
 ## Decision
 
-**Bytes go to object storage, through one small interface.** It has seven operations: put, get, stream, size, list, folders and remove. There are two drivers: S3, which also serves Cloudflare R2, SeaweedFS and other stores that speak its API, and Azure Blob Storage, which has its own API. Files on disk stay the default.
+**Bytes go to object storage, through one small interface.** It has six operations: put, get, stream, size, list and remove. There are two drivers: S3, which also serves Cloudflare R2, SeaweedFS and other stores that speak its API, and Azure Blob Storage, which has its own API. Files on disk stay the default.
 
 - An object's name is the path the file has on disk. Krama does not move an existing installation's files.
 - The server does the reading and writing. It does not hand out presigned links, since a store inside a cluster is often not reachable by the person or agent that would follow one.
