@@ -21,7 +21,7 @@ Krama is growing from a local tool into a hosted service with runners on users' 
 | `protocol/` | the runner protocol and the runner link (framing, multiplexing, resume) | nothing internal |
 | `runner/` | runner core, agent runtime (process manager, wrapper config builder, backend descriptors), runner CLI, launcher and self-update, install scripts | `protocol/` only |
 | `ee/` | enterprise features, under their own licence file | `packages/` |
-| `deploy/` | self-host Helm chart, container images | — |
+| `deploy/` | container images; the self-host Helm chart moved to [`krama-helm`](https://github.com/kramahq/krama-helm) | — |
 
 The fences are dependency rules checked in CI. Core never imports `ee/` or `runner/`.
 
