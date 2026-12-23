@@ -83,17 +83,9 @@ At start the server writes, reads, lists and deletes a small object. If one of t
 Files: s3://acme-krama/
 ```
 
-## Move an existing installation
-
-1. Stop the server and back up the data folder and the database.
-2. Set the variables and start it.
-
-The first start copies the files to object storage. This can take a while. If it is interrupted, the next start continues. The files in the data folder are left as they are, and you can remove them when you are satisfied: `artifacts`, `audit-blobs` and `snapshots` under `<home>/orgs/<organisation>/`.
-
-Going back is a copy the other way. Object names are the same as the paths under `<home>`, so copy `orgs/` from the bucket into the data folder, remove the variables and start the server.
-
 ## Good to know
 
+- Choose before you start using an installation. Files already in the data folder are not copied.
 - An upload passes through a temporary file in the data folder, so leave room there for the largest upload.
 - `--attachments-link` cannot be used with object storage.
 - Back up the database and the bucket together. A record in the database without its file cannot be opened.
