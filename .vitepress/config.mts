@@ -101,6 +101,7 @@ const adminSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'The policy file', link: '/docs/admin/policy' },
       { text: 'Crash recovery', link: '/docs/guides/crash-recovery' },
       { text: 'Several replicas', link: '/docs/admin/replicas' },
+      { text: 'Object storage', link: '/docs/guides/object-storage' },
       { text: 'Agent definitions', link: '/docs/guides/agent-definitions' },
       { text: 'Packs and agents from git', link: '/docs/guides/git-library' },
     ],

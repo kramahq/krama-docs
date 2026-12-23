@@ -9,7 +9,7 @@ Krama is early alpha. There are four ways to run it. Pick the one that fits what
 | [One container](./container.md) | A test instance or a small team; everything in one image | Docker or Podman |
 | [Kubernetes](./kubernetes.md) | A shared installation where every run gets its own sandbox | A Kubernetes 1.30+ cluster, Helm, a sandbox runtime such as gVisor |
 
-All four keep Krama's data in an embedded database by default. To use your own Postgres, see [Use Postgres](../guides/postgres.md). When a new version comes out, see [Upgrading](./upgrading.md).
+All four keep Krama's data in an embedded database by default. To use your own Postgres, see [Use Postgres](../guides/postgres.md). To keep files in S3, R2, SeaweedFS or Azure, see [Use object storage](../guides/object-storage.md). When a new version comes out, see [Upgrading](./upgrading.md).
 
 ## What you need on every route
 
