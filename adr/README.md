@@ -76,6 +76,7 @@ What gets easier, what gets harder, what we now have to keep true.
 | [0037](./0037-repository-layout-and-open-core.md) | One monorepo with fenced zones for core, protocol, runner and enterprise code | proposed |
 | [0038](./0038-identity-follows-oidc-and-oauth.md) | Identity follows OpenID Connect and current OAuth standards | proposed |
 | [0039](./0039-krama-tools-are-mcp-over-http-and-the-runner-link-is-for-agents.md) | Krama's own tools are MCP over HTTP, and the runner link carries only what belongs to Krama's agents | proposed |
+| [0040](./0040-files-live-behind-one-storage-interface-and-may-be-in-object-storage.md) | Files live behind one storage interface and may be in object storage | accepted for files; proposed for shared state and Git repositories |
 
 Runtime notes dated 2026-10-11 in ADR-0008 and ADR-0010 record successful native Codex/Copilot dispatch and polling, plus the remaining governance approval, HTTP usage and worker-session limitations. Their accepted decisions remain in force.
 

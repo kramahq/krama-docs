@@ -31,6 +31,19 @@ Every server setting that has a command-line flag also has a variable. A flag wi
 | `KRAMA_SECRET_<NAME>` | | A secret the server holds. See [Credentials and secrets](../admin/credentials.md) |
 | `KRAMA_AGENT_SHIM_LAUNCH=1` | | Start wrappers through their `.cmd` shim on Windows |
 
+## Object storage
+
+See [Use object storage](../guides/object-storage.md).
+
+| Variable | Meaning |
+|---|---|
+| `KRAMA_OBJECT_STORE` | `s3` or `azure`. Unset: files stay in the data folder |
+| `KRAMA_OBJECT_STORE_PREFIX` | Put in front of every object name |
+| `KRAMA_S3_BUCKET`, `KRAMA_S3_REGION` | The bucket and its region. `AWS_REGION` also sets the region |
+| `KRAMA_S3_ENDPOINT`, `KRAMA_S3_FORCE_PATH_STYLE` | The address of an S3-compatible store, and `true` if it has no host name per bucket |
+| `KRAMA_AZURE_CONTAINER`, `KRAMA_AZURE_ACCOUNT_URL` | The container and its account |
+| `KRAMA_AZURE_CONNECTION_STRING` | Used instead of the account URL. It holds a key |
+
 ## Policy
 
 | Variable | Policy key |
