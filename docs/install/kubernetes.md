@@ -12,7 +12,7 @@ The Kubernetes provisioner is new. The repository's [runbook](https://github.com
 - Helm 3.
 - A sandbox runtime on the nodes that will run sandboxes. The default is gVisor (`runsc`), through a `RuntimeClass` named `gvisor`. `kata` also works. A setting of `none` runs sandboxes with the cluster's default runtime and is for a throwaway test only.
 - A Postgres database if you run more than one replica. See [Several replicas](../admin/replicas.md).
-- The two images, `ghcr.io/kramahq/server` and `ghcr.io/kramahq/runner`, at a version you pin. You can build them yourself. See [Build the images](#build-the-images).
+- The two images, `ghcr.io/kramahq/server` and `ghcr.io/kramahq/runner`, at a version you pin. Versioned images are not published yet: use a commit-tagged build of the server image, and build the runner image yourself. See [Build the images](#build-the-images).
 
 ## How it fits together
 
@@ -25,10 +25,11 @@ Only an agent with an API key or a cloud credential can run in a sandbox. A subs
 
 ## Install the chart
 
-The Helm chart is in the krama repository at `deploy/helm/krama`. From a checkout:
+The Helm chart has its own repository, [`kramahq/krama-helm`](https://github.com/kramahq/krama-helm). Its README lists every value and what the chart creates.
 
 ```
-helm install krama deploy/helm/krama -n krama-system --create-namespace \
+git clone https://github.com/kramahq/krama-helm
+helm install krama krama-helm/charts/krama -n krama-system --create-namespace \
   --set image.repository=ghcr.io/kramahq/server --set image.tag=<version> \
   --set provisioner.runnerImage=ghcr.io/kramahq/runner:<version> \
   --set 'envFromSecrets={krama-keys}'
