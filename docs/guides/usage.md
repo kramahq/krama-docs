@@ -6,7 +6,7 @@ Krama shows what a run used and, when the agent's provider reports it, what that
 
 Open a run and choose **Details**, then **Cost**. You see the run's total, its usage, and a breakdown by phase, agent, backend and tool. The run list shows spend against the cap in **Budget used**. On the command line, `krama runs show <runId>` prints the spend against the cap.
 
-<Shot name="cost" w="2880" h="1800" alt="The Cost tab of a run. It shows a total of $11.90, which is 30% of a $40 cap, then the cost and token count of each agent, then the cost of each phase." caption="The Cost tab of a run: the total against the cap, then the cost by agent and by phase. Sample data." />
+<Shot name="cost" w="2880" h="2240" alt="The Cost tab of a run. It shows a total of $11.90, which is 30% of a $40 cap, then the cost and token count of each agent, then the cost of each phase." caption="The Cost tab of a run: the total against the cap, then the cost by agent and by phase. Sample data." />
 
 ## What the numbers mean
 

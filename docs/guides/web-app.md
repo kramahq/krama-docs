@@ -20,7 +20,7 @@ The **Inbox** lists every question a run is waiting on. Pick one to read it and 
 
 A run page has two views.
 
-<Shot name="live" w="2384" h="1800" alt="The Live view of a run called Partner onboarding API. The lead agent is asking the person a question, with the other agents shown around it, a spend of $11.90 against a $40 cap, and a timeline under the stage." caption="The Live view of a run. The lead agent is asking a question and the team is arranged around it. Sample data." />
+<Shot name="live" w="2320" h="2032" alt="The Live view of a run called Partner onboarding API. The lead agent is asking the person a question, with the other agents shown around it, a spend of $11.90 against a $40 cap, and a timeline under the stage." caption="The Live view of a run. The lead agent is asking a question and the team is arranged around it. Sample data." />
 
 - **Live** shows the team on a stage. The agent that is working pulses. A line lights up when one agent talks to another. A sentence under the stage says what is happening. When the team needs you, the question appears under the stage with its answer buttons. **Replay** plays the run back from the start, and you can change its speed.
 - **Details** shows the run in full, in tabs:
