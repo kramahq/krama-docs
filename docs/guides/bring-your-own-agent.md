@@ -73,13 +73,15 @@ An address on your own machine needs no setting. Any other host must be on the o
 - Krama does not start, stop or sandbox it, and it cannot call other agents through the pack.
 - Its caller sees its answer. What it does inside, and what it costs, is known to Krama only if it reports it.
 
-## What was tried
+## LangGraph and other frameworks
 
-| Framework | Result |
-|---|---|
-| Google ADK 2.17 | Works. A test agent received a message through the bridge Krama's agents use (`a2a-mcp-skillmap` 1.0.0) and its answer came back |
-| LangGraph (Agent Server 0.20) | Not yet. Its Agent Server speaks A2A, but bridge version 1.0.0 sends it a message format it does not read. The same test works with a fix that is not released yet |
+Any A2A 1.0 or 0.3 server that accepts plain text joins the same way. These were tried through the bridge Krama's agents use, [`a2a-mcp-skillmap`](https://github.com/shashikanth-gs/a2a-mcp-skillmap), with a Claude lead and a Copilot lead:
 
-Any other A2A 1.0 or 0.3 server that accepts plain text should work the same way as ADK. If one does not, [open an issue](https://github.com/kramahq/krama/issues).
+| Framework | Card address | Bridge version |
+|---|---|---|
+| Google ADK 2.17 | `https://<host>/.well-known/agent-card.json` | 1.0.0 or newer |
+| LangGraph (Agent Server 0.20) | `https://<host>/.well-known/agent-card.json?assistant_id=<id>` | 1.0.1 or newer |
+
+The bridge comes with each agent's wrapper, so a new version reaches Krama with a wrapper update. If a server does not work, [open an issue](https://github.com/kramahq/krama/issues).
 
 To run another coding agent as a member Krama starts itself, see [Adding a backend](./adding-a-backend.md).
