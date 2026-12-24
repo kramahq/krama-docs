@@ -23,6 +23,7 @@ const use = [
   { text: 'Budgets and the cap', link: '/docs/guides/budgets' },
   { text: 'Install and update packs', link: '/docs/guides/packs' },
   { text: 'Connect your own machine', link: '/docs/guides/connect-your-machine' },
+  { text: 'Bring your own agent', link: '/docs/guides/bring-your-own-agent' },
 ];
 const run = [
   { text: 'Choose an install route', link: '/docs/install/' },
@@ -51,7 +52,7 @@ const browse = [
     <section class="k-open" aria-labelledby="k-home-title">
       <div class="k-open-text">
         <h1 id="k-home-title">Krama documentation</h1>
-        <p class="k-lede">Run a team of the coding agents you already use, answer them when they need you, and keep a record of what they did.</p>
+        <p class="k-lede">Run a team of the coding agents you already use, answer them when they need you, and keep a record of what they did. Built on open standards: A2A between agents, MCP for tools.</p>
         <p class="k-status">Early alpha. Expect changes between releases.</p>
         <p class="k-actions">
           <a class="k-btn k-btn-primary" href="/docs/guides/getting-started">Try it in ten minutes</a>
@@ -99,9 +100,13 @@ const browse = [
 
     <footer class="k-foot">
       <span>Apache-2.0</span>
+      <span>Made by <a href="https://www.allsrc.dev/" rel="author">Shashi Kanth G S</a></span>
       <a href="https://github.com/kramahq/krama">kramahq/krama</a>
       <a href="https://github.com/kramahq/krama-docs">kramahq/krama-docs</a>
       <a href="https://github.com/kramahq/krama-packs">kramahq/krama-packs</a>
+      <a href="https://www.allsrc.dev/">allsrc.dev</a>
+      <a href="https://github.com/shashikanth-gs">GitHub</a>
+      <a href="https://www.linkedin.com/in/shashikanthgs/">LinkedIn</a>
     </footer>
   </div>
 </template>

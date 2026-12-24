@@ -4,6 +4,8 @@
 
 An agent in Krama is one of the coding agents you already have: Claude Code, Codex, GitHub Copilot, OpenCode or Antigravity. Krama does not reimplement them. Each is started as a separate process through an **a2a-wrapper**, a small program that speaks the A2A protocol, and Krama talks to the wrapper. A **backend** is the descriptor that tells Krama how to start and configure one kind of wrapper. See [Backends](../reference/backends/index.md).
 
+A team can also include an agent Krama does not start: any A2A server, named by the address of its agent card. See [Bring your own agent](../guides/bring-your-own-agent.md).
+
 An agent is described by a configuration folder, kept in git: which backend, its model and options, its instructions, and the tools and secrets it uses. See [Agent definitions](../guides/agent-definitions.md).
 
 ## A pack

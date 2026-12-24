@@ -37,6 +37,7 @@ const guides: DefaultTheme.SidebarItem = {
     { text: 'Budgets and the cap', link: '/docs/guides/budgets' },
     { text: 'Install and update packs', link: '/docs/guides/packs' },
     { text: 'Connect your own machine', link: '/docs/guides/connect-your-machine' },
+    { text: 'Bring your own agent', link: '/docs/guides/bring-your-own-agent' },
     { text: 'Usage and cost', link: '/docs/guides/usage' },
     { text: 'Schedules and triggers', link: '/docs/guides/schedules-and-triggers' },
   ],
@@ -161,13 +162,13 @@ export default defineConfig({
     ],
   },
   themeConfig: {
-    logo: { src: '/favicon.svg', alt: 'Krama' },
+    logo: { src: '/logo.svg', alt: 'Krama' },
     nav: [
       { text: 'Get started', link: '/docs/guides/getting-started', activeMatch: '^/docs/guides/getting-started' },
       {
         text: 'Guides',
         link: '/docs/guides/web-app',
-        activeMatch: '^/docs/guides/(web-app|answering|attach|budgets|packs|connect|usage|schedules)',
+        activeMatch: '^/docs/guides/(web-app|answering|attach|budgets|packs|connect|bring|usage|schedules)',
       },
       { text: 'Administration', link: '/docs/admin/', activeMatch: '^/docs/(admin|install)/' },
       { text: 'Concepts', link: '/docs/concepts/packs-and-agents', activeMatch: '^/docs/concepts/' },
@@ -203,6 +204,6 @@ export default defineConfig({
     lastUpdated: { text: 'Last updated' },
     outline: { level: [2, 3], label: 'On this page' },
     docFooter: { prev: 'Previous', next: 'Next' },
-    footer: { message: 'Released under the Apache-2.0 licence.' },
+    footer: { message: 'Released under the Apache-2.0 licence. Made by <a href="https://www.allsrc.dev/">Shashi Kanth G S</a>.' },
   },
 });

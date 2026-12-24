@@ -194,7 +194,6 @@ body { font-family: var(--vp-font-family-base); background: var(--k-page); color
 .VPNavBar { border-bottom: 1px solid var(--k-line); }
 .VPNavBar .divider-line { background: transparent; }
 .VPNavBarTitle .logo { height: 26px; width: 26px; border-radius: 6px; }
-.dark .VPNavBarTitle .logo { outline: 1px solid var(--k-line-strong); }
 .VPNavBarTitle .title { font-weight: 600; font-size: 1.05rem; letter-spacing: 0; }
 .k-docs-tag {
   margin-left: 2px;

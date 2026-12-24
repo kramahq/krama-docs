@@ -8,6 +8,10 @@ An open-source control plane that runs a team of coding agents you already have,
 
 Claude Code, Codex, GitHub Copilot, OpenCode and Antigravity, each through its [a2a-wrapper backend](./backends/index.md). You can [add another backend](../guides/adding-a-backend.md).
 
+## Can I add an agent I built myself?
+
+Yes, if it is an A2A server. A pack names the address of its agent card, and the agent needs no Krama library. See [Bring your own agent](../guides/bring-your-own-agent.md), which uses one built with Google ADK.
+
 ## Does Krama include models or sell access to them?
 
 No. Agents use the credentials you give them. See [Providers and subscriptions](../providers.md).
