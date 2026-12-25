@@ -1,54 +1,33 @@
 # External A2A agents
 
-Krama can call an agent that it did not start, one that someone else runs and serves at an address, through the A2A protocol. A pack lists it as a member of the team. This page is about the operator settings that control how Krama reaches such an agent. Agents Krama starts itself are always reached directly, and none of these settings applies to them.
+A pack can list an agent that Krama does not start: one that you or someone else runs and serves at an address, through the A2A protocol. This page is for the person who runs the server. To add such an agent to a team, see [Bring your own agent](../guides/bring-your-own-agent.md).
 
-## Allow the host
+## How it is reached
 
-An external agent or a webhook may point only at hosts you allow. Set `externalHosts` in the policy file, or `--external-hosts a,b` or `KRAMA_EXTERNAL_HOSTS`. With none, only loopback is reachable.
+The agent that lists it under `subAgents` calls it, from the machine where that agent runs. That is the server for a local install, a person's computer, or a hosted sandbox. The address must be reachable from there.
 
-## Authenticate, present certificates, use a proxy
+- The pack names the address of the agent card, `agentCardUrl`. The card and the agent answer at the same origin: the same scheme, host and port.
+- The call is made in native delegation, which is how a pack's team works. See [Delegation modes](../concepts/delegation.md).
 
-The `externalAgents` section of the policy file holds the rest. It is read at start, so a changed secret needs a restart.
+## What you review at install
 
-```json
-{
-  "externalAgents": {
-    "proxy": { "url": "http://proxy.corp.example:3128", "noProxy": "internal.example" },
-    "cards": {
-      "requireSigned": true,
-      "keys": { "signer-2026": { "kty": "EC", "crv": "P-256", "x": "…", "y": "…" } }
-    },
-    "origins": {
-      "https://agent.example.com": {
-        "auth": { "type": "bearer", "secret": "PARTNER_AGENT_TOKEN" }
-      },
-      "https://agent.corp.example:8443": {
-        "auth": {
-          "type": "oauth2_client_credentials",
-          "tokenUrl": "https://login.corp.example/oauth2/token",
-          "clientId": "krama",
-          "secret": "CORP_AGENT_CLIENT_SECRET",
-          "scope": "a2a"
-        },
-        "tls": { "cert": "CORP_CLIENT_CERT", "key": "CORP_CLIENT_KEY", "ca": "CORP_CA" }
-      }
-    }
-  }
-}
-```
+The install review lists the host of each outside agent's card under **Sources and external hosts**, with the agent it belongs to. An address with plain `http` is marked **High risk**. The pack installs once an administrator has allowed every entry.
 
-| Setting | Meaning |
+To limit which hosts agents can reach from a machine, use that machine's network: its firewall, its proxy, or the network policy of a [hosted sandbox](./sandboxes.md#kubernetes).
+
+## How the call signs in
+
+The pack sets it, under `external.auth`:
+
+| `mode` | What is sent |
 |---|---|
-| `origins` | Keyed by the agent's origin (`https://host[:port]`, no path). `auth` and its token endpoint apply to that origin only. `tls` items are PEM text |
-| `auth` | `bearer` (a fixed token) or `oauth2_client_credentials`. No other OAuth grant is supported |
-| `tls` | A client certificate for mutual TLS (`cert`, `key`, `passphrase`) and a private authority to trust (`ca`) |
-| `proxy` | `env` (the default: `HTTPS_PROXY`, `HTTP_PROXY`, `NO_PROXY`), `none`, or `{ url, noProxy }`. Through a proxy the connect-time address check cannot run, so the proxy is the control point |
-| `cards` | `keys` (public keys by `kid` that may sign a card), `requireSigned` (refuse an unsigned or unverifiable card) and `allowJku` (also accept a key fetched from the signature's `jku`; off by default) |
+| `none` | Nothing. This is the default |
+| `bearer` | `token`, as a bearer token |
+| `api_key` | `token`, in a header. `headerName` names the header, `X-API-Key` if you leave it out |
 
-**Credentials are names, never values.** Each `secret`, `cert`, `key`, `passphrase` and `ca` names a secret. The server resolves it once at start: first `KRAMA_SECRET_<NAME>` from the environment, then the built-in organisation's secret store. A named secret that is not set stops the start (exit code 2), so an agent is never called without the credential it was meant to get. Resolved values are masked in the transcript and the audit record and removed from error text. The start-up output says which origins have which kind of credential, never the values.
+`token` is always a `${VAR}` reference, bound to the name of a secret under the agent's `secrets`. `krama pack validate` refuses a token written into the pack. Each installation holds its own value. See [Credentials and secrets](./credentials.md).
 
 ## Limits
 
-- Signed cards are checked on the v1 card only.
-- These settings are deployment-wide, for the operator. They are not set per organisation or through the API.
-- The roster does not yet show each agent's card signature status.
+- An outside agent cannot be the orchestrator, and it cannot call other agents through the pack.
+- Krama does not start, stop or sandbox it.

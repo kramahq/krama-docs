@@ -7,6 +7,9 @@ You start Krama with one command and no install step. This is the recommended wa
 - Node.js 24 or newer.
 - The agent wrappers your pack uses, installed and signed in. For example `npm i -g a2a-claude@1.2.0`. Each [backend page](../reference/backends/index.md) gives its command.
 - git, if you install packs from a git repository.
+- Access to the npm registry. The first time agents call each other, their wrapper fetches the small program that carries the call.
+
+From Krama 0.2.0 you do not install the wrappers yourself. Krama fetches each one the first time an agent needs it, and you sign in. OpenCode also needs its server running (`opencode serve`), and Antigravity needs Python 3.10 or newer.
 
 ## Start the server
 
@@ -18,6 +21,7 @@ The package provides the commands `kramahq` and `krama`. Every other page in the
 
 ```
 Krama is running at http://127.0.0.1:4747
+Open http://127.0.0.1:4747/#token=…
 Home: ~/.krama
 A new access token was written to ~/.krama/token
 Press Ctrl-C to stop.
@@ -32,7 +36,7 @@ The package includes the web app, and `npx kramahq serve` serves it. Open the li
 ## Connect another machine's commands
 
 ```
-export KRAMA_URL=http://krama.example.com:4747
+export KRAMA_URL=https://krama.example.com
 export KRAMA_TOKEN=<token>
 ```
 

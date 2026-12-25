@@ -22,6 +22,7 @@ const use = [
   { text: 'Answer your agents', link: '/docs/guides/answering-agents' },
   { text: 'Budgets and the cap', link: '/docs/guides/budgets' },
   { text: 'Install and update packs', link: '/docs/guides/packs' },
+  { text: 'Share a team with your colleagues', link: '/docs/guides/share-a-team' },
   { text: 'Connect your own machine', link: '/docs/guides/connect-your-machine' },
   { text: 'Bring your own agent', link: '/docs/guides/bring-your-own-agent' },
 ];
@@ -52,7 +53,7 @@ const browse = [
     <section class="k-open" aria-labelledby="k-home-title">
       <div class="k-open-text">
         <h1 id="k-home-title">Krama documentation</h1>
-        <p class="k-lede">Run a team of the coding agents you already use, answer them when they need you, and keep a record of what they did. Built on open standards: A2A between agents, MCP for tools.</p>
+        <p class="k-lede">Run a team of the coding agents you already use, answer them when they need you, share the team through git, and keep a record of what they did. Built on open standards: A2A between agents, MCP for tools.</p>
         <p class="k-status">Early alpha. Expect changes between releases.</p>
         <p class="k-actions">
           <a class="k-btn k-btn-primary" href="/docs/guides/getting-started">Try it in ten minutes</a>

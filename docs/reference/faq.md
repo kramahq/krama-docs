@@ -2,7 +2,7 @@
 
 ## What is Krama?
 
-An open-source control plane that runs a team of coding agents you already have, as a versioned pack installed from git. It adds an Inbox where agents ask people, runners that dial out from your machine or a sandbox, a lossless record, provider-reported cost with an enforced cap, schedules, and organisations with roles. It is early alpha.
+An open-source control plane that runs the coding agents you already have as one team. The team is a versioned pack in git, so everyone who installs the same version runs the same team. Krama adds an Inbox where agents ask people, runners that dial out from your machine or a sandbox, a record of every run that you can verify, reported cost with an enforced cap, schedules, and organisations with roles. It is early alpha.
 
 ## Which agents does it run?
 
@@ -46,7 +46,11 @@ A run has a cap on reported cost, 40 US dollars unless the operator sets another
 
 ## Is the cost exact?
 
-It is what the provider reported. Krama never estimates. A backend that reports no dollar cost leaves it "not reported".
+It is the figure the agent's own software reported. Krama adds no estimate of its own. Claude Code works its figure out on your side, so your provider's bill has the last word. A backend that reports no dollar cost leaves it "not reported".
+
+## How do I share my team with colleagues?
+
+Put the pack in a git repository and give each version a tag. Colleagues install it from the web app by address, tag and folder, and get the same commit you have. Each person signs in to the agents and adds the secret values on their own side. See [Share a team with your colleagues](../guides/share-a-team.md).
 
 ## Who can do what?
 

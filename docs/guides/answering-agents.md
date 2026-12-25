@@ -12,7 +12,6 @@ A run stops when it needs a person. It asks in the **Inbox**. Until you answer, 
 | Access | An agent asks for a path outside its workspace |
 | Consent | An agent's permission prompt, such as "Use Bash" |
 | Budget | The run reached its cap. See [Budgets and the cap](./budgets.md) |
-| Publish, memory | Two more kinds the system defines. They appear in the Inbox in the same way |
 
 The Inbox shows the kind as an icon, the run it belongs to, and whether it **Blocks run**.
 
@@ -45,7 +44,7 @@ krama decide <decisionId> <optionId> --note "Add a slide on risks"
 
 ## If nobody answers
 
-A question about an agent's permission prompt expires shortly before the agent's own time limit, and Krama declines on the agent's behalf with the reason "Nobody answered in time." The run carries on without it. Other questions wait until someone answers. If a run's owner is away, a person with the operator role can answer or hand it on.
+A question about an agent's permission prompt expires shortly before the agent's own time limit, and Krama declines on the agent's behalf with the reason "Nobody answered in time." The run carries on without it. The agent's limit is ten minutes unless you set another one with `interactions.timeoutMs`. Other questions wait until someone answers, unless the agent that asked put a deadline on the question. If a run's owner is away, a person with the operator role can answer or hand it on.
 
 ## Approving on your own machine
 

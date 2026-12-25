@@ -1,8 +1,10 @@
 # Agents asking a person
 
-An agent that Krama calls can stop to ask for something: permission to run a command, or an answer to a question. Krama turns each of these requests into a decision in your inbox. You answer it, Krama sends your answer back to the agent, and the agent carries on.
+An agent can stop to ask for something: permission to run a command, or an answer to a question. The request goes to whoever called the agent. When Krama made the call, the request becomes a decision in your Inbox. You answer it, Krama sends your answer back, and the agent carries on. When the lead of the team made the call, the lead gets the request first. Krama's guide tells the lead to bring you anything that is outside the task, destructive or uncertain. See [When agents call agents](#when-agents-call-agents).
 
 ## How it works
+
+These are the steps in `krama` [delegation](../concepts/delegation.md), where Krama makes each call to a teammate.
 
 1. An agent needs permission, for example to run `npm test`, and its task moves to `input-required`.
 2. Krama reads the request and creates a decision. The title is the tool or the question. The text shows which agent is asking, the tool and its input, and the risk when the agent gave one.
@@ -32,7 +34,7 @@ Whether an agent asks at all is set by the wrapper's `interactions` setting. The
 | `interactions.mode` | What happens |
 |---|---|
 | `auto` | Nobody is asked. The wrapper keeps its own behaviour. This is the default |
-| `ask` | A request that no rule answers goes to Krama and becomes a decision |
+| `ask` | A request that no rule answers goes to whoever called the agent. When Krama made the call, it becomes a decision in your Inbox. When the lead made the call, the lead gets it first |
 | `allow-all` | Nothing is ever asked. Permissions are approved and questions are not offered. The wrappers log a warning at start-up. Use it only in a container or virtual machine |
 
 In a pack, set it in the agent's `config`:
@@ -48,14 +50,10 @@ agents:
         model: "claude-sonnet-5-5"
 ```
 
-In an [agent definition](./agent-definitions.md), set it under `backend.common`:
+In an [agent definition](./agent-definitions.md), set it in `config.json`:
 
-```yaml
-backend:
-  wrapper: a2a-claude
-  common:
-    interactions:
-      mode: ask
+```json
+{ "interactions": { "mode": "ask" } }
 ```
 
 The wrapper owns this setting, including how long it waits for an answer (`timeoutMs`, ten minutes by default) and what happens when time runs out.
@@ -67,6 +65,7 @@ The wrapper owns this setting, including how long it waits for an answer (`timeo
 | `a2a-claude` | Yes |
 | `a2a-copilot` | Yes |
 | `a2a-opencode` | Yes |
+| `a2a-antigravity` | Yes |
 | `a2a-codex` | No. Codex never asks, so `ask` behaves as `auto` and the wrapper logs a warning. Its `approvalPolicy` option accepts only `never` and `on-failure` |
 
 See each [backend page](../reference/backends/index.md) for its own options.

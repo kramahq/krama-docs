@@ -15,7 +15,7 @@ Four reviewed agents ship with Krama: a web researcher, a library-documentation 
 
 ### Allow or block
 
-Nothing is allowed by being listed. An administrator allows or blocks an agent, and each decision is on the audit record. A reviewed agent is a candidate until allowed. When a team uses a catalogue agent, an installed agent is recorded as its git source pinned to a commit, and a reviewed agent is written whole into the pack, so the pack still runs on another instance with no catalogue.
+Nothing is allowed by being listed. An administrator allows or blocks an agent, and each decision is on the audit record. A reviewed agent is a candidate until allowed. When a team uses a catalogue agent that is kept in git, the pack names that agent's folder at one exact commit. The pack then runs on another instance with no catalogue, as long as that instance can read the repository. A reviewed agent that you give another model is written into the pack instead.
 
 ### Add an agent from git
 

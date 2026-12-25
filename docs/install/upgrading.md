@@ -24,7 +24,7 @@ Installed packs stay at the commit you installed. An update is a separate step w
 
 ## Runners on people's machines
 
-Runners update themselves, as the organisation's setting allows. See [Machines and runner updates](../admin/machines.md).
+Update a runner from npm on its own machine, with `npm i -g @kramahq/runner-cli@latest`. If the machine uses `krama runner` from the `kramahq` package, update that package instead. See [Machines and runner updates](../admin/machines.md).
 
 ## Moving between databases
 

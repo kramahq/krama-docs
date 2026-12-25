@@ -2,8 +2,8 @@
 
 Krama keeps two append-only, hash-chained records for each organisation.
 
-- The **transcript** of a run is lossless. It holds what was said and done: the request, each message of the orchestrator and the agents, tool requests and results, decisions asked and answered, and every delegation. Records are written before they are shown.
-- The **control audit** records who did what: decisions, installs, permissions, policy changes, role changes, secret use by name, machine attach and revoke, and exports.
+- The **transcript** of a run is the full record of what passed through Krama: the request, each message Krama sent an agent and what the agent sent back, the tool calls and results the agents reported, decisions asked and answered, and every delegation. Its first record names the pack, its version and the commit the run used. Records are written before they are shown.
+- The **control audit** records who did what: runs started and stopped, decisions, pack installs with the permissions allowed, changes to schedules, tools and quotas, secret use by name, and machines attached and revoked.
 
 Each record carries the hash of the one before and its own hash over a canonical form of every other field, with a position that has no gaps. Triggers in the database refuse `UPDATE`, `DELETE` and `TRUNCATE` on the records. Secrets are masked before hashing, by the values the platform knows and by credential-shaped patterns. Masking is not reversible, and a secret in a form the rules do not know is not caught. A record says that it was masked.
 
@@ -55,10 +55,10 @@ BROKEN: the transcript of <run id> fails at record <n> (<reason>).
 
 Add `--json` for a machine-readable result. Exit codes: 0 when the bundle is whole, 1 when it is not, 2 when the command could not run.
 
-A bundle checked offline is checked against itself. A copy that was altered consistently from start to end would pass. To also check it against the server that wrote it, send it to `POST /api/v1/audit/verify` (operator role, bundles up to 512 MiB). To check a live run's seal, use `GET /api/v1/runs/{id}/transcript/verify`.
+The offline check compares a bundle with itself. It shows that the bundle holds together, not that it came from your server. The server check compares it with the original: the server looks up the bundle's first and last records and, for a run, its seal, and says when the run was sealed at a later record. Use the server check when you have to prove that a bundle is the server's own record. Send the bundle to `POST /api/v1/audit/verify` (operator role, bundles up to 512 MiB). To check a live run's seal, use `GET /api/v1/runs/{id}/transcript/verify`.
 
 ## Limits
 
 - The capture records what Krama sees. A gap, such as an agent that was meant to report and did not, is written as a finding when the run closes. A bundle's manifest lists gaps.
-- Triggers stop the application and ordinary users. Someone who can switch them off can change the database. Verification detects that. A tail removed together with the stored head is detected only against a head kept elsewhere, such as the control chain or an export manifest.
-- Retention and deletion are not built. Lossless capture costs storage.
+- Triggers stop the application and ordinary users from changing records. A person with full control of the database could switch them off, so export bundles regularly and keep them somewhere else. To compare, send an older bundle to `POST /api/v1/audit/verify`, and verify a new export of the same run or time range. Together they show whether the server still holds the records you exported.
+- Retention and deletion are not built. A full capture costs storage.
