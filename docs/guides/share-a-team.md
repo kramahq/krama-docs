@@ -31,7 +31,7 @@ packs/
             SKILL.md
 ```
 
-Paths in `krama-pack.yaml` are relative to the pack's folder. Each `SKILL.md` starts with front matter that has a `name` and a `description`. This team has Claude Code in the lead and Codex as the developer:
+Paths in `krama-pack.yaml` are relative to the pack's folder. Each `SKILL.md` starts with front matter that has a `name` and a `description`. Next to it, a skill can have the folders `scripts`, `references` and `assets`. A skill cannot approve tools or run hooks: Krama leaves out `allowed-tools` and `hooks`. This team has Claude Code in the lead and Codex as the developer:
 
 ```yaml
 name: "delivery"
@@ -112,7 +112,7 @@ git rev-parse --short=12 "v0.1.0^{commit}"
 
 - Node.js 24 or newer, and git.
 - Krama: `npx kramahq serve`. It prints a link to the web app.
-- The wrapper of each agent in the team. A wrapper is the small program through which Krama starts a coding agent. The [backend pages](../reference/backends/index.md) give each install command, for example `npm i -g a2a-claude@1.2.0`. From Krama 0.2.0 you skip this step, because Krama fetches the wrappers itself.
+- The wrapper of each agent in the team. A wrapper is the small program through which Krama starts a coding agent. The [backend pages](../reference/backends/index.md) give each install command, for example `npm i -g a2a-claude@1.2.0`. From Krama 0.3.0 you skip this step, because Krama fetches the wrappers itself.
 - A sign-in for each agent. Codex and GitHub Copilot can use the colleague's own plan on their own machine. For Claude Code, use an API key: set `ANTHROPIC_API_KEY` in the terminal before you start Krama. [Providers and subscriptions](../providers.md) says what each provider allows.
 - Read access to the repository. Krama uses the git login that is already saved on the machine and never asks for one. To check a private repository, run `git ls-remote <address>`. If it answers without a question, Krama can read it too.
 
@@ -162,7 +162,7 @@ With one server, an administrator installs and updates the pack once, and everyb
 - A subscription sign-in is used on its owner's machine. People [connect their own machine](./connect-your-machine.md), or your organisation gives the agents [a key](../admin/credentials.md).
 - The first time a pack wants to run on a person's machine, that person approves it there.
 - An agent on a person's machine reads secrets from that machine. Set `TRACKER_TOKEN` itself, without a prefix, in the environment the runner starts in.
-- Instruction files and skill folders are for agents that run on the server itself. For an agent on a person's machine or in a sandbox, write the instructions in its `config`: `systemPromptAppend` for Claude Code, `developerInstructions` for Codex.
+- Instruction files and skills travel with an agent to a person's machine or a sandbox from Krama 0.3.0. Update the server and the runners together. With an older version, write the instructions in the agent's `config`: `systemPromptAppend` for Claude Code, `developerInstructions` for Codex.
 
 ## Next
 

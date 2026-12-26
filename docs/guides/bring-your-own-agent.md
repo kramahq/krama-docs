@@ -83,8 +83,8 @@ Any A2A 1.0 or 0.3 server that accepts plain text joins the same way. These work
 | Framework | Card address | Krama version |
 |---|---|---|
 | Google ADK 2.17 | `https://<host>/.well-known/agent-card.json` | 0.1.0 or newer |
-| LangGraph (Agent Server 0.20) | `https://<host>/.well-known/agent-card.json?assistant_id=<id>` | 0.2.0 or newer |
+| LangGraph (Agent Server 0.20) | `https://<host>/.well-known/agent-card.json?assistant_id=<id>` | 0.3.0 or newer |
 
-The bridge comes with each agent's wrapper. LangGraph needs `a2a-claude` 1.3.0 or `a2a-copilot` 3.1.3, which Krama 0.2.0 brings. If a server does not work, [open an issue](https://github.com/kramahq/krama/issues).
+The bridge comes with each agent's wrapper. LangGraph needs `a2a-claude` 1.3.0 or `a2a-copilot` 3.1.3, or newer ones, which Krama 0.3.0 brings. If a server does not work, [open an issue](https://github.com/kramahq/krama/issues).
 
 To run another coding agent as a member Krama starts itself, see [Adding a backend](./adding-a-backend.md).

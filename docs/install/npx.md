@@ -9,7 +9,7 @@ You start Krama with one command and no install step. This is the recommended wa
 - git, if you install packs from a git repository.
 - Access to the npm registry. The first time agents call each other, their wrapper fetches the small program that carries the call.
 
-From Krama 0.2.0 you do not install the wrappers yourself. Krama fetches each one the first time an agent needs it, and you sign in. OpenCode also needs its server running (`opencode serve`), and Antigravity needs Python 3.10 or newer.
+From Krama 0.3.0 you do not install the wrappers yourself. Krama fetches each one the first time an agent needs it, and you sign in. OpenCode also needs its server running (`opencode serve`), and Antigravity needs Python 3.10 or newer.
 
 ## Start the server
 
