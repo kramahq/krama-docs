@@ -5,7 +5,7 @@ You start Krama with one command and no install step. This is the recommended wa
 ## What you need
 
 - Node.js 24 or newer.
-- The agent wrappers your pack uses, installed and signed in. For example `npm i -g a2a-claude@1.3.0`. Each [backend page](../reference/backends/index.md) gives its command.
+- The agent wrappers your pack uses, installed and signed in. For example `npm i -g a2a-claude@1.4.0`. Each [backend page](../reference/backends/index.md) gives its command.
 - git, if you install packs from a git repository.
 
 ## Start the server

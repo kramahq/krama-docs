@@ -7,7 +7,7 @@ Google Antigravity (Gemini) through a managed Python bridge.
 | | |
 |---|---|
 | Package | `a2a-antigravity` (executable `a2a-antigravity`) |
-| Install | `npm i -g a2a-antigravity@1.2.3` |
+| Install | `npm i -g a2a-antigravity@1.3.0` |
 | Config section | `antigravity` |
 | Workspace key | `antigravity.workingDirectory` |
 | System prompt key | `antigravity.systemInstructions` |
@@ -20,7 +20,7 @@ Google Antigravity (Gemini) through a managed Python bridge.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-antigravity is installed. Install: `npm i -g a2a-antigravity@1.2.3`
+- **wrapper**: a2a-antigravity is installed. Install: `npm i -g a2a-antigravity@1.3.0`
 - **python**: Python 3.10 or newer (the wrapper manages its own virtualenv). macOS: `brew install python`. Windows: `winget install Python.Python.3.12`. Linux: `apt install python3 python3-venv`
 
 ## Authentication
