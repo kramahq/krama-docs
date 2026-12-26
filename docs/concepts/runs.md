@@ -2,7 +2,7 @@
 
 ## A run
 
-A **run** is one piece of work done by one pack. A person starts it with a request, optional files and the pack's inputs. It has an ID such as `run_01M9WYN32STNCFH90W0CNSEX71`, a mode, a budget cap and a place for each agent to run.
+A **run** is one piece of work done by one pack. The pack is the whole team, defined in git, so a colleague who installs the same commit runs the same team. The run records the pack's version and the commit it was installed from. A person starts it with a request, optional files and the pack's inputs. It has an ID such as `run_01M9WYN32STNCFH90W0CNSEX71`, a mode, a budget cap and a place for each agent to run.
 
 | Status | Meaning |
 |---|---|

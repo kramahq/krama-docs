@@ -49,8 +49,7 @@ See [Use object storage](../guides/object-storage.md).
 | Variable | Policy key |
 |---|---|
 | `KRAMA_ALLOWED_BACKENDS` | `allowedBackends` |
-| `KRAMA_EXTERNAL_HOSTS` | `externalHosts` |
-| `KRAMA_DELEGATION_MODE`, `KRAMA_DELEGATION_PROXY` | `delegation.mode`, `delegation.proxy` |
+| `KRAMA_DELEGATION_MODE` | `delegation.mode` |
 | `KRAMA_DEFAULT_BUDGET_USD` | `defaultBudgetUsd` |
 | `KRAMA_DEFAULT_MAX_LOOPS` | `defaultMaxLoops` |
 | `KRAMA_PLATFORM_ADMINS` | `platformAdmins` |

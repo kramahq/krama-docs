@@ -63,9 +63,7 @@ Starts the server in this process and keeps it running until you press Ctrl-C or
 | `--recovery <mode>` | `KRAMA_RECOVERY` | `auto` | After a crash, `auto` restarts interrupted runs and `manual` leaves them for a person. See [Crash recovery](./crash-recovery.md) |
 | `--cors <origin>` | `KRAMA_CORS_ORIGINS` | none | Browser origin allowed by CORS. Repeat the flag, or separate origins with commas in the variable |
 | `--allowed-backends <a,b>` | `KRAMA_ALLOWED_BACKENDS` | every installed backend | Backends agents may use |
-| `--external-hosts <a,b>` | `KRAMA_EXTERNAL_HOSTS` | none | Hosts external agents and webhooks may point at |
 | `--delegation-mode <mode>` | `KRAMA_DELEGATION_MODE` | `native` | `native` or `krama` |
-| `--delegation-proxy <on\|off>` | `KRAMA_DELEGATION_PROXY` | `off` | Route worker calls through Krama's A2A proxy |
 | `--public-url <url>` | `KRAMA_PUBLIC_URL` | none | The address people and agents reach the server at. Sign-in with a provider and the runner installers need it |
 | `--runner-release-url <url>` | `KRAMA_RUNNER_RELEASE_URL` | the project's releases | Where `install.sh` and `install.ps1` download the runner from. `https` only |
 | `--identity <file>` | `KRAMA_IDENTITY_FILE` | `<home>/identity.json` if present | The identity providers people sign in with. See [Sign-in with OIDC](../admin/sign-in.md) |
@@ -90,8 +88,7 @@ Exit codes for `serve`: 0 after a normal stop, 2 for a bad flag, variable or pol
 | Key | Meaning |
 |---|---|
 | `allowedBackends` | List of backend IDs. Empty or absent means every installed backend |
-| `delegation` | `{ "mode": "native" or "krama", "proxy": "on" or "off" }` |
-| `externalHosts` | Hosts external agents and webhooks may point at |
+| `delegation` | `{ "mode": "native" or "krama" }` |
 | `defaultOrchestrator` | `{ "definitionId", "backend", "model" }`, used only when a pack names no orchestrator |
 | `defaultBudgetUsd` | Cap for a run that does not set one (also `KRAMA_DEFAULT_BUDGET_USD`). Without a policy value a run's cap is 40 US dollars |
 | `defaultMaxLoops` | How many times a phase may loop back (also `KRAMA_DEFAULT_MAX_LOOPS`) |
@@ -206,7 +203,7 @@ Answers a pending decision with one of its options. `--note` is sent as the opti
 krama sandbox <pack> [auto|on|off]
 ```
 
-With only a pack, shows its sandbox setting and what it means for each place an agent can run. With `auto`, `on` or `off`, changes it. The change applies to runs started from now on. Changing it needs the administrator role. See [Install and update packs](./packs.md#a-packs-sandbox-setting).
+With only a pack, shows its sandbox setting and what it means for each place an agent can run. With `auto`, `on` or `off`, changes it. The change applies to runs started from now on. Changing it needs the administrator role. See [Install and update packs](./packs.md#the-sandbox-setting).
 
 ## krama runner
 

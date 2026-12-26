@@ -19,17 +19,19 @@ Krama ships knowing one source of official packs: the [`krama-packs`](https://gi
 
 ## Install a pack from git
 
-1. Open **Packs** and choose **Add a pack from Git**.
-2. Enter the **Repository**, a **Git ref** (a tag, a branch or a full commit) and the **Path** of the pack inside the repository.
-3. Choose **Preview**. Krama fetches the source with the server's own git configuration and shows:
-   - the **Pinned commit** the ref resolved to,
-   - whether the source is trusted, verified or unverified,
-   - **Validation** results,
-   - the team, **Declared access** (filesystem, network hosts, MCP servers, secret references) and **Capabilities and tools**,
-   - **Secret availability**,
-   - a **Review expires** time.
-4. Allow each permission the pack requests. **Install** stays unavailable until every request is allowed, the preview is valid and compatible, and the review has not expired. A declined request prevents the install.
-5. Choose **Install**. The page shows "Pack installed". You can start a run with it now.
+1. Open **Packs** and choose **Add pack**.
+2. Fill in the form:
+   - **Repository URL**: the https or ssh address, for example `https://github.com/your-team/packs.git`. Krama uses the git login of the account that runs the server, so a private repository works when that account can already read it. Never put a token in the address.
+   - **Git ref**: a tag, a branch or a commit. Type it over the `HEAD` in the field. Use a tag for a pack you share.
+   - **Path in repository**: the folder that holds `krama-pack.yaml`. Leave it empty when the file is at the root.
+3. Choose **Preview pack**. Krama fetches the source and shows:
+   - the **Pinned commit** the ref names, and the time the review expires, 30 minutes from now,
+   - whether the source is trusted. A repository of your own shows as **Unverified source**, and allowing it is one of the permissions,
+   - the team, and any **Validation** messages,
+   - **Secret availability**: each secret name the pack uses, and whether this server has a value for it,
+   - **Review access**: tools, file access, secret references, memory, scripts, and sources and hosts, each with a risk and the agent that asks for it.
+4. Tick each permission, or read the list and choose **Allow all**. **Install pack** stays unavailable until every request is allowed, the preview is valid and compatible, and the review has not expired. A pack installs with everything it asks for, or not at all.
+5. Choose **Install pack**. The page shows "Pack installed". You can start a run with it now.
 
 If you change the source or the review expires, preview again. Consent applies to the version you reviewed, not to a later one.
 
@@ -44,10 +46,13 @@ On the command line, `krama pack validate ./my-pack` checks the pack's graph, ea
 ## Update a pack
 
 1. Open the installed pack and choose **Check for updates**.
-2. Pick the ref and **Preview** it. Krama compares it with the installed version under **What changes**, and lists any new permissions.
-3. Choose **Apply reviewed update**. Permissions that did not change stay allowed. New ones need your consent.
+2. Type the **Git ref** of the new version and choose **Preview update**. A pack installed from a branch can keep its ref: the preview picks up the branch's newest commit.
+3. Read **What changes**. It names the agents that were added, removed or given new settings or callees, and counts the new permission requests. An edit inside an instruction or skill file is not listed there. To read those, compare the two commits in git. The new one is shown as **Pinned commit**, the installed one under **Pinned source**.
+4. Allow the permissions the new version asks for, then choose **Apply reviewed update**. A run in progress keeps the version it started with.
 
-An installed official pack shows **Update available** when the release's pinned commit is newer.
+Give every version a tag of its own. Krama holds a tag to the first commit it saw under that name and refuses one that has moved.
+
+An installed official pack shows **Update available** when the release's pinned commit is newer. For a pack of your own, tell people when there is a new version.
 
 ## Roll back
 
@@ -55,9 +60,9 @@ Open the pack's **Version history**. It lists installed revisions, newest first.
 
 ## Disable, enable and remove
 
-**Disable pack** stops new runs from using it, and you can enable it again. **Remove** asks you to confirm. Krama can refuse a removal or a change while active runs still use the pack, and says why.
+**Disable pack** stops new runs from using it, and you can enable it again. **Remove pack** takes it out of the library, after a moment in which you can choose **Undo**. Krama refuses the removal while a run still uses the pack, and says how many do. An update or a restore does not touch a run in progress: it keeps the version it started with.
 
-## A pack's sandbox setting
+## The sandbox setting
 
 Each pack has a sandbox setting: `auto` (the default), `on` or `off`. An administrator changes it on the pack's page, or with `krama sandbox <pack> off`. `auto` confines agents to their run workspace on a person's machine, on the server itself and in a shared hosted sandbox. It does not confine them in a hosted sandbox made for the run alone, because that sandbox is already the boundary. With the sandbox off, agents can run `git`, `gh` and `npm` with the logins of the machine they run on. A run keeps the setting it was created with. See [Hosted sandboxes and placement](../admin/sandboxes.md).
 

@@ -154,17 +154,17 @@ By default the server only accepts connections on the loopback address. To liste
 krama serve --host 0.0.0.0 --allow-remote --pack ./my-pack
 ```
 
-The connection is plain HTTP. Put a reverse proxy with TLS in front of it, and set `--public-url` to the address people use.
+The server speaks plain HTTP. Put a reverse proxy with TLS in front of it, and set `--public-url` to the address people use.
 
 Then point the other machine's commands at it with `--url` and `--token`, or the `KRAMA_URL` and `KRAMA_TOKEN` variables:
 
 ```
-export KRAMA_URL=http://krama.example.com:4747
+export KRAMA_URL=https://krama.example.com
 export KRAMA_TOKEN=<token>
 krama status
 ```
 
-The token is the content of the server's `~/.krama/token` file. Treat it like a password.
+The token is the content of the server's `~/.krama/token` file. Whoever holds it is an administrator, so treat it like a password. When several people share a server, give each their own sign-in and role: see [Sign-in with OIDC](../admin/sign-in.md).
 
 To let agents run on your own computer while the server runs elsewhere, see [Connect your own machine](./connect-your-machine.md).
 

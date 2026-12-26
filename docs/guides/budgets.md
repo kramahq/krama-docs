@@ -25,6 +25,6 @@ The run does not go on by any other route. Answering another question, pressing 
 
 ## Limits of the cap
 
-- Only reported cost counts. A backend that reports no dollar cost leaves the spend at "not reported", so a run on such a backend has no dollar figure to compare with its cap. See [Cost](../concepts/cost.md).
-- Work that was already in flight when the cap was reached may add to the spend before it stops. The cap is a stop, not a prepayment.
+- The cap counts the dollars that agents report. Claude and OpenCode agents report dollars, with one exception for OpenCode under [Limits](../reference/usage-and-cost.md#limits). Codex, Copilot and Antigravity agents do not, so their work does not count towards the cap. A run with only those agents never reaches it. See [What each backend reports](../reference/usage-and-cost.md#what-each-backend-reports).
+- Agents report their cost when they finish a task. Work already in flight can add to the spend before the run stops. The cap is a stop, not a prepayment.
 - Limits on an organisation (runs, sandbox minutes, storage) are separate. See [Quotas](../admin/quotas.md).

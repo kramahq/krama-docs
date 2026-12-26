@@ -9,8 +9,7 @@ Each setting is taken from, in order of increasing priority: the built-in defaul
 | Key | Meaning |
 |---|---|
 | `allowedBackends` | List of backend IDs. Empty or absent means every installed backend |
-| `delegation` | `{ "mode": "native" or "krama", "proxy": "on" or "off" }`. See [Delegation modes](../concepts/delegation.md) |
-| `externalHosts` | Hosts external agents and webhooks may point at |
+| `delegation` | `{ "mode": "native" or "krama" }`. See [Delegation modes](../concepts/delegation.md) |
 | `defaultOrchestrator` | `{ "definitionId", "backend", "model" }`, used only when a pack names no orchestrator |
 | `defaultBudgetUsd` | Cap for a run that does not set one (`KRAMA_DEFAULT_BUDGET_USD`). Without a value a run's cap is 40 US dollars |
 | `defaultMaxLoops` | How many times a phase may loop back (`KRAMA_DEFAULT_MAX_LOOPS`) |
@@ -20,7 +19,6 @@ Each setting is taken from, in order of increasing priority: the built-in defaul
 | `platformAdmins` | People (their id or email) who may set organisations' limits. The local token always may |
 | `officialSource` | Where the reviewed agents and official packs come from. See below |
 | `integrations` | How calls to identity providers and secret managers leave the server. See below |
-| `externalAgents` | How agents Krama did not start are reached. See [External A2A agents](./external-agents.md) |
 
 A complete small example:
 

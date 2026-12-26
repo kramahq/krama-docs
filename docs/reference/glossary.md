@@ -60,6 +60,6 @@
 
 **Subscription login.** A person's own login to a provider's plan. Used on their own machine only.
 
-**Transcript.** The lossless record of a run.
+**Transcript.** The full, hash-chained record of what passed through Krama in a run.
 
 **Wrapper.** The program that exposes a coding agent over A2A.

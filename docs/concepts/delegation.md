@@ -1,6 +1,6 @@
 # Delegation modes
 
-The orchestrator hands work to the other agents of the team. How that call is made is the **delegation mode**. You choose it per run, in **New run**, **More options**, **Delegation**, or the operator sets a default in the [policy file](../admin/policy.md).
+The orchestrator hands work to the other agents of the team. How that call is made is the **delegation mode**. A pack's team works in native mode, and **New run**, **More options** says so. A run started over the HTTP API can ask for relay, with `"delegation": "krama"` under `orchestrator`. The operator can also make relay the default for runs that do not say which they want, in the [policy file](../admin/policy.md).
 
 | Mode | How | When to use |
 |---|---|---|
@@ -13,6 +13,6 @@ What changes:
 - **Questions.** In relay mode an agent's permission prompt becomes a decision for a person. In native mode the orchestrator receives it, and may answer or pass it on. See [Agents asking a person](../guides/agent-requests.md).
 - **Across machines.** Agents on different runners can call each other in native mode. The control plane relays the call between their runners. See [Runners and placement](./runners-and-placement.md).
 
-An optional proxy setting (`delegation.proxy` in the policy) routes worker calls through Krama's A2A proxy. It is off by default.
+Relay reaches the orchestrator's direct agents. An agent further down the team needs native mode, and so does an [outside agent](../guides/bring-your-own-agent.md).
 
 The decision is recorded in [ADR-0008](../../adr/0008-delegation-modes.md).

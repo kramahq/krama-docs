@@ -1,61 +1,54 @@
 # Agent definitions
 
-An **agent definition** describes one kind of agent: what it is for, which [backend](./adding-a-backend.md) runs it, how it is configured, and what it may do. Packs ship definitions; you can also keep your own in a folder.
+An **agent definition** describes one kind of agent: which [backend](../reference/backends/index.md) runs it, its model and options, its instructions, its skills and its tools. It is a folder in git, so many packs can use the same agent, each at the commit it names.
 
 ## Folder layout
 
 ```
 agents/
-  developer/              # role
-    default/              # variant   ->  id "developer/default"
-      agent.yaml          # the definition (or agent.json)
-      prompt.md           # persona / system prompt (optional)
-      context.md          # project context handed to the agent (optional)
-    security-patch/
-      agent.yaml
+  reviewer/
+    config.json           # the wrapper's own configuration
+    instructions.md       # optional, named in config.json
+    skills/
+      review-pr/
+        SKILL.md          # optional, named in config.json
 ```
 
-The id is `role/variant`, taken from the folder names (lowercase letters, digits and dashes).
+## `config.json`
 
-## `agent.yaml`
+```json
+{
+  "agentCard": {
+    "name": "reviewer",
+    "description": "Reviews a change and says what to fix.",
+    "skills": [{ "id": "review", "name": "Review", "description": "Review one change" }]
+  },
+  "claude": { "model": "claude-sonnet-5-5" },
+  "memory": {
+    "instructions": "./instructions.md",
+    "skills": ["./skills/review-pr"]
+  }
+}
+```
+
+The file has one provider section, and that section says which backend runs the agent: `claude`, `codex`, `copilot`, `opencode` or `antigravity`. The [backend pages](../reference/backends/index.md) list what each one accepts. Paths are relative to the folder. A credential is a `${VAR}` reference, never a value.
+
+## Use it in a pack
+
+Name the repository, a commit and the folder. The role, the secrets and who the agent may call belong to the pack:
 
 ```yaml
-name: Developer
-description: Implements units of work and writes tests.
-backend:
-  wrapper: a2a-codex # any registered backend
-  model: gpt-5-codex
-  options: # provider-specific, checked against the backend descriptor
-    sandboxMode: workspace-write
-  common: # settings every wrapper shares: session, timeouts, logging, ...
-    timeouts: { delegationMs: 1800000 }
-  secrets: # environment variable -> secret reference (never the value)
-    OPENAI_API_KEY: openai-main
-capabilities: [code, tests] # tags used to match this agent to a roster entry
-mcpServers: [git]
-permissions:
-  tools: { shell: ask, write: allow, network: off } # allow | ask | off
-memory:
-  enabled: true
-  scopes: [{ scope: project, access: propose }]
-costHint:
-  perMillionTokens: { amount: 6, currency: USD } # optional, used to rank cheaper first
+agents:
+  reviewer:
+    description: "Reviews the change."
+    git: "https://github.com/acme/agents.git@<commit>#agents/reviewer"
 ```
 
-When definitions load, each one is checked against the backend registry. You get the file path and the reason for every problem: an unknown backend (with the list of registered ones), an unknown or mistyped option, or a secret binding the backend never reads. A bad definition is skipped; the others still load.
-
-## How a roster picks an agent
-
-A pack's roster names roles. For each role Krama finds the best usable definition:
-
-1. **Pinned definition.** `definitionId: developer/default` uses that definition. Adding `backend: a2a-claude` runs it on that backend instead.
-2. **By capability.** Otherwise candidates are ranked: most requested capabilities covered first, then the preferred backend, then lower `costHint`, then id (so the result is stable). Definitions whose backend is unregistered or not allowed are never offered.
-3. **Pinned backend.** A `backend` on a capability-based entry is a requirement, not just a preference.
-4. **Optional roles** that nobody can fill are skipped. A required role that nobody can fill stops the run before it starts, and the error lists every unfilled role at once.
+Pin a full commit, so everyone who installs the pack gets the same agent. `krama pack validate <dir> --online` fetches the agent and checks it too.
 
 ## Install a wrapper configuration from Git
 
-You can register a reusable agent without writing `agent.yaml`. The source directory contains the wrapper's own JSON `config.json` and any instruction or skill files it references. Krama detects and validates its backend, keeps the source at an exact commit, and starts a derived copy only when a run needs it. The existing local definitions remain supported.
+You can also register the agent on its own, so people find it under **Agents**. Krama detects and validates its backend, keeps the source at an exact commit, and starts a derived copy only when a run needs it.
 
 First request a preview:
 

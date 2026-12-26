@@ -81,7 +81,9 @@ The runbook in the repository has the autoscaler and Karpenter details.
 
 ## Hibernation
 
-A hosted run that has waited for a person (a decision, a sleep, a pause or a block) longer than a threshold has its workspaces and its agents' session files saved, and its sandbox released. The run keeps its status. When it carries on, a new sandbox is filled from the snapshot first. The run page says "Paused to save resources while it waits for you".
+Hibernation lets a hosted run that waits (for a decision, a sleep, a pause or a block) give its sandbox back.
+
+By default (`nonResumable: "keep"`) a waiting run keeps its sandbox, so its agents keep their conversation. Set `nonResumable` to `"restart"` to release the sandbox instead. Once a run has waited longer than the threshold, Krama saves its workspaces and releases the sandbox. The run keeps its status, and the run page says "Paused to save resources while it waits for you". When the run carries on, a new sandbox is filled from the snapshot first. The agents start afresh and are told so.
 
 ```json
 {
@@ -96,9 +98,9 @@ A hosted run that has waited for a person (a decision, a sleep, a pause or a blo
 ```
 
 - Nothing is sent to an agent twice. A run is never hibernated under a turn, an open step or a message whose delivery is unknown.
-- **Today it changes little by default.** The agent wrappers keep the link between a conversation and its session in memory, so no backend is marked able to continue in a new process. With `nonResumable: "keep"` (the default) such a run keeps its sandbox. Set `"restart"` to hibernate anyway. The agents then start afresh when the run is back and are told so.
+- The agent wrappers keep the link between a conversation and its session in memory. That is why `keep` holds on to the sandbox, and why the agents start afresh after `restart`.
 - Snapshots are kept under the server's home. They are not encrypted by the server, so put the volume on encrypted storage if you need that.
 
 ## The pack sandbox setting
 
-Separately from where agents run, each pack has a sandbox setting that confines agents to their workspace. See [Install and update packs](../guides/packs.md#a-packs-sandbox-setting).
+Separately from where agents run, each pack has a sandbox setting that confines agents to their workspace. See [Install and update packs](../guides/packs.md#the-sandbox-setting).

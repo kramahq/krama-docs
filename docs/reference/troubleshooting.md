@@ -66,7 +66,7 @@ Every requested permission must be allowed, the preview must be valid and compat
 
 **"Not approving without a terminal: add --yes to go ahead."** `krama runner approve` and `uninstall` ask first. Add `--yes` in a script.
 
-**A machine below the minimum version gets no work.** It updates itself. See [Machines and runner updates](../admin/machines.md).
+**A machine below the minimum version gets no work.** Update it on that machine with `npm i -g @kramahq/runner-cli@latest`. See [Machines and runner updates](../admin/machines.md).
 
 ## Sign-in
 

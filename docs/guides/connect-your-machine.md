@@ -12,30 +12,20 @@ Use this when you want a **subscription login** (for example GitHub Copilot or O
 
 ## Install the runner and attach
 
-Open **Machines** and choose **Connect a machine**. The page shows one command for your system. Run it in a terminal on the machine.
+The runner is an npm package. It needs Node.js 24 or newer. Run these two commands in a terminal on the computer:
+
+```
+npm i -g @kramahq/runner-cli
+krama-runner connect --server https://your-krama-server
+```
+
+`krama-runner` takes the same commands as `krama runner`. Use it wherever this page writes `krama runner`. If you have `kramahq` installed on the computer, `krama runner` is already there. `connect` opens your browser to sign in, and the computer then appears under **Machines**.
 
 <Shot name="machines" w="1668" h="1364" alt="The Machines page. It lists three machines with their status, operating system and version, and has a blue Connect a machine button at the top right." caption="The Machines page, with the Connect a machine button at the top right. Sample data." />
 
-macOS and Linux:
+### The one-line installer
 
-```
-curl -fsSL https://your-krama-server/install.sh | sh
-```
-
-Windows (PowerShell):
-
-```
-irm https://your-krama-server/install.ps1 | iex
-```
-
-The script is served by your own server. It does four things:
-
-1. Works out your system (Linux or macOS on x64 or arm64, or Windows).
-2. Downloads one file, the runner, and checks its SHA-256 against the published list and the list's signature against the Krama release key.
-3. Puts it in your own folder, with no administrator rights: `~/.krama/bin` on macOS and Linux, `%LOCALAPPDATA%\Krama\bin` on Windows. On Windows it adds that folder to your user `PATH`.
-4. Runs `krama runner connect`.
-
-You can read the script first. It is the file at `/install.sh` or `/install.ps1` on your server.
+**Machines**, **Connect a machine** shows one command that downloads the runner as a single file. It is for a server whose operator publishes the runner and names the address with `--runner-release-url`. The script is served by your own server, at `/install.sh` or `/install.ps1`, so you can read it first. It checks the download against the published SHA-256 list, puts it in your own folder with no administrator rights, and runs `krama runner connect`.
 
 ## Sign in
 
@@ -73,7 +63,7 @@ Run connect again later to change the answers. Other flags: `--name` names the c
 krama runner connect --server https://your-krama-server --proxy http://proxy.corp.example:3128 --ca-file ./company-ca.pem
 ```
 
-`HTTPS_PROXY` in the environment works too. If your network blocks WebSockets, the runner falls back to polling over HTTPS and `krama runner status` says so.
+`HTTPS_PROXY` in the environment works too. The runner needs a WebSocket to take work. If your network blocks it, `krama runner status` and the **Machines** page say so, with the likely cause, and the computer takes work as soon as the WebSocket opens.
 
 ## Start, stop and check
 
@@ -129,4 +119,10 @@ A scheduled run or a webhook can start work when you are not at the computer. By
 
 ## Updates
 
-The runner updates itself when your organisation's setting allows. It checks the signature of each release and goes back to the previous version if the new one does not connect and pass a health check within two minutes. A run in progress is allowed to finish, up to ten minutes, before the runner restarts. See [Machines and runner updates](../admin/machines.md).
+Update a runner from npm with:
+
+```
+npm i -g @kramahq/runner-cli@latest
+```
+
+The new version is used the next time the runner starts. Your answers and approvals stay, because they are kept in the runner's folder. For what an administrator can set, see [Machines and runner updates](../admin/machines.md).

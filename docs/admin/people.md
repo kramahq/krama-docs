@@ -33,4 +33,5 @@ The same is available over HTTP: `GET /members` and `PATCH /members/{userId}`, f
 ## Notes
 
 - Runners are principals too. A machine belongs to the organisation and to the person who attached it. See [Machines and runner updates](./machines.md).
-- Every change of a role is on the organisation's audit record. See [Audit export and verify](./audit.md).
+- A new role counts at once, with no new sign-in.
+- The organisation's audit record names who installed, updated, restored or removed a pack, and the role they held when they did it. See [Audit export and verify](./audit.md).

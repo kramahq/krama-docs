@@ -47,7 +47,7 @@ Choose **New run**. Pick a pack, then describe the work under **What should the 
 | Mode | **Review** pauses at the pack's required reviews and gives you a final approval. **Autopilot** skips optional reviews. Required decisions still pause the run |
 | Budget cap (USD) | A limit on reported spend. See [Budgets and the cap](./budgets.md) |
 | Project | Groups runs |
-| Delegation | **Native agent calls** (the default) or the **Krama relay**. See [Delegation modes](../concepts/delegation.md) |
+| Delegation | How the agents call each other. A pack's team uses **Native agent calls**, and the page says so. See [Delegation modes](../concepts/delegation.md) |
 | Run on | **Automatic** (recommended), **My laptop** or **Hosted**. See [Connect your own machine](./connect-your-machine.md) and [Runners and placement](../concepts/runners-and-placement.md). Administrators can also choose per agent |
 
 If your organisation is at a limit, the page says so and the run is queued until a slot frees.
@@ -65,7 +65,7 @@ If your organisation is at a limit, the page says so and the run is queued until
 
 ## Manage
 
-- **Machines**: the computers your agents can run on. Anyone can connect their own. See [Connect your own machine](./connect-your-machine.md).
+- **Machines**: the computers your agents can run on. People with the operator role or higher can connect their own, unless an administrator chose another role. See [Connect your own machine](./connect-your-machine.md).
 - **Usage & limits** (administrators): what the organisation uses against its [quotas](../admin/quotas.md).
 - **Credentials** (administrators): the keys that hosted agents use. See [Credentials and secrets](../admin/credentials.md).
 - **People** (administrators): who is in the organisation and their roles. See [Organisations and people](../admin/people.md).

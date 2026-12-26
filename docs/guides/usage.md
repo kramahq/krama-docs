@@ -13,9 +13,9 @@ Open a run and choose **Details**, then **Cost**. You see the run's total, its u
 - **Usage** is a quantity in the provider's unit: tokens, calls or credits.
 - **Cost** is money in US dollars, shown only when the backend reported a dollar amount. If it did not, the page says "not reported". It does not show zero.
 - If some steps report cost and others do not, the total adds up what was reported, so it can be lower than the true spend. Caps work on reported cost.
-- GitHub Copilot reports premium requests. Krama shows them as credits, not dollars.
+- GitHub Copilot gives a number with each model call. Krama shows it as credits, not dollars. These are not the AI credits on your GitHub bill.
 
-Which backends report a dollar cost is in the "Cost reporting" row of each [backend page](../reference/backends/index.md).
+Claude and OpenCode agents report dollars. Codex and Antigravity agents report tokens. Copilot agents report tokens and credits. The details are in [What each backend reports](../reference/usage-and-cost.md#what-each-backend-reports).
 
 ## For an organisation
 

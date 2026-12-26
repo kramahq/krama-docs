@@ -36,6 +36,7 @@ const guides: DefaultTheme.SidebarItem = {
     { text: 'Attach files', link: '/docs/guides/attachments' },
     { text: 'Budgets and the cap', link: '/docs/guides/budgets' },
     { text: 'Install and update packs', link: '/docs/guides/packs' },
+    { text: 'Share a team', link: '/docs/guides/share-a-team' },
     { text: 'Connect your own machine', link: '/docs/guides/connect-your-machine' },
     { text: 'Bring your own agent', link: '/docs/guides/bring-your-own-agent' },
     { text: 'Usage and cost', link: '/docs/guides/usage' },
@@ -168,7 +169,7 @@ export default defineConfig({
       {
         text: 'Guides',
         link: '/docs/guides/web-app',
-        activeMatch: '^/docs/guides/(web-app|answering|attach|budgets|packs|connect|bring|usage|schedules)',
+        activeMatch: '^/docs/guides/(web-app|answering|attach|budgets|packs|share|connect|bring|usage|schedules)',
       },
       { text: 'Administration', link: '/docs/admin/', activeMatch: '^/docs/(admin|install)/' },
       { text: 'Concepts', link: '/docs/concepts/packs-and-agents', activeMatch: '^/docs/concepts/' },

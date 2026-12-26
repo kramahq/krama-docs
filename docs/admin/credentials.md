@@ -20,13 +20,13 @@ Krama refuses to start an agent in a hosted sandbox when its mode is `subscripti
 
 ## Give an agent a key
 
-In an agent's definition, name the mode and bind the variable the backend reads to a secret **reference**:
+In the pack, name the mode and bind the variable the backend reads to a secret **reference**:
 
 ```yaml
-authMode: apiKey
-backend:
-  secrets:
-    ANTHROPIC_API_KEY: anthropic-main
+agents:
+  lead:
+    authMode: "apiKey"
+    secrets: { ANTHROPIC_API_KEY: "ANTHROPIC_API_KEY" }
 ```
 
 The value never goes in a pack, a config file, an environment of a pod or an image. A hosted runner asks the control plane for the value for that one agent process and forgets it afterwards. Values are masked in everything Krama records.
@@ -35,8 +35,8 @@ The value never goes in a pack, a config file, an environment of a pod or an ima
 
 Under **Manage**, **Credentials**, an administrator adds, replaces and removes keys.
 
-- **Add a key.** Choose what it is for. The variable names come from the backends, so nobody types them. Paste the key and save. Krama says "Hosted agents can use it from now on".
-- **A key is write-only.** It is stored encrypted and cannot be read back, only replaced. **Test** checks that a key is held. It does not check that the provider accepts it.
+- **Add a key.** Choose what it is for. For a coding agent, Krama fills in the variable name. For anything else, such as a tool's token, choose **Something else** and enter the name exactly as the pack has it. Paste the value and save. Krama says "Hosted agents can use it from now on".
+- **A key is write-only.** It is stored encrypted and cannot be read back, only replaced. Under **Details**, **Check** says whether a key is held. It does not check that the provider accepts it.
 - **Operators** can see the names of keys and when each was last used. Administrators change them.
 - **Where keys are kept.** The default is **Krama (encrypted)**: AES-256-GCM under a key derived for your organisation from the deployment's identity key, bound to the organisation and the secret's name. Or choose **Vault**: HashiCorp Vault KV v2, reached over https (**Vault address**, **Token**, **Mount**, **Path**, optional **Namespace**). Keys already stored stay where they are until you replace them.
 

@@ -34,20 +34,15 @@ Under **Updates and rollout**:
 
 Platform administrators also set the **Minimum version**, the **Recommended** versions, and the percentage of machines that get the recommended version now (a staged rollout). They can **Stop rollout** and **Resume rollout**. A machine below the minimum gets no work until it updates. A machine never moves to an older version.
 
-How a runner updates itself:
+A runner installed from npm is updated on the machine, with `npm i -g @kramahq/runner-cli@latest`. The page shows the version each machine runs, so you can see who still has to do it.
 
-- The server tells it which version to use. The runner builds the release address itself from a fixed host.
-- It checks the signature of the release manifest against a key built into the program, and the SHA-256 of the file.
-- It stops taking new runs, lets active runs finish for up to ten minutes, and restarts.
-- A small launcher starts the current version. If the new one does not connect and pass its health check within two minutes, the launcher goes back to the previous version.
-
-The runner installers come from your own server (`GET /install.sh`, `GET /install.ps1`). They need `--public-url`. They download the runner from `--runner-release-url` (https only), which defaults to the project's releases. Point it at your own mirror if people cannot reach the project's.
+You can also publish the runner as a single file for your organisation. The installers come from your own server (`GET /install.sh`, `GET /install.ps1`) and need `--public-url`. Name the address they download the file from with `--runner-release-url` (https only).
 
 ## When a machine is away
 
 A runner that goes away is a normal state. Steps on it show as waiting and carry on when it is back. Each organisation has a **grace period**: 15 minutes by default, and 2 hours for a machine that takes unattended runs. After it, the run is paused with the reason, the owner is told, and a person resumes it once the machine is back.
 
-If a network blocks WebSockets, a runner falls back to polling over HTTPS. The machines list shows "reaching Krama through the fallback" with the reason.
+A runner needs a WebSocket to take work. If a network blocks it, the runner reports over HTTPS that it is alive, and the machines list shows "reaching Krama through the fallback" with the reason. It takes work as soon as the WebSocket opens.
 
 ## Limits
 

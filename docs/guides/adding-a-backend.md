@@ -73,19 +73,24 @@ An invalid file is reported with the file name and reason; the other files still
 
 ## Using a backend in an agent definition
 
-The agent definition names the backend and supplies provider options, shared settings and secret bindings:
+The provider section in an agent's `config` says which backend runs it. This is an agent in a pack:
 
 ```yaml
-backend:
-  wrapper: a2a-codex
-  model: gpt-5-codex
-  options:               # provider-specific, validated against the descriptor
-    sandboxMode: workspace-write
-    networkAccessEnabled: false
-  common:                # shared by every wrapper
-    timeouts: { delegationMs: 1800000 }
-  secrets:               # environment variable -> secret reference
-    OPENAI_API_KEY: openai-main
+agents:
+  developer:
+    description: "Writes the change."
+    secrets: { OPENAI_API_KEY: "OPENAI_API_KEY" } # environment variable -> secret reference
+    config:
+      agentCard:
+        name: "developer"
+        description: "Writes code"
+        skills:
+          - { id: "implement", name: "Implement", description: "Implement one change" }
+      codex: # the backend's provider key; the options are checked against the descriptor
+        model: "gpt-5-codex"
+        sandboxMode: "workspace-write"
+        networkAccessEnabled: false
+      timeouts: { delegationMs: 1800000 } # shared by every wrapper
 ```
 
 Krama then writes the wrapper's config (workspace, model and system prompt in that provider's own keys), starts the wrapper on a free local port bound to loopback, and passes only the environment variables the descriptor declares. Secret values never go into the config file, logs or events. A literal secret in `options` is rejected; `${ENV_VAR}` references are allowed.
@@ -94,10 +99,10 @@ Krama then writes the wrapper's config (workspace, model and system prompt in th
 
 | Field | Meaning |
 |---|---|
-| `id` | The backend id, used as `backend.wrapper`. Lowercase letters, digits, dashes. |
+| `id` | The backend id. Lowercase letters, digits, dashes. |
 | `package` | npm package, executable name, install command, optional minimum version |
 | `launch` | Informational default port, readiness path, startup timeout, extra args. Krama allocates real ports dynamically. |
-| `providerKey` | Name of the provider section in the wrapper config |
+| `providerKey` | Name of the provider section in the wrapper config. An agent's `config` picks the backend by this name |
 | `mapping` | Where Krama's common settings land inside the provider section: `workspace`, `model`, `systemPrompt`, `allowedTools` |
 | `options` | Provider options: `key`, `type`, `values` (enums), `description`, `default`, `required`, `env`, `risk`, `secret` |
 | `env` | Environment variables: `name`, `description`, `required`, `secret`, `group` |
