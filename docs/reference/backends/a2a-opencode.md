@@ -7,7 +7,7 @@ OpenCode through its local server API.
 | | |
 |---|---|
 | Package | `a2a-opencode` (executable `a2a-opencode`) |
-| Install | `npm i -g a2a-opencode@2.2.0` |
+| Install | `npm i -g a2a-opencode@2.3.0` |
 | Config section | `opencode` |
 | Workspace key | `opencode.projectDirectory` |
 | System prompt key | `opencode.systemPrompt` |
@@ -20,7 +20,7 @@ OpenCode through its local server API.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-opencode is installed. Install: `npm i -g a2a-opencode@2.2.0`
+- **wrapper**: a2a-opencode is installed. Install: `npm i -g a2a-opencode@2.3.0`
 - **server**: An OpenCode server is running (opencode serve). Install: `Install OpenCode (opencode.ai) and run `opencode serve`. OpenCode 2.x prints a server password at startup; bind it as OPENCODE_SERVER_PASSWORD.`
 
 ## Authentication

@@ -7,7 +7,7 @@ GitHub Copilot via the Copilot SDK.
 | | |
 |---|---|
 | Package | `a2a-copilot` (executable `a2a-copilot`) |
-| Install | `npm i -g a2a-copilot@3.1.0` |
+| Install | `npm i -g a2a-copilot@3.2.0` |
 | Config section | `copilot` |
 | Workspace key | `copilot.workspaceDirectory` |
 | System prompt key | `copilot.systemPrompt` |
@@ -20,7 +20,7 @@ GitHub Copilot via the Copilot SDK.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-copilot is installed. Install: `npm i -g a2a-copilot@3.1.0`
+- **wrapper**: a2a-copilot is installed. Install: `npm i -g a2a-copilot@3.2.0`
 - **gh** (optional): GitHub CLI authenticated (or GITHUB_TOKEN set). macOS: `brew install gh && gh auth login`. Windows: `winget install GitHub.cli, then gh auth login`. Linux: `https://cli.github.com then gh auth login`
 
 ## Authentication

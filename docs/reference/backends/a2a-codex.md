@@ -7,7 +7,7 @@ OpenAI Codex via the Codex SDK.
 | | |
 |---|---|
 | Package | `a2a-codex` (executable `a2a-codex`) |
-| Install | `npm i -g a2a-codex@2.2.0` |
+| Install | `npm i -g a2a-codex@2.3.0` |
 | Config section | `codex` |
 | Workspace key | `codex.workingDirectory` |
 | System prompt key | `codex.developerInstructions` |
@@ -20,7 +20,7 @@ OpenAI Codex via the Codex SDK.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-codex is installed. Install: `npm i -g a2a-codex@2.2.0`
+- **wrapper**: a2a-codex is installed. Install: `npm i -g a2a-codex@2.3.0`
 - **git**: Git is installed (run workspaces need not be repositories). Install: `https://git-scm.com/downloads`
 - **auth**: OPENAI_API_KEY or a local Codex CLI login is available to the agent
 

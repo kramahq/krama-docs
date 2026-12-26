@@ -7,7 +7,7 @@ Anthropic Claude via the Claude Agent SDK.
 | | |
 |---|---|
 | Package | `a2a-claude` (executable `a2a-claude`) |
-| Install | `npm i -g a2a-claude@1.2.0` |
+| Install | `npm i -g a2a-claude@1.4.0` |
 | Config section | `claude` |
 | Workspace key | `claude.workingDirectory` |
 | System prompt key | `claude.systemPromptAppend` |
@@ -20,7 +20,7 @@ Anthropic Claude via the Claude Agent SDK.
 ## Prerequisites
 
 - **node**: Node.js 20 or newer. Install: `https://nodejs.org`
-- **wrapper**: a2a-claude is installed. Install: `npm i -g a2a-claude@1.2.0`
+- **wrapper**: a2a-claude is installed. Install: `npm i -g a2a-claude@1.4.0`
 - **auth**: ANTHROPIC_API_KEY or a local Claude Code login is available to the agent. Install: `Run `claude` once and sign in, or create a key at console.anthropic.com and bind it as a secret.`
 
 ## Authentication
