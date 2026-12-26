@@ -9,7 +9,7 @@ Both are append-only and hash-chained. Each record includes the hash of the one 
 
 The activity feed in the web app is a clipped view of this record. It links to the full record.
 
-<Shot name="activity" w="2320" h="1120" alt="The Activity tab of a run. Each row shows a time, the agent that acted and what it did, such as using a tool, saving a file or approving a design. Filter buttons run along the top." caption="The activity feed of a run, a clipped view of the record. Sample data." />
+<Shot name="activity" w="2320" h="1186" alt="The Activity tab of a run. Each row shows a time, the agent that acted and what it did, such as using a tool, saving a file or approving a design. Filter buttons run along the top." caption="The activity feed of a run, a clipped view of the record. Sample data." />
 
 How to export and verify is in [Audit export and verify](../admin/audit.md). The decision is recorded in [ADR-0013](../../adr/0013-audit-and-transcript.md).
 

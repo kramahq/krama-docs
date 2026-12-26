@@ -14,7 +14,7 @@ Use this when you want a **subscription login** (for example GitHub Copilot or O
 
 Open **Machines** and choose **Connect a machine**. The page shows one command for your system. Run it in a terminal on the machine.
 
-<Shot name="machines" w="1668" h="1040" alt="The Machines page. It lists three machines with their status, operating system and version, and has an amber Connect a machine button at the top right." caption="The Machines page, with the Connect a machine button at the top right. Sample data." />
+<Shot name="machines" w="1668" h="1364" alt="The Machines page. It lists three machines with their status, operating system and version, and has a blue Connect a machine button at the top right." caption="The Machines page, with the Connect a machine button at the top right. Sample data." />
 
 macOS and Linux:
 
