@@ -19,7 +19,7 @@ Nothing is allowed by being listed. An administrator allows or blocks an agent, 
 
 ### Add an agent from git
 
-Choose **Add an agent from Git**. Enter the repository, a ref, the path and an agent ID such as `reviewer/default`. Optionally bind secrets by name: an environment variable name and a reference. Enter reference names, never values. Choose **Preview**, allow each permission, then **Install**. The flow is the same as for a pack. See [Install and update packs](../guides/packs.md) and [Packs and agents from git](../guides/git-library.md).
+Choose **Add an agent from Git**. Enter the repository, the folder and an agent ID such as `reviewer/default`. **More options** holds the branch, tag or commit, and secret bindings by name: an environment variable name and a reference. Enter reference names, never values. Choose **Preview**, allow each permission, then **Install**. The flow is the same as for a pack. See [Install and update packs](../guides/packs.md) and [Packs and agents from git](../guides/git-library.md).
 
 Registering an agent does not start a process or check that its backend is installed and signed in.
 

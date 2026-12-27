@@ -21,21 +21,22 @@ Krama ships knowing one source of official packs: the [`krama-packs`](https://gi
 
 1. Open **Packs** and choose **Add pack**.
 2. Fill in the form:
-   - **Repository URL**: the https or ssh address, for example `https://github.com/your-team/packs.git`. Krama uses the git login of the account that runs the server, so a private repository works when that account can already read it. Never put a token in the address.
-   - **Git ref**: a tag, a branch or a commit. Type it over the `HEAD` in the field. Use a tag for a pack you share.
-   - **Path in repository**: the folder that holds `krama-pack.yaml`. Leave it empty when the file is at the root.
+   - **Repository**: the https or ssh address, for example `https://github.com/your-team/packs`. Paste the address of the folder as your browser shows it on GitHub, and Krama fills in the folder and the branch for you. Krama uses the git login of the account that runs the server, so a private repository works when that account can already read it. Never put a token in the address.
+   - **Folder**: the folder that holds `krama-pack.yaml`. Leave it empty when the file is at the root.
+   - **Branch, tag or commit**, under **More options**. Leave it empty for the default branch. Use a tag for a pack you share.
 3. Choose **Preview pack**. Krama fetches the source and shows:
-   - the **Pinned commit** the ref names, and the time the review expires, 30 minutes from now,
    - whether the source is trusted. A repository of your own shows as **Unverified source**, and allowing it is one of the permissions,
-   - the team, and any **Validation** messages,
+   - the team as a picture. Choose an agent to see what it does,
+   - any **Validation** messages,
    - **Secret availability**: each secret name the pack uses, and whether this server has a value for it,
-   - **Review access**: tools, file access, secret references, memory, scripts, and sources and hosts, each with a risk and the agent that asks for it.
-4. Tick each permission, or read the list and choose **Allow all**. **Install pack** stays unavailable until every request is allowed, the preview is valid and compatible, and the review has not expired. A pack installs with everything it asks for, or not at all.
+   - **Access**: what the pack asks to use, in plain words, with the riskiest first. What several agents ask for is one row. Open a row to see the setting as it is written in the pack, its risk and each agent that asks,
+   - **Details**: the **Pinned commit**, and the time the review expires, 30 minutes from now.
+4. Tick each row, or read the list and choose **Allow all**. In a row that several agents ask for, open it to tick them one at a time. **Install pack** stays unavailable until every request is allowed, the preview is valid and compatible, and the review has not expired. A pack installs with everything it asks for, or not at all.
 5. Choose **Install pack**. The page shows "Pack installed". You can start a run with it now.
 
 If you change the source or the review expires, preview again. Consent applies to the version you reviewed, not to a later one.
 
-<Shot name="consent" w="1372" h="1162" alt="The Review access panel for a pack. It says 2 of 6 permissions are allowed, with an Allow all button, and lists tools such as mcp-atlassian and sonarqube with a checkbox, a risk level and the agent that asked for each." caption="Review access for a pack. Each permission has its own checkbox, a risk level and the agent that asked for it. Sample data." />
+<Shot name="consent" w="1528" h="2070" alt="The review of a pack from an unverified source. The team is drawn as three connected agents with what each runs on. Below it, a missing key named JIRA_TOKEN, then the access list with 1 of 3 allowed, an Allow all button and two rows marked High risk." caption="The review of a pack: the team, the keys it needs and what it asks to use. Sample data." />
 
 Installing a pack does not start any agent. It does not check that the agent's wrapper is installed and signed in. See [Providers and subscriptions](../providers.md).
 
@@ -46,8 +47,8 @@ On the command line, `krama pack validate ./my-pack` checks the pack's graph, ea
 ## Update a pack
 
 1. Open the installed pack and choose **Check for updates**.
-2. Type the **Git ref** of the new version and choose **Preview update**. A pack installed from a branch can keep its ref: the preview picks up the branch's newest commit.
-3. Read **What changes**. It names the agents that were added, removed or given new settings or callees, and counts the new permission requests. An edit inside an instruction or skill file is not listed there. To read those, compare the two commits in git. The new one is shown as **Pinned commit**, the installed one under **Pinned source**.
+2. Type the **Branch, tag or commit** of the new version and choose **Preview update**. A pack installed from a branch can keep its ref: the preview picks up the branch's newest commit.
+3. Read **What changes**. It names the agents that were added, removed or given new settings or callees, and counts the new permission requests. A long list is closed: open it with **Show all**. An edit inside an instruction or skill file is not listed there. To read those, compare the two commits in git. The new one is under **Details** as **Pinned commit**, the installed one is **Commit** on the pack's page.
 4. Allow the permissions the new version asks for, then choose **Apply reviewed update**. A run in progress keeps the version it started with.
 
 Give every version a tag of its own. Krama holds a tag to the first commit it saw under that name and refuses one that has moved.
