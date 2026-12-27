@@ -6,9 +6,9 @@ Open **Packs** or **Agents** in the library to browse, search and inspect the de
 
 ## Preview and install
 
-1. Choose **Add pack** or **Add agent**. Enter the repository URL, Git ref and directory inside the repository. Krama fetches with the server's own Git configuration and credentials.
-2. For an agent, enter a `role/variant` ID such as `reviewer/default`. Optional secret bindings map environment variable names to references configured on the server. Enter reference names, never credential values.
-3. Choose **Preview**. Review the pinned commit, trust status, validation results, declared team or detected agent backend, and secret availability. The expandable source details include the review digest.
+1. Choose **Add pack** or **Add agent**. Enter the repository and the folder inside it. The branch, tag or commit is under **More options**, and an empty field means the default branch. Krama fetches with the server's own Git configuration and credentials.
+2. For an agent, enter a `role/variant` ID such as `reviewer/default`. Optional secret bindings, under **More options**, map environment variable names to references configured on the server. Enter reference names, never credential values.
+3. Choose **Preview**. Review the trust status, the team or the detected agent backend, validation results, secret availability and the access it asks for. **Details** holds the pinned commit, the source and the review digest.
 4. Allow each requested permission, or read the list and choose **Allow all**. Install stays unavailable until every request is allowed and the preview is valid, compatible and unexpired.
 5. Choose **Install**. The detail page shows the installed source and version history. Registering an agent does not start a process or verify that its backend is installed and signed in.
 
